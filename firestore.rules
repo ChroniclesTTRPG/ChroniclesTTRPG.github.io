@@ -1,0 +1,152 @@
+rules_version = '2';
+// Chronicles of the Realm — Firestore security rules (DRAFT: review before publishing).
+// Deploy with:  firebase deploy --only firestore:rules
+//
+// Model: any registered member can create campaigns. The campaign document's
+// `dmId` is the Dungeon Master; nobody can grant themselves DM, admin, or ban status.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function signedIn()  { return request.auth != null; }
+    function isMember()  { return signedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous'; }
+    // Site owner: set your real admin email here. Email must be verified in Firebase Auth.
+    function isAdmin()   { return isMember() && request.auth.token.email == 'admin@chronicles.com' && request.auth.token.email_verified == true; }
+    function me()        { return get(/databases/$(database)/documents/users/$(request.auth.uid)); }
+    function banned()    { return isMember() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && me().data.get('isBanned', false) == true; }
+    function campaignOf(id) { return get(/databases/$(database)/documents/campaigns/$(id)); }
+    function isDmOf(id) {
+      return isMember() && exists(/databases/$(database)/documents/campaigns/$(id))
+        && (campaignOf(id).data.dmId == request.auth.uid
+            || request.auth.uid in campaignOf(id).data.get('coDmIds', []));
+    }
+    function isPlayerOf(id) {
+      return isMember() && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && id in me().data.get('joinedCampaigns', []);
+    }
+    function isPublicCampaign(id) {
+      return exists(/databases/$(database)/documents/campaigns/$(id))
+        && campaignOf(id).data.visibility == 'public';
+    }
+
+    // ---------- private per-user data (character notes etc.): owner only ----------
+    match /users/{uid}/private/{docId} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // ---------- users ----------
+    match /users/{uid} {
+      // Members can look each other up (friends, usernames). NOTE: this exposes `email`;
+      // see README "Next steps" to move public fields into a `publicProfiles` collection.
+      allow read: if isMember();
+
+      allow create: if isMember() && request.auth.uid == uid
+        && !('role' in request.resource.data) && !('isBanned' in request.resource.data)
+        && !('dmSecret' in request.resource.data);
+
+      // Owner may edit their own profile but never moderation fields.
+      allow update: if isMember() && request.auth.uid == uid
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role','isBanned','isMuted','isAdmin','dmSecret']);
+
+      // Other members may only drop a friend request / friend entry onto someone's profile.
+      allow update: if isMember() && request.auth.uid != uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['friendRequests','friends']);
+
+      // Admin moderation (ban / mute).
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // ---------- campaigns ----------
+    match /campaigns/{id} {
+      // Guests see public realms; members see all (needed for invite-code lookup — see README).
+      allow get: if signedIn();
+      allow list: if isMember() || (signedIn() && resource.data.visibility == 'public');
+
+      allow create: if isMember() && !banned()
+        && request.resource.data.dmId == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80
+        && request.resource.data.visibility in ['public', 'private'];
+
+      allow update: if isMember() && (resource.data.dmId == request.auth.uid || isAdmin())
+        && request.resource.data.dmId == resource.data.dmId;
+      allow delete: if isMember() && (resource.data.dmId == request.auth.uid || isAdmin());
+    }
+
+    // ---------- per-campaign data ----------
+    match /artifacts/{campaignId}/public/data/{rest=**} {
+      allow read:  if (campaignId != 'global_codex') && (isDmOf(campaignId) || isPlayerOf(campaignId) || isAdmin());
+      allow write: if (campaignId != 'global_codex') && !banned() && (isDmOf(campaignId) || isPlayerOf(campaignId) || isAdmin());
+    }
+    match /artifacts/{campaignId}/users/{uid}/{rest=**} {
+      allow read, write: if isMember() && request.auth.uid == uid && (isDmOf(campaignId) || isPlayerOf(campaignId));
+    }
+
+    // ---------- Codex Packs (shared homebrew library) ----------
+    match /artifacts/global_codex/public/data/scriptPacks/{packId} {
+      allow read: if signedIn();
+      allow create: if isMember() && !banned() && request.resource.data.authorId == request.auth.uid;
+      allow update, delete: if isMember() && (resource.data.authorId == request.auth.uid || isAdmin());
+      match /messages/{msgId} {
+        allow read: if signedIn();
+        allow create: if isMember() && !banned() && request.resource.data.authorId == request.auth.uid;
+        allow update, delete: if isAdmin();
+      }
+    }
+    match /artifacts/global_codex/users/{uid}/{rest=**} {
+      allow read, write: if isMember() && request.auth.uid == uid;
+    }
+
+    // ---------- community chat ----------
+    match /global_chat/{msgId} {
+      allow read: if isMember();
+      allow create: if isMember() && !banned()
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.text is string && request.resource.data.text.size() <= 1000;
+      allow update, delete: if isAdmin();
+    }
+
+    // ---------- site settings (news / updates) ----------
+    match /settings/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // ---------- campaign hall chat (DM + players only) ----------
+    match /campaigns/{id}/chat/{msgId} {
+      allow read: if isDmOf(id) || isPlayerOf(id) || isAdmin();
+      allow create: if (isDmOf(id) || isPlayerOf(id)) && !banned()
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.text is string && request.resource.data.text.size() <= 500;
+      allow update: if isDmOf(id) || isAdmin();   // pin / unpin
+      allow delete: if isDmOf(id) || isAdmin() || resource.data.authorId == request.auth.uid;
+    }
+
+    // ---------- private whispers (two members only) ----------
+    match /dms/{convId} {
+      allow read: if isMember() && request.auth.uid in resource.data.members;
+      allow create: if isMember() && !banned() && request.resource.data.members.size() == 2
+        && request.auth.uid in request.resource.data.members;
+      allow update: if isMember() && request.auth.uid in resource.data.members
+        && request.resource.data.members == resource.data.members;
+      match /messages/{msgId} {
+        allow read: if isMember() && request.auth.uid in get(/databases/$(database)/documents/dms/$(convId)).data.members;
+        allow create: if isMember() && !banned()
+          && request.auth.uid in get(/databases/$(database)/documents/dms/$(convId)).data.members
+          && request.resource.data.authorId == request.auth.uid
+          && request.resource.data.text is string && request.resource.data.text.size() <= 500;
+        allow delete: if isAdmin() || resource.data.authorId == request.auth.uid;
+      }
+    }
+
+    // ---------- reports (text snapshot, so admins never need to open private chats) ----------
+    match /reports/{reportId} {
+      allow create: if isMember() && request.resource.data.reporterId == request.auth.uid;
+      allow read, update: if isAdmin();
+    }
+
+    // Everything else: closed. Direct messages / reports collections you add later need explicit rules.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

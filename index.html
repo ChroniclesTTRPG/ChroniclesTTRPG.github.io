@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="assets/security.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chronicles of the Realm</title>
+<meta name="theme-color" content="#0b0705">
+<link rel="canonical" href="home/index.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="assets/favicon/site.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lora:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c5a059;--parch:#f1e5c5;--blood:#7a1b1b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0705;color:var(--parch);overflow:hidden}
+body{font-family:'Lora',Georgia,serif}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
+  background:radial-gradient(ellipse at 50% 60%,#2a1608 0%,#120a05 55%,#050302 100%)}
+/* slow camera push-in, like a film opening */
+#world{position:absolute;inset:-6%;animation:push 22s ease-out forwards;
+  background:
+   radial-gradient(ellipse 60% 40% at 50% 100%,rgba(197,160,89,.28),transparent 70%),
+   radial-gradient(ellipse 35% 25% at 20% 30%,rgba(122,27,27,.18),transparent 70%),
+   radial-gradient(ellipse 30% 20% at 80% 20%,rgba(197,160,89,.10),transparent 70%)}
+@keyframes push{from{transform:scale(1)}to{transform:scale(1.16)}}
+.fog{position:absolute;left:-50%;width:200%;height:45%;opacity:.5;filter:blur(18px);
+  background:radial-gradient(ellipse at 30% 50%,rgba(241,229,197,.16),transparent 60%),radial-gradient(ellipse at 70% 50%,rgba(241,229,197,.12),transparent 60%)}
+.fog.a{bottom:-5%;animation:drift 38s linear infinite alternate}
+.fog.b{bottom:12%;opacity:.3;animation:drift 55s linear infinite alternate-reverse}
+@keyframes drift{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
+#embers{position:absolute;inset:0;width:100%;height:100%}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.85) 100%)}
+/* letterbox bars slide in */
+.bar{position:absolute;left:0;right:0;height:11vh;background:#000;z-index:5;transition:height 1.6s ease}
+.bar.top{top:0}.bar.bot{bottom:0}
+body.loading .bar{height:50vh}
+#copy{position:relative;z-index:4;padding:0 6vw;max-width:900px}
+#title{opacity:0;transform:scale(.94);letter-spacing:.5em;transition:opacity 2.4s ease,transform 3.6s ease,letter-spacing 3.6s ease}
+#title.on{opacity:1;transform:none;letter-spacing:.18em}
+#title h1{margin:0;font:900 clamp(2rem,8vw,5.2rem)/1.05 'Cinzel',Georgia,serif;text-transform:uppercase;color:var(--parch);
+  text-shadow:0 0 28px rgba(197,160,89,.55),0 4px 0 #000}
+#title .sub{margin-top:1rem;font:700 clamp(.65rem,1.8vw,.95rem) 'Cinzel',serif;letter-spacing:.5em;text-transform:uppercase;color:var(--gold)}
+.rule{width:min(320px,60vw);height:1px;margin:1.4rem auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#enter{margin-top:2.4rem;opacity:0;pointer-events:none;transition:opacity 1.6s ease;
+  font:900 .85rem 'Cinzel',serif;letter-spacing:.35em;text-transform:uppercase;color:var(--parch);cursor:pointer;
+  background:rgba(0,0,0,.35);border:1px solid var(--gold);padding:1rem 2.2rem;border-radius:2px;position:relative}
+#enter.on{opacity:1;pointer-events:auto;animation:pulse 2.6s ease-in-out infinite}
+#enter:hover,#enter:focus-visible{background:var(--blood);outline:none;color:#fff}
+@keyframes pulse{50%{box-shadow:0 0 28px rgba(197,160,89,.55)}}
+/* final whiteout-through-gold "step through" */
+#flash{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at center,#f1e5c5,#c5a059 60%,#3a2410);opacity:0;pointer-events:none;transition:opacity 1.3s ease}
+#flash.on{opacity:1}
+body.leaving #stage{transform:scale(1.5);filter:blur(6px);transition:transform 1.5s ease-in,filter 1.5s ease-in}
+@media (prefers-reduced-motion:reduce){#world,.fog{animation:none}.bar{transition-duration:.01s}}
+noscript p{position:fixed;z-index:30;inset:auto 0 30% 0;text-align:center}
+noscript a{color:var(--gold)}
+</style>
+    <script src="/assets/pwa.js" defer></script>
+</head>
+<body>
+<div id="stage" aria-live="polite">
+  <div id="world"></div>
+  <div class="fog a"></div><div class="fog b"></div>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="vignette"></div>
+  <div id="copy">
+    <div id="title" class="on"><h1>Chronicles<br>of the Realm</h1><div class="rule"></div><div class="sub">A tale begins</div></div>
+    <button id="enter" type="button" class="on">Step Inside</button>
+  </div>
+  <div class="bar top"></div><div class="bar bot"></div>
+</div>
+<div id="flash"></div>
+<noscript><p>Entering the realm… <a href="home/index.html">tap here to continue</a>.</p></noscript>
+<script>
+(function () {
+  'use strict';
+  var HOME = 'home/index.html';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  $('enter').focus({ preventScroll: true });
+
+  var going = false;
+  function enter() {
+    if (going) return; going = true;
+    document.body.classList.add('leaving'); $('flash').className = 'on';
+    setTimeout(function () { location.href = HOME; }, reduce ? 0 : 1400);
+  }
+  $('enter').addEventListener('click', enter);
+
+  // Rising embers. Paused when the tab is hidden; fewer on small screens.
+  var cv = $('embers'), cx = cv.getContext('2d'), W, H, P = [], raf;
+  function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  function spawn(init) { return { x: Math.random() * W, y: init ? Math.random() * H : H + 10, r: Math.random() * 2 + .4, v: Math.random() * .7 + .25, d: Math.random() * 2 * Math.PI, a: Math.random() * .7 + .2 }; }
+  function frame() {
+    cx.clearRect(0, 0, W, H);
+    P.forEach(function (p, i) {
+      p.y -= p.v; p.d += .02; p.x += Math.sin(p.d) * .5;
+      if (p.y < -10) P[i] = spawn(false);
+      cx.beginPath(); cx.fillStyle = 'rgba(255,' + (150 + p.r * 30 | 0) + ',60,' + p.a + ')'; cx.shadowBlur = 8; cx.shadowColor = '#e0a040';
+      cx.arc(p.x, p.y, p.r, 0, 6.3); cx.fill();
+    });
+    raf = requestAnimationFrame(frame);
+  }
+  if (!reduce) {
+    size(); for (var i = 0; i < (innerWidth < 700 ? 35 : 80); i++) P.push(spawn(true));
+    frame(); addEventListener('resize', size);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) cancelAnimationFrame(raf); else frame(); });
+  }
+})();
+</script>
+</body>
+</html>

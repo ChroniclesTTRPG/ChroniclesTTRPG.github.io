@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /home/
+Disallow: /nexus/
+
+Sitemap: https://chroniclesttrpg.github.io/sitemap.xml

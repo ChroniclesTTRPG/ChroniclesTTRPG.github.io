@@ -1,0 +1,22 @@
+rules_version = '2';
+// Firebase Storage rules (maps are uploaded to maps/{campaignId}/{file}.jpg).
+// Deploy with: firebase deploy --only storage
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isMember() { return request.auth != null && request.auth.token.firebase.sign_in_provider != 'anonymous'; }
+    function fs()       { return firestore.get(/databases/(default)/documents); }
+    function dmOrPlayer(cid) {
+      let u = firestore.get(/databases/(default)/documents/users/$(request.auth.uid));
+      let c = firestore.get(/databases/(default)/documents/campaigns/$(cid));
+      return c.data.dmId == request.auth.uid || cid in u.data.get('joinedCampaigns', []);
+    }
+    match /maps/{campaignId}/{file} {
+      allow read:   if request.auth != null;                 // images are shown by URL; keep sign-in required
+      allow create: if isMember() && dmOrPlayer(campaignId)
+                    && request.resource.size < 6 * 1024 * 1024
+                    && request.resource.contentType.matches('image/.*');
+      allow update, delete: if isMember() && dmOrPlayer(campaignId);
+    }
+    match /{allPaths=**} { allow read, write: if false; }
+  }
+}

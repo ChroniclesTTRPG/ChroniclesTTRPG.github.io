@@ -1,0 +1,78 @@
+/* Book interiors (Player's Handbook, DM Handbook, World Lore): contents column, editing toolbar, page, page-turns.
+   Layered over howtoplay.css and books.css. */
+
+/* ---- the desk the book lies on ---- */
+body[data-book] .book-canvas{padding:0 48px 64px;overflow:visible;background:
+  radial-gradient(ellipse 60% 40% at 50% 0,rgba(214,160,80,.16),transparent 70%),
+  repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 190px),
+  linear-gradient(#21150d,#0f0a06)}
+body[data-book] .book-page-wrapper{max-width:980px;gap:0;padding-top:20px}
+
+/* ---- contents column: a table of contents, not a button stack ---- */
+body[data-book] .toc-sidebar{width:290px}
+body[data-book] .toc-header{padding:30px 26px 14px;text-align:left}
+body[data-book] .toc-header h2{font-size:.95rem;letter-spacing:.34em;font-weight:700}
+body[data-book] .toc-subtitle{font-size:.7rem}
+body[data-book] .toc-list-wrapper{padding:4px 14px 12px 0}
+body[data-book] .toc-item{background:transparent;border:0;border-bottom:1px solid rgba(197,160,89,.14);border-radius:0;margin:0;padding:10px 26px 10px 26px;gap:10px;position:relative;color:#d8c791}
+body[data-book] .toc-item:hover{background:rgba(197,160,89,.09);color:#fff4cf}
+body[data-book] .toc-item.active{background:rgba(197,160,89,.12);border-left:0;color:#fff4cf;font-weight:600}
+body[data-book] .toc-item.active::after{content:"";position:absolute;right:12px;top:-1px;width:13px;height:26px;background:var(--accent);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}                       /* ribbon bookmark */
+body[data-book] .toc-item.active::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+body[data-book] .toc-page-num{order:3;background:none;border:0;padding:0 14px 0 0;min-width:22px;text-align:right;font:italic 600 .85rem Lora,serif;color:#8a7343}
+body[data-book] .toc-title{order:2;display:flex;align-items:baseline;gap:8px;font:600 .93rem/1.3 Lora,serif;text-overflow:clip;white-space:normal}
+body[data-book] .toc-title::after{content:"";flex:1;min-width:12px;border-bottom:1px dotted rgba(197,160,89,.45);transform:translateY(-3px)}  /* dot leader */
+body[data-book] .toc-order-controls{order:4;opacity:0;transition:opacity .15s}
+body[data-book] .toc-item:hover .toc-order-controls{opacity:1}
+body:not(.is-dm)[data-book] .toc-drag-handle,body:not(.is-dm)[data-book] .toc-order-controls,body:not(.is-dm)[data-book] .toc-subtitle,body:not(.is-dm)[data-book] .toc-add-btn{display:none}
+body[data-book] .toc-sidebar > div:last-child{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:14px 18px 18px;background:#0e0804;border-top:1px solid rgba(197,160,89,.3)}
+body[data-book] .toc-sidebar > div:last-child > *{margin:0}
+body[data-book] .toc-add-btn{padding:10px 4px;font-size:9.5px;line-height:1.25;letter-spacing:.04em;background:transparent;border:1px dashed rgba(197,160,89,.5);box-shadow:none;border-radius:2px}
+body[data-book] .toc-add-btn:hover{background:rgba(197,160,89,.15);color:#fff4cf!important;border-color:var(--gold)}
+body[data-book] .toc-return-btn{grid-column:1/-1;background:transparent;color:var(--gold)!important;border:1px solid var(--gold);border-radius:2px;box-shadow:none;letter-spacing:.14em;text-transform:uppercase}
+body[data-book] .toc-return-btn:hover{background:var(--gold);color:#120b07!important}
+
+/* ---- editing toolbar: one slim bar that stays in view while you write ---- */
+body[data-book] .page-dm-toolbar{position:sticky;top:10px;z-index:60;gap:0;padding:0;margin-bottom:22px;flex-wrap:wrap;align-items:stretch;
+  background:linear-gradient(#1f140c,#140c07);border:1px solid rgba(197,160,89,.55);border-radius:3px;box-shadow:0 10px 24px rgba(0,0,0,.6)}
+body[data-book] .toolbar-group{flex-direction:row;align-items:center;gap:8px;padding:7px 14px;border-right:1px solid rgba(197,160,89,.2)}
+body[data-book] .toolbar-group.ml-auto{margin-left:auto;border-right:0}
+body[data-book] .toolbar-group-title{font:700 8px Cinzel,serif;letter-spacing:.18em;color:#8a7343}
+body[data-book] .toolbar-group-title i{display:none}
+body[data-book] .toolbar-subgroup{gap:2px}
+body[data-book] .toolbar-btn,body[data-book] .phb-select,body[data-book] .phb-btn-danger{background:transparent;border:1px solid transparent;border-radius:2px;padding:5px 9px;font:600 11px Lora,serif;color:#e8d9a8!important;letter-spacing:0}
+body[data-book] .toolbar-btn:hover,body[data-book] .phb-select:hover{background:rgba(197,160,89,.18);border-color:rgba(197,160,89,.5);color:#fff4cf!important}
+body[data-book] .phb-select{border-color:rgba(197,160,89,.4)}
+body[data-book] .sync-btn{background:var(--gold)!important;color:#120b07!important;border-color:var(--gold)!important}
+body[data-book] .sync-btn:hover{background:#e0bd73!important}
+body[data-book] .phb-btn-danger{color:#e59a8f!important}
+body[data-book] .phb-btn-danger:hover{background:rgba(139,38,29,.5);border-color:#8b261d;color:#fff!important}
+body[data-book] .floating-formatting-bar{top:auto;bottom:22px;right:28px;border-radius:3px;border:1px solid rgba(197,160,89,.6);background:#140c07;padding:5px 12px}
+body:not(.is-dm)[data-book] .floating-formatting-bar{display:none}
+body[data-book] .fmt-btn-group button{border-radius:2px;width:26px;height:26px}
+
+/* ---- the page: a printed leaf with thickness, two even columns ---- */
+body[data-book] .phb-page{padding:84px 72px 84px;min-height:1120px;
+  box-shadow:inset 0 0 0 1px var(--paper-edge),inset 0 0 70px rgba(120,80,30,.16),
+             1px 1px 0 #e6d8b4,2px 2px 0 #c9b78c,3px 3px 0 #e6d8b4,4px 4px 0 #c9b78c,5px 5px 0 #e6d8b4,6px 6px 0 #bba97c,0 30px 50px rgba(0,0,0,.8)}
+body[data-book="lore"] .phb-page{box-shadow:inset 0 0 0 7px var(--paper),inset 0 0 0 8px var(--gold),inset 0 0 0 11px var(--paper),inset 0 0 0 12px rgba(155,107,47,.5),
+  inset 0 0 90px rgba(150,100,40,.25),1px 1px 0 #ecd9a8,2px 2px 0 #cdb479,3px 3px 0 #ecd9a8,4px 4px 0 #cdb479,5px 5px 0 #ecd9a8,0 30px 50px rgba(0,0,0,.8)}
+body[data-book] .phb-page::before{left:72px;right:72px}
+body[data-book] .phb-double-col{column-gap:46px;column-rule:1px solid rgba(139,38,29,.22)}
+body[data-book] .phb-text-block{font-size:1rem;line-height:1.62;text-align:left;hyphens:auto;orphans:2;widows:2;margin-bottom:10px}
+body[data-book="lore"] .phb-text-block{font-size:1.06rem;line-height:1.75}
+body[data-book] .block-omni-controls{top:-15px;background:#1c120b;border-color:rgba(197,160,89,.6)}
+
+/* ---- turning pages ---- */
+body[data-book] .page-footer-nav{background:none;border:0;padding:26px 4px 0}
+body[data-book] .phb-nav-btn{background:transparent;border:0;border-bottom:1px solid transparent;border-radius:0;padding:6px 2px;color:var(--gold)!important;font:600 11px Cinzel,serif;letter-spacing:.22em;text-transform:uppercase}
+body[data-book] .phb-nav-btn:hover:not(:disabled){color:#fff4cf!important;border-bottom-color:var(--gold)}
+body[data-book] .phb-nav-btn:disabled{opacity:.22;cursor:default}
+body[data-book] .page-number-display{font:italic .95rem Lora,serif;color:#a8905a}
+
+@media (max-width:900px){body[data-book] .toc-sidebar{width:230px}body[data-book] .book-canvas{padding:0 14px 40px}body[data-book] .phb-page{padding:80px 26px}body[data-book] .phb-page::before{left:26px;right:26px}body[data-book] .phb-double-col{column-count:1}}
+
+/* columns: keep each block whole and a heading with the block after it, so drop caps never split */
+.phb-double-col .phb-block-wrapper{break-inside:avoid}
+.phb-double-col .phb-block-wrapper:has(.phb-h1,.phb-h2){break-after:avoid}

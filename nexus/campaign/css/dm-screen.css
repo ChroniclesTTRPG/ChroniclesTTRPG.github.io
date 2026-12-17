@@ -1,0 +1,52 @@
+/* DM Screen Specific Overrides */
+body {}
+
+.dm-roller-panel {
+    filter: drop-shadow(0 20px 25px rgba(0, 0, 0, 0.8));
+}
+
+.roster-card {
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.roster-card:hover, .roster-card.selected {
+    border-color: #c5a059 !important;
+    background-color: rgba(197, 160, 89, 0.1) !important;
+    transform: translateX(4px);
+}
+
+.roster-card.selected {
+    border-left-width: 6px !important;
+    border-left-color: #7a1b1b !important;
+}
+
+/* Reused stat box design for mini view */
+.mini-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(197, 160, 89, 0.3);
+    border-radius: 4px;
+    padding: 4px;
+}
+.mini-stat span:first-child {
+    font-size: 8px;
+    color: #8d7d65;
+    text-transform: uppercase;
+    font-family: 'Cinzel', serif;
+}
+.mini-stat span:last-child {
+    font-size: 14px;
+    font-weight: 900;
+    color: #f1e5c5;
+}
+
+#detail-stats .stat-box {
+    text-align: center;
+    padding: 8px;
+    border: 1px dashed rgba(139, 90, 43, 0.4);
+    background: rgba(255,255,255,0.4);
+    border-radius: 4px;
+}

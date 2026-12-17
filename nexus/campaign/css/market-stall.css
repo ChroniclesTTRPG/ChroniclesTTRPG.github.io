@@ -1,0 +1,122 @@
+/* ==========================================================================
+   Merchant Stall (player shop). Markup is rendered by js/market-stall.js.
+   A wooden stall with a striped awning; wares are parchment cards.
+   ========================================================================== */
+.ms-overlay { position: fixed; inset: 0; z-index: 880; display: flex; align-items: center; justify-content: center; padding: 14px; background: radial-gradient(circle at 50% 40%, rgba(60,36,18,.82), rgba(6,4,2,.94)); overflow-y: auto; }
+.ms-overlay.hidden { display: none; }
+body.ms-open { overflow: hidden; }
+
+.ms-frame { position: relative; display: flex; flex-direction: column; width: min(760px, 100%); max-height: min(92vh, 860px); color: #f1e5c5; background: linear-gradient(180deg, #2c1e16, #1a110b 40%, #140d08); border: 3px solid #c5a059; border-radius: 8px; box-shadow: 0 0 0 4px #1a110b, 0 0 0 5px #8b5a2b, 0 30px 70px rgba(0,0,0,.85); overflow: hidden; animation: ms-in .28s ease-out; }
+@keyframes ms-in { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+.ms-frame.shake { animation: ms-shake .45s ease-in-out; }
+.ms-frame.glow { animation: ms-glow .8s ease-out; }
+@keyframes ms-shake { 20% { transform: translateX(-8px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+@keyframes ms-glow { 0% { box-shadow: 0 0 0 4px #1a110b, 0 0 0 5px #8b5a2b, 0 0 60px 10px rgba(232,205,135,.7); } 100% { box-shadow: 0 0 0 4px #1a110b, 0 0 0 5px #8b5a2b, 0 30px 70px rgba(0,0,0,.85); } }
+.ms-frame.is-banned { filter: saturate(.55); }
+
+/* striped awning */
+.ms-awning { flex: none; height: 26px; background: repeating-linear-gradient(90deg, #7a1b1b 0 34px, #e8dcb8 34px 68px); border-bottom: 3px solid #c5a059; box-shadow: 0 6px 10px rgba(0,0,0,.5); position: relative; z-index: 2; }
+.ms-awning::after { content: ''; position: absolute; left: 0; right: 0; bottom: -11px; height: 11px; background: repeating-linear-gradient(90deg, #7a1b1b 0 34px, #e8dcb8 34px 68px); -webkit-mask: radial-gradient(circle at 17px 0, #000 16px, transparent 17px) 0 0 / 34px 11px repeat-x; mask: radial-gradient(circle at 17px 0, #000 16px, transparent 17px) 0 0 / 34px 11px repeat-x; filter: drop-shadow(0 3px 2px rgba(0,0,0,.5)); }
+
+.ms-head { flex: none; display: flex; align-items: center; gap: 14px; padding: 22px 18px 12px; position: relative; }
+.ms-keeper { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
+.ms-keeper h2 { font: 900 22px/1.15 'Cinzel', serif; letter-spacing: .05em; text-transform: uppercase; color: #f6e3a5; text-shadow: 0 2px 4px #000; overflow-wrap: anywhere; }
+.ms-say { margin-top: 3px; font: italic 14px/1.4 'Lora', serif; color: #d9ccaa; }
+
+/* merchant face reacts to how the haggling is going */
+.ms-face { flex: none; position: relative; width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e7b98a, #b9824f 75%); border: 2px solid #5a3a1c; box-shadow: 0 4px 10px rgba(0,0,0,.6), inset 0 -4px 6px rgba(0,0,0,.2); transition: background .3s; }
+.ms-face span { position: absolute; top: 20px; width: 7px; height: 7px; border-radius: 50%; background: #1a110b; }
+.ms-face span:first-child { left: 16px; } .ms-face span:nth-child(2) { right: 16px; }
+.ms-face i { position: absolute; left: 50%; bottom: 12px; width: 24px; height: 12px; transform: translateX(-50%); border: 3px solid #1a110b; border-top: 0; border-radius: 0 0 24px 24px; transition: all .3s; }
+.ms-face.wary { background: radial-gradient(circle at 35% 30%, #dfb283, #a97544 75%); }
+.ms-face.wary i { height: 0; border-radius: 0; border-width: 0 0 3px; width: 20px; }
+.ms-face.wary span { top: 22px; height: 5px; border-radius: 4px 4px 50% 50%; }
+.ms-face.angry { background: radial-gradient(circle at 35% 30%, #d98a6a, #a64a35 75%); }
+.ms-face.angry i { height: 10px; bottom: 9px; border: 3px solid #1a110b; border-bottom: 0; border-radius: 24px 24px 0 0; }
+.ms-face.angry span { top: 21px; height: 5px; transform: rotate(0); }
+.ms-face.angry span:first-child { transform: rotate(18deg); } .ms-face.angry span:nth-child(2) { transform: rotate(-18deg); }
+
+.ms-purse { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.ms-coin { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 4px; background: rgba(0,0,0,.45); border: 1px solid rgba(197,160,89,.45); border-radius: 999px; }
+.ms-coin i { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; font: 900 8px 'Cinzel', serif; color: #1a110b; border: 1px solid rgba(0,0,0,.45); box-shadow: inset 0 1px 2px rgba(255,255,255,.5); }
+.ms-coin b { font: 900 13px 'Cinzel', serif; color: #f1e5c5; }
+.ms-vt i { background: radial-gradient(circle at 35% 30%, #fff3c4, #e0b341); }
+.ms-byt i { background: radial-gradient(circle at 35% 30%, #f3f0e6, #aeb4bd); }
+.ms-cr i { background: radial-gradient(circle at 35% 30%, #f1c9a0, #b8733b); }
+.ms-sc i { background: radial-gradient(circle at 35% 30%, #cfc7b8, #7c705c); }
+.ms-close { position: absolute; top: 14px; right: 10px; width: 30px; height: 30px; font-size: 24px; line-height: 1; color: #c9b793; background: none; border: 0; border-radius: 50%; }
+.ms-close:hover { color: #fff; background: rgba(122,27,27,.6); }
+.ms-head { padding-right: 46px; }
+
+/* tabs */
+.ms-tabs { flex: none; display: flex; align-items: center; gap: 4px; padding: 0 18px; border-bottom: 1px solid rgba(197,160,89,.4); }
+.ms-tabs button { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; font: 700 12px 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; color: #bfae88; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; transition: color .15s, border-color .15s; }
+.ms-tabs button:hover { color: #f1e5c5; }
+.ms-tabs button.on { color: #f6e3a5; border-bottom-color: #c5a059; }
+.ms-tabs button b { padding: 0 7px; font: 900 10px 'Cinzel', serif; color: #1a110b; background: #c5a059; border-radius: 999px; }
+.ms-modes { margin-left: auto; display: flex; gap: 6px; }
+.ms-modes em { padding: 2px 8px; font: 700 9px 'Cinzel', serif; letter-spacing: .1em; text-transform: uppercase; font-style: normal; border-radius: 999px; border: 1px solid; }
+.ms-modes em.advantage { color: #9be39b; border-color: #3f8f3f; background: rgba(40,100,40,.25); }
+.ms-modes em.disadvantage { color: #f0a0a0; border-color: #a33232; background: rgba(120,30,30,.3); }
+
+.ms-body { flex: 1; min-height: 220px; overflow-y: auto; padding: 16px 18px; }
+.ms-grid { display: grid; gap: 10px; }
+.ms-empty { padding: 40px 12px; text-align: center; font: italic 15px 'Lora', serif; color: #bfae88; }
+.ms-ban { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 14px; padding: 16px; text-align: center; background: rgba(122,27,27,.3); border: 1px solid #a33232; border-radius: 6px; }
+.ms-ban i { font-size: 28px; color: #f0a0a0; }
+.ms-ban b { font: 900 15px 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; color: #f6c8c8; }
+.ms-ban span { font: italic 13px 'Lora', serif; color: #e0c0c0; }
+
+/* ware / sell cards (parchment) */
+.ms-card { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; padding: 12px 14px; color: #2c1e16; background: linear-gradient(180deg, #f3e8c8, #e8d9b0); border: 1px solid #8b5a2b; border-left: 5px solid var(--rar, #8b5a2b); border-radius: 4px; box-shadow: 0 3px 8px rgba(0,0,0,.45); transition: transform .15s, box-shadow .15s; }
+.ms-card:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(0,0,0,.55); }
+.ms-card.r-common { --rar: #8d7b5d; } .ms-card.r-uncommon { --rar: #3f8f3f; } .ms-card.r-rare { --rar: #2f6fb5; }
+.ms-card.r-very-rare { --rar: #7a3fb0; } .ms-card.r-legendary, .ms-card.r-artifact { --rar: #d9792b; }
+.ms-art { width: 64px; height: 64px; display: grid; place-items: center; overflow: hidden; font-size: 24px; color: #c5a059; background: #2c1e16; border: 1px solid #8b5a2b; border-radius: 3px; }
+.ms-art img { width: 100%; height: 100%; object-fit: contain; }
+.ms-info { min-width: 0; }
+.ms-info h4 { font: 700 14px/1.25 'Cinzel', serif; letter-spacing: .04em; text-transform: uppercase; color: #5a1111; overflow-wrap: anywhere; }
+.ms-rare, .ms-qty { margin-left: 8px; padding: 1px 7px; font: 900 9px 'Cinzel', serif; font-style: normal; letter-spacing: .08em; color: #f1e5c5; background: #7a3fb0; border-radius: 999px; vertical-align: middle; }
+.ms-qty { background: #7a1b1b; }
+.ms-meta { margin-top: 2px; font: italic 12px 'Lora', serif; color: #4d3d2d; }
+.ms-desc { margin-top: 4px; font: 12px/1.45 'Lora', serif; color: #3d2a1f; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ms-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.ms-price { font: 900 14px 'Cinzel', serif; color: #2c1e16; }
+.ms-price s { font-weight: 600; opacity: .55; margin-right: 4px; }
+.ms-price.down { color: #2f7a2f; } .ms-price.up { color: #a33232; } .ms-price.none { color: #6d5c45; font-style: italic; font-weight: 600; }
+.ms-tries { font: italic 11px 'Lora', serif; color: #6d5c45; }
+.ms-actions { display: flex; flex-direction: column; gap: 6px; min-width: 112px; }
+.ms-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 12px; font: 700 11px 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; color: #f1e5c5; border: 1px solid; border-radius: 3px; cursor: pointer; transition: filter .15s, transform .15s, opacity .15s; }
+.ms-btn:hover:not(:disabled) { filter: brightness(1.18); transform: translateY(-1px); }
+.ms-btn:disabled { opacity: .4; cursor: not-allowed; filter: grayscale(.6); }
+.ms-btn.buy { background: linear-gradient(#3f8f3f, #2a6a2a); border-color: #1d4d1d; }
+.ms-btn.buy.alt { background: linear-gradient(#5a7a3a, #3d5a25); }
+.ms-btn.haggle { background: linear-gradient(#b8741f, #7d4a10); border-color: #5a3508; }
+.ms-btn.steal { background: linear-gradient(#5b2d86, #3b1a5a); border-color: #2a1042; }
+.ms-btn.leave { background: transparent; color: #d9ccaa; border-color: rgba(197,160,89,.6); }
+
+.ms-rare-panel { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 16px; text-align: center; background: radial-gradient(circle at 50% 0, rgba(122,63,176,.25), transparent 70%); border: 1px dashed #7a3fb0; border-radius: 6px; }
+.ms-rare-panel > i { font-size: 34px; color: #b98cf0; filter: drop-shadow(0 0 10px rgba(185,140,240,.7)); }
+.ms-rare-panel h4 { font: 900 16px 'Cinzel', serif; letter-spacing: .1em; text-transform: uppercase; color: #e0c8ff; }
+.ms-rare-panel p { max-width: 380px; font: italic 14px/1.5 'Lora', serif; color: #d9ccaa; }
+
+.ms-foot { flex: none; display: flex; align-items: center; gap: 14px; padding: 10px 18px; border-top: 1px solid rgba(197,160,89,.4); background: rgba(0,0,0,.35); }
+.ms-feed { flex: 1; min-width: 0; font: italic 12px/1.4 'Lora', serif; color: #bfae88; }
+.ms-feed i { margin-right: 4px; color: #c5a059; }
+
+/* result toast inside the stall */
+.ms-flash { position: absolute; left: 50%; bottom: 62px; z-index: 6; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 240px; padding: 10px 20px; text-align: center; border: 1px solid; border-radius: 6px; box-shadow: 0 10px 24px rgba(0,0,0,.7); opacity: 0; pointer-events: none; transform: translate(-50%, 12px); transition: opacity .2s, transform .2s; }
+.ms-flash.show { opacity: 1; transform: translate(-50%, 0); }
+.ms-flash b { font: 900 14px 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; }
+.ms-flash span { font: 13px 'Lora', serif; }
+.ms-flash.good { color: #e4ffe4; background: #1f4d1f; border-color: #4fb04f; }
+.ms-flash.bad { color: #ffe4e4; background: #5a1111; border-color: #d05050; }
+.ms-flash.neutral { color: #f1e5c5; background: #3d2a1f; border-color: #c5a059; }
+
+@media (max-width: 600px) {
+    .ms-head { flex-wrap: wrap; } .ms-purse { justify-content: flex-start; width: 100%; }
+    .ms-card { grid-template-columns: 52px 1fr; } .ms-art { width: 52px; height: 52px; }
+    .ms-actions { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; } .ms-actions .ms-btn { flex: 1; }
+    .ms-tabs { overflow-x: auto; } .ms-tabs button { padding: 9px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .ms-frame, .ms-frame.shake, .ms-frame.glow { animation: none; } }

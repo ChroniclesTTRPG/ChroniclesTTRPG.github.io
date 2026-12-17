@@ -1,0 +1,15 @@
+/* One library, two wings: the same house palette and type on both pages;
+   only the wing accent differs (Custodians = gold, Archivists = crimson). */
+body[data-wing]{--parchment:#f1e5c5;--parchment-dark:#dcc99a;--ink:#2a1a0a}
+body[data-wing="custodians"]{--accent:#c5a059;--accent-dark:#9c7f3f;--brass:#c5a059;--brass-dark:#8f7335;--leather:#3a2616;--leather-dark:#1a110b;--wood-bg:#140d08;--sunlight:#ffe9b8;--wing:#c5a059}
+body[data-wing="archivists"]{--blood-ink:#9b2a24;--rune-glow:#c0463a;--rune-glow-dim:rgba(192,70,58,.4);--leather:#140d08;--wing:#b8423a}
+body[data-wing] .font-heading{font-family:'Cinzel',Georgia,serif!important}
+body[data-wing="archivists"]{font-family:'Lora',Georgia,serif}
+
+#wing-plate{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:10px 14px;border:1px solid var(--wing);border-radius:4px;
+  background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,.15))}
+#wing-plate .wing-emblem{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--wing);color:var(--wing);font-size:15px}
+#wing-plate .wing-name{font:900 1.05rem 'Cinzel',serif;letter-spacing:.2em;text-transform:uppercase;color:#f1e5c5}
+#wing-plate .wing-other{margin-left:auto;font:700 .65rem 'Cinzel',serif;letter-spacing:.2em;text-transform:uppercase;color:var(--wing);text-decoration:none;opacity:.85}
+#wing-plate .wing-other:hover,#wing-plate .wing-other:focus-visible{opacity:1;text-decoration:underline;outline:none}
+@media (max-width:560px){#wing-plate .wing-other{display:none}}

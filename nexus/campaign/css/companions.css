@@ -1,0 +1,166 @@
+/* companions.css */
+
+body { 
+    color: #2c1e16; 
+    overflow-x: hidden;}
+
+.dashboard-bg { 
+    background-color: transparent; 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.card { 
+    transition: all 0.2s; 
+    cursor: pointer; 
+    border-left-width: 4px; 
+    position: relative; 
+    border: 1px solid #584e3f; 
+    background-color: rgba(0,0,0,0.7); 
+    color: #f1e5c5; 
+}
+
+.card:hover { 
+    transform: translateY(-3px); 
+    box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.7); 
+    border-color: #c5a059; 
+}
+
+.status-badge { 
+    position: absolute; 
+    top: 8px; 
+    right: 8px; 
+    font-size: 8px; 
+    font-weight: 900; 
+    padding: 2px 6px; 
+    border-radius: 99px; 
+    text-transform: uppercase; 
+    z-index: 10; 
+    font-family: 'Cinzel', serif;
+}
+
+/* Torn Parchment Paper */
+.torn-paper {
+    background-color: #f1e5c5;
+    background-image: 
+        radial-gradient(circle at center, transparent 0%, rgba(200, 170, 120, 0.4) 100%),
+        url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+    color: #2c1e16;
+    box-shadow: inset 0 0 40px rgba(139, 90, 43, 0.3), 0 20px 40px rgba(0,0,0,0.8);
+    position: relative;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-family: 'Lora', serif;
+}
+
+.torn-paper::before {
+    content: ""; position: absolute; top: -15px; left: 0; right: 0; height: 15px; background: inherit;
+    mask: url("data:image/svg+xml,%3Csvg width='100' height='15' viewBox='0 0 100 15' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,15 L0,5 L5,12 L10,2 L15,10 L20,0 L25,12 L30,4 L35,14 L40,3 L45,11 L50,1 L55,13 L60,2 L65,11 L70,3 L75,14 L80,4 L85,12 L90,1 L95,10 L100,5 L100,15 Z' fill='black'/%3E%3C/svg%3E");
+    -webkit-mask: url("data:image/svg+xml,%3Csvg width='100' height='15' viewBox='0 0 100 15' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,15 L0,5 L5,12 L10,2 L15,10 L20,0 L25,12 L30,4 L35,14 L40,3 L45,11 L50,1 L55,13 L60,2 L65,11 L70,3 L75,14 L80,4 L85,12 L90,1 L95,10 L100,5 L100,15 Z' fill='black'/%3E%3C/svg%3E");
+}
+
+.torn-paper::after {
+    content: ""; position: absolute; bottom: -15px; left: 0; right: 0; height: 15px; background: inherit;
+    mask: url("data:image/svg+xml,%3Csvg width='100' height='15' viewBox='0 0 100 15' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,0 L0,10 L5,3 L10,13 L15,5 L20,15 L25,3 L30,11 L35,1 L40,12 L45,4 L50,14 L55,2 L60,13 L65,4 L70,12 L75,1 L80,11 L85,3 L90,14 L95,5 L100,10 L100,0 Z' fill='black'/%3E%3C/svg%3E");
+    -webkit-mask: url("data:image/svg+xml,%3Csvg width='100' height='15' viewBox='0 0 100 15' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,0 L0,10 L5,3 L10,13 L15,5 L20,15 L25,3 L30,11 L35,1 L40,12 L45,4 L50,14 L55,2 L60,13 L65,4 L70,12 L75,1 L80,11 L85,3 L90,14 L95,5 L100,10 L100,0 Z' fill='black'/%3E%3C/svg%3E");
+}
+
+#companion-sheet input[type="text"], 
+#companion-sheet input[type="number"], 
+#companion-sheet textarea { 
+    color: #2c1e16; 
+    background: transparent; 
+    border: none; 
+    outline: none; 
+    font-weight: 700; 
+}
+
+#companion-sheet input:focus, 
+#companion-sheet textarea:focus { 
+    background-color: rgba(255,255,255,0.4) !important; 
+}
+
+#companion-sheet input[type="checkbox"] { 
+    appearance: auto; 
+    accent-color: #7a1b1b; 
+    cursor: pointer; 
+    border: 1px solid rgba(44, 30, 22, 0.7); 
+}
+
+.modal-overlay { 
+    position: fixed; 
+    inset: 0; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    z-index: 500; 
+    padding: 20px;}
+
+.modal-container { 
+    width: 100%; 
+    max-width: 500px; 
+    padding: 32px; 
+    position: relative;}
+
+.hidden-view { 
+    display: none !important; 
+}
+
+/* Gacha Animations */
+@keyframes shake { 
+    0% { transform: translate(1px, 1px) rotate(0deg); } 
+    10% { transform: translate(-1px, -2px) rotate(-1deg); } 
+    20% { transform: translate(-3px, 0px) rotate(1deg); } 
+    30% { transform: translate(3px, 2px) rotate(0deg); } 
+    40% { transform: translate(1px, -1px) rotate(1deg); } 
+    50% { transform: translate(-1px, 2px) rotate(-1deg); } 
+    60% { transform: translate(-3px, 1px) rotate(0deg); } 
+    70% { transform: translate(3px, 1px) rotate(-1deg); } 
+    80% { transform: translate(-1px, -1px) rotate(1deg); } 
+    90% { transform: translate(1px, 2px) rotate(0deg); } 
+    100% { transform: translate(1px, -2px) rotate(-1deg); } 
+}
+
+.shaking { 
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both infinite; 
+}
+
+.gacha-glow-common { 
+    box-shadow: 0 0 20px rgba(255,255,255,0.6); 
+    border-color: #fff; 
+}
+
+.gacha-glow-rare { 
+    box-shadow: 0 0 25px rgba(59,130,246,0.8); 
+    border-color: #3b82f6; 
+}
+
+.gacha-glow-legendary { 
+    box-shadow: 0 0 35px rgba(245,158,11,1); 
+    border-color: #f59e0b; 
+}
+
+.toast { 
+    position: fixed; 
+    bottom: 20px; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    padding: 12px 24px; 
+    z-index: 1000; 
+    pointer-events: none; 
+    opacity: 0;}
+
+
+

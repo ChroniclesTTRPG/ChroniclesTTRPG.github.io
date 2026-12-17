@@ -1,0 +1,869 @@
+/* css/howtoplay.css - Player's Handbook Authentic Cover & Page Styling */
+
+* { 
+    box-sizing: border-box; 
+}
+
+body {
+    color: #1a0f0a;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;}
+
+.tome-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* ==========================================================================
+   1. FLOATING FORMATTING TOOLBAR
+   ========================================================================== */
+.floating-formatting-bar {
+    position: fixed;
+    top: 20px;
+    right: 40px;
+    z-index: 99999;
+    background: #120b07;
+    border: 2px solid #c5a059;
+    padding: 6px 14px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.85);
+}
+
+.fmt-label {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    color: #c5a059;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.fmt-btn-group {
+    display: flex;
+    gap: 4px;
+}
+
+.fmt-btn-group button {
+    background: #22150c;
+    color: #f3e5ab;
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fmt-btn-group button:hover {
+    background: #8b261d;
+    color: #ffffff;
+    border-color: #f3e5ab;
+}
+
+/* ==========================================================================
+   2. TABLE OF CONTENTS SIDEBAR
+   ========================================================================== */
+.toc-sidebar {
+    width: 320px;
+    background: #120b07;
+    border-right: 3px solid #c5a059;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.toc-header {
+    padding: 24px 20px 12px 20px;
+    text-align: center;
+}
+
+.toc-header h2 {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    color: #c5a059;
+    letter-spacing: 2px;
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.toc-subtitle {
+    font-size: 0.75rem;
+    color: #8a7343;
+    margin: 4px 0 0 0;
+    font-style: italic;
+}
+
+.toc-list-wrapper {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 12px;
+}
+
+.toc-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #c5a059;
+    border: 1px solid rgba(197, 160, 89, 0.2);
+    background: #1a100a;
+}
+
+.toc-item.dragging {
+    opacity: 0.4;
+    border: 2px dashed #c5a059;
+}
+
+.toc-item:hover {
+    background: rgba(197, 160, 89, 0.25);
+    color: #f3e5ab;
+    border-color: #c5a059;
+}
+
+.toc-item.active {
+    background: #8b261d;
+    color: #f3e5ab;
+    font-weight: bold;
+    border-color: #c5a059;
+}
+
+.toc-drag-handle {
+    cursor: grab;
+    color: #8a7343;
+    padding: 2px 4px;
+}
+
+.toc-page-num {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    background: rgba(0,0,0,0.6);
+    padding: 3px 6px;
+    border-radius: 3px;
+    border: 1px solid rgba(197, 160, 89, 0.4);
+}
+
+.toc-title {
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-grow: 1;
+}
+
+.toc-order-controls button {
+    background: transparent;
+    border: none;
+    color: #8a7343;
+    font-size: 10px;
+    cursor: pointer;
+    padding: 0 2px;
+}
+
+.toc-add-btn {
+    width: 100%;
+    padding: 10px;
+    background: #2a180e;
+    color: #f3e5ab !important;
+    border: 1px solid #c5a059;
+    border-radius: 4px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.toc-add-btn:hover { 
+    background: #8b261d; 
+    color: #ffffff !important; 
+    border-color: #f3e5ab;
+}
+
+.toc-return-btn {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    background: #8b261d;
+    color: #ffffff !important;
+    border: 1px solid #c5a059;
+    border-radius: 4px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.toc-return-btn:hover {
+    background: #b83227;
+    border-color: #f3e5ab;
+}
+
+/* ==========================================================================
+   3. DM TOOLBAR
+   ========================================================================== */
+.page-dm-toolbar {
+    background: #120b07;
+    border: 2px solid #c5a059;
+    border-radius: 6px;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    color: #c5a059;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+}
+
+.toolbar-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.toolbar-group-title {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    font-weight: 900;
+    color: #c5a059;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.toolbar-subgroup {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.toolbar-btn {
+    background: #2a180e;
+    color: #f3e5ab !important;
+    border: 1px solid #c5a059;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 700;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+
+.toolbar-btn:hover { 
+    background: #c5a059; 
+    color: #120b07 !important; 
+}
+
+.sync-btn {
+    background: #8b261d !important;
+    border-color: #f3e5ab !important;
+    color: #ffffff !important;
+}
+
+.sync-btn:hover {
+    background: #b83227 !important;
+}
+
+.phb-select {
+    background: #2a180e;
+    color: #f3e5ab !important;
+    border: 1px solid #c5a059;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.phb-btn-danger { 
+    background: #8b261d; 
+    color: #ffffff !important; 
+    border: 1px solid #c5a059; 
+    padding: 6px 12px; 
+    border-radius: 4px; 
+    font-family: 'Cinzel', serif; 
+    font-size: 11px; 
+    font-weight: bold; 
+    cursor: pointer; 
+}
+
+/* ==========================================================================
+   4. HARDCOVER FRONT & BOOK CANVAS
+   ========================================================================== */
+.book-canvas {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 60px;
+    overflow-y: auto;
+    background-color: #0d0906;
+}
+
+.book-page-wrapper {
+    width: 100%;
+    max-width: 1280px; 
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.dnd-hardcover-wrapper {
+    position: relative;
+    width: 100%;
+    height: 1450px;
+    background: #050302;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.95), 0 0 0 3px #1a0f0a;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.dnd-cover-bg-art-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.dnd-cover-bg-art {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dnd-cover-header {
+    position: relative;
+    z-index: 10;
+    padding: 70px 50px 0 50px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0) 100%);
+}
+
+.dnd-cover-main-title {
+    font-family: 'Cinzel', serif;
+    font-size: 4.8rem;
+    font-weight: 900;
+    color: #ffffff !important;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin: 0;
+    text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 6px 20px rgba(0,0,0,0.9);
+}
+
+.dnd-red-slash-line {
+    height: 4px;
+    width: 85%;
+    margin: 16px auto 0 auto;
+    background: linear-gradient(90deg, transparent, #cc2200 15%, #cc2200 85%, transparent);
+}
+
+.dnd-cover-footer {
+    position: relative;
+    z-index: 10;
+    padding: 0 50px 70px 50px;
+    text-align: center;
+    background: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0) 100%);
+}
+
+.dnd-banner-ribbon {
+    display: inline-block;
+    background: #cc2200;
+    padding: 12px 42px;
+    letter-spacing: 2px;
+    transform: skewX(-12deg);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.dnd-banner-text {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: #ffffff !important;
+    display: inline-block;
+    transform: skewX(12deg);
+    outline: none;
+}
+
+.dnd-cover-subtext {
+    font-family: 'Lora', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: #ffffff !important;
+    margin-top: 24px;
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   5. DYNAMIC TABLES & OMNI-DIRECTIONAL MOVEMENT
+   ========================================================================== */
+.phb-page {
+    background-color: #f8f1e1;
+    background-image: radial-gradient(circle at center, rgba(255,255,255,0.6) 0%, rgba(235, 215, 180, 0.4) 100%);
+    min-height: 1350px;
+    padding: 70px 80px;
+    border-radius: 6px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.85), 0 0 0 2px #c5a059;
+    position: relative;
+    color: #1a0f0a !important;
+}
+
+.phb-double-col { 
+    column-count: 2; 
+    column-gap: 50px; 
+    column-fill: balance;
+    column-rule: 1px solid rgba(139, 38, 29, 0.25); 
+}
+
+.phb-single-col { 
+    column-count: 1; 
+}
+
+/* Update your existing .phb-block-wrapper */
+.phb-block-wrapper {
+    position: relative;
+    /* REMOVE break-inside and page-break-inside rules from here */
+    margin-bottom: 14px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+/* Add this new rule to protect large elements from splitting across columns */
+.phb-table-wrapper, 
+.phb-art-frame, 
+.phb-sidebar-box, 
+.phb-stat-block,
+.phb-standalone-icon-box {
+    break-inside: avoid-column;
+    page-break-inside: avoid;
+}
+
+/* Omni-Directional Alignment Utilities */
+.block-align-left {
+    float: left;
+    width: 48%;
+    margin-right: 16px;
+    shape-outside: margin-box;
+}
+
+.block-align-right {
+    float: right;
+    width: 48%;
+    margin-left: 16px;
+    shape-outside: margin-box;
+}
+
+.block-align-center {
+    clear: both;
+    width: 100%;
+}
+
+/* Hover Positioning Bar */
+.block-omni-controls {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    display: none;
+    gap: 2px;
+    background: #120b07;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid #c5a059;
+    z-index: 20;
+}
+
+.phb-block-wrapper:hover .block-omni-controls {
+    display: flex;
+}
+
+.block-omni-controls button {
+    background: #2a180e;
+    color: #f3e5ab;
+    border: none;
+    padding: 2px 6px;
+    font-size: 10px;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.block-omni-controls button:hover {
+    background: #8b261d;
+    color: #ffffff;
+}
+
+.block-drag-grip {
+    position: absolute;
+    left: -22px;
+    top: 4px;
+    color: #8b261d;
+    cursor: grab;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    font-size: 14px;
+}
+
+.phb-block-wrapper:hover .block-drag-grip {
+    opacity: 1;
+}
+
+.block-dragging {
+    opacity: 0.3;
+    transform: scale(0.98);
+}
+
+.block-drop-target {
+    border-top: 3px solid #cc2200 !important;
+    padding-top: 4px;
+}
+
+/* Authentic 5e Table Styles */
+.phb-table-wrapper {
+    margin: 16px 0;
+    break-inside: avoid-column;
+}
+
+.phb-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+}
+
+.phb-table th {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    background: #eddca8;
+    color: #1a0f0a;
+    border-bottom: 2px solid #8b261d;
+    padding: 6px 10px;
+    text-align: left;
+}
+
+.phb-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.4);
+}
+
+.phb-table tbody tr:nth-child(even) {
+    background: rgba(237, 220, 168, 0.3);
+}
+
+.table-ctrl-bar {
+    display: flex;
+    gap: 4px;
+    justify-content: flex-end;
+}
+
+.tbl-ctrl-btn {
+    background: #22150c;
+    color: #f3e5ab !important;
+    border: 1px solid #c5a059;
+    padding: 2px 8px;
+    font-size: 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+}
+
+/* Art Box Styling */
+.phb-art-frame {
+    position: relative;
+    margin: 14px 0;
+    break-inside: avoid-column;
+}
+
+.phb-art-frame img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border: 1px solid #c5a059;
+    display: block;
+}
+
+.phb-img-caption {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #5a4628 !important;
+    text-align: center;
+    margin-top: 6px;
+    outline: none;
+    padding: 2px;
+}
+
+.img-control-bar {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+    justify-content: center;
+}
+
+.img-ctrl-btn {
+    background: #22150c;
+    color: #f3e5ab !important;
+    border: 1px solid #c5a059;
+    padding: 3px 8px;
+    font-size: 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+}
+
+.img-layout-select {
+    background: #22150c;
+    color: #f3e5ab !important;
+    border: 1px solid #c5a059;
+    padding: 2px 6px;
+    font-size: 10px;
+    border-radius: 3px;
+    font-family: 'Cinzel', serif;
+}
+
+/* ==========================================================================
+   6. BOXES & TYPOGRAPHY
+   ========================================================================== */
+.phb-h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: #8b261d !important;
+    border-bottom: 2px solid #8b261d;
+    padding-bottom: 4px;
+    margin: 16px 0 10px 0;
+}
+
+.phb-h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1a0f0a !important;
+    border-bottom: 1px solid #c5a059;
+    padding-bottom: 2px;
+    margin: 14px 0 8px 0;
+}
+
+.phb-text-block { 
+    font-size: 1.05rem; 
+    line-height: 1.65; 
+    color: #1a0f0a !important; 
+    margin-bottom: 12px; 
+    text-align: justify;
+}
+
+.phb-sidebar-box {
+    background: #eddca8;
+    border: 2px solid #c5a059;
+    padding: 16px 20px;
+    margin: 14px 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    break-inside: avoid-column;
+}
+
+.phb-stat-block {
+    background: #fbf0d9;
+    border: 2px solid #9c2b1b;
+    border-top: 5px solid #9c2b1b;
+    padding: 16px 20px;
+    margin: 14px 0;
+    break-inside: avoid-column;
+}
+
+.page-footer-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    background: #120b07;
+    border: 1px solid #c5a059;
+    border-radius: 6px;
+}
+
+.phb-nav-btn {
+    background: #8b261d;
+    color: #f3e5ab !important;
+    border: 1px solid #c5a059;
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.block-del-btn { 
+    position: absolute; 
+    right: -10px; 
+    top: -10px; 
+    background: #8b261d; 
+    color: #ffffff !important; 
+    border: 1px solid #c5a059; 
+    border-radius: 50%; 
+    width: 24px; 
+    height: 24px; 
+    display: none; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 12px; 
+    cursor: pointer; 
+    z-index: 10; 
+}
+
+.phb-block-wrapper:hover .block-del-btn { display: flex; }
+
+/* Add this anywhere in howtoplay.css to fix editable outlines */
+.dm-editable:focus {
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.05); /* Subtle highlight when editing */
+    border-radius: 4px;
+}
+
+/* Update your existing .dnd-cover-main-title */
+.dnd-cover-main-title {
+    font-family: 'Cinzel', serif;
+    font-size: 4.8rem;
+    font-weight: 900;
+    color: #ffffff !important;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin: 0;
+    text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 6px 20px rgba(0,0,0,0.9);
+    
+    /* ADD THESE LINES */
+    outline: none;
+    line-height: 1.1;
+    word-wrap: break-word;
+    max-width: 100%;
+}
+/* Brings Hardcover and Full Art buttons to the front */
+.cover-art-dm-controls,
+.full-art-overlay {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 100; 
+    display: flex;
+    gap: 10px;
+}
+
+/* Styles the missing DM upload/paste buttons */
+.cover-control-btn, 
+.img-change-btn {
+    background: #120b07;
+    color: #f3e5ab;
+    border: 1px solid #c5a059;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.8);
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+}
+
+.cover-control-btn:hover, 
+.img-change-btn:hover {
+    background: #8b261d;
+    color: #ffffff;
+}
+
+/* Fixes the Inner Title page button positioning */
+.phb-vignette-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.phb-vignette-wrapper .img-change-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 100;
+}
+/* Image Float & Slide Controls */
+.img-layout-float-left {
+    float: left;
+    margin: 0 16px 12px 0 !important;
+    clear: left;
+}
+
+.img-layout-float-right {
+    float: right;
+    margin: 0 0 12px 16px !important;
+    clear: right;
+}
+
+.img-layout-full-width {
+    column-span: all;
+    width: 100%;
+    margin: 16px 0;
+}
+
+.img-layout-center {
+    clear: both;
+    margin: 14px auto;
+}
+/* Toast Notification Popup */
+.phb-toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #120b07;
+    color: #f3e5ab;
+    border: 2px solid #c5a059;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform: translateY(10px);
+    z-index: 200000;
+}
+
+.phb-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+

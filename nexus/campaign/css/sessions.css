@@ -1,0 +1,16 @@
+.ws{max-width:760px;margin:0 auto;padding:1.5rem 1rem 4rem;color:#f1e6cf;font-family:Lora,serif}
+.ws h1{font:700 1.9rem Cinzel,serif;color:#e6c98b}.ws h2{font:700 1.2rem Cinzel,serif;color:#e6c98b;margin:2rem 0 .6rem;border-bottom:1px solid rgba(189,162,126,.3);padding-bottom:.3rem}
+.ws-back{color:#bda27e;font:.8rem Cinzel,serif;text-decoration:none}.ws-lead,.ws-note{color:#cdbb9c}
+.ws-form{display:grid;gap:.5rem;background:rgba(18,11,7,.6);border:1px solid rgba(189,162,126,.4);border-radius:6px;padding:.8rem;margin:.6rem 0}
+.ws-form[hidden]{display:none}
+.ws input,.ws textarea{background:#1d130b;color:#f1e6cf;border:1px solid #bda27e;border-radius:4px;padding:.45rem;font:inherit;width:100%}
+.ws-check{display:flex;gap:.5rem;align-items:center;font-size:.85rem}.ws-check input{width:auto}
+.ws-btn,.card button{background:#bda27e;color:#2a1f17;border:0;border-radius:4px;padding:.45rem .8rem;font:700 .75rem Cinzel,serif;cursor:pointer}
+.card{background:rgba(251,243,224,.96);color:#2a1f17;border-radius:6px;padding:.9rem 1rem;margin:.7rem 0;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.card h3{font:700 1.05rem Cinzel,serif;margin:0}.card .meta{color:#7a1b1b;font-size:.8rem;margin:.1rem 0 .4rem}
+.card .body{white-space:pre-wrap;margin:.4rem 0}.card img{max-width:100%;border-radius:4px;margin:.4rem 0}
+.rsvp{display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0}.rsvp button{background:#e8dcc0;border:1px solid #bda27e}.rsvp button.on{background:#7a1b1b;color:#fff;border-color:#7a1b1b}
+.tally{font-size:.8rem}.tally b{font-family:Cinzel,serif}.tag{font-size:.65rem;background:#7a1b1b;color:#fff;border-radius:3px;padding:.05rem .35rem;margin-left:.4rem}
+.card .dm{display:flex;gap:.4rem;margin-top:.5rem}.card .dm button{background:none;border:1px solid #7a1b1b;color:#7a1b1b}
+details summary{cursor:pointer;color:#bda27e;margin:.8rem 0}
+.toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:#2a1f17;color:#f1e6cf;padding:.5rem 1rem;border-radius:4px;opacity:0;transition:opacity .3s;z-index:9999}

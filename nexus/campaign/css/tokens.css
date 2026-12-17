@@ -1,0 +1,16 @@
+/* Map tokens: optional, switched on by the DM */
+.map-token{position:absolute;pointer-events:auto;z-index:35;width:0;height:0;touch-action:none}
+.map-token-inner{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;flex-direction:column;align-items:center;cursor:grab}
+.map-token-disc{width:calc(38px * var(--sz,1));height:calc(38px * var(--sz,1));margin:calc(-19px * var(--sz,1)) 0 0 calc(-19px * var(--sz,1));border-radius:50%;border:3px solid #f1e6cf;box-shadow:0 2px 6px rgba(0,0,0,.7);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:#fff;font:700 .75rem Cinzel,serif;text-shadow:0 1px 2px #000}
+.map-token.mine .map-token-disc{border-color:#facc15}.map-token.hidden-tok .map-token-disc{opacity:.45;border-style:dashed}
+.map-token.drag .map-token-inner{cursor:grabbing;filter:drop-shadow(0 0 8px #facc15)}
+.map-token-name{margin:2px 0 0 calc(-19px * var(--sz,1));font:.6rem Cinzel,serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;white-space:nowrap;pointer-events:none}
+.token-panel{position:absolute;left:12px;bottom:12px;z-index:60;width:250px;background:rgba(18,11,7,.92);border:1px solid #bda27e;border-radius:6px;padding:.6rem;color:#f1e6cf;font-size:.75rem}
+.tp-row{display:flex;gap:.3rem;margin:.3rem 0;align-items:center}
+.token-panel input[type=text],.token-panel input:not([type]),.token-panel select{min-width:0;flex:1;background:#1d130b;color:#f1e6cf;border:1px solid #bda27e;border-radius:3px;padding:.25rem}
+.token-panel input[type=color]{width:2rem;height:1.7rem;padding:0;flex:none}
+.token-panel button{background:#bda27e;color:#2a1f17;border:0;border-radius:3px;padding:.3rem .5rem;cursor:pointer;font:700 .65rem Cinzel,serif;flex:1}
+#tp-list{list-style:none;margin:.4rem 0 0;padding:0;max-height:140px;overflow:auto}
+#tp-list li{display:flex;gap:.4rem;align-items:center;padding:.2rem 0;border-bottom:1px solid rgba(189,162,126,.2)}
+#tp-list li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tp-list button{flex:none;background:none;color:#bda27e;border:1px solid #bda27e;padding:.1rem .4rem}

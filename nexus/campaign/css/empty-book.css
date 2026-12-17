@@ -1,0 +1,10 @@
+body .empty-book-state{max-width:560px;margin:12vh auto;padding:2.5rem 2rem;text-align:center;color:#f1e6cf;background:rgba(20,12,6,.55);border:1px solid rgba(189,162,126,.45);border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+body .empty-book-state>i{font-size:2.5rem;color:#bda27e;margin-bottom:1rem}
+body .empty-book-state h2{font-family:Cinzel,serif;font-size:1.5rem;letter-spacing:.08em;color:#f1e6cf;margin:0 0 .75rem}
+body .empty-book-state p{font-family:Lora,serif;font-style:italic;opacity:.85;margin:0 0 1.5rem}
+body .empty-book-state .phb-btn-primary,.empty-book-alt button{font-family:Cinzel,serif;cursor:pointer}
+body .empty-book-state .phb-btn-primary{background:#bda27e;color:#2a1f17;border:0;border-radius:4px;padding:.75rem 1.5rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}
+body .empty-book-state .phb-btn-primary:hover{background:#d2b98f}
+body .empty-book-alt{margin-top:1.25rem;font-size:.8rem;opacity:.85}
+body .empty-book-alt button{background:none;border:0;border-bottom:1px dotted #bda27e;color:#e8d9b8;margin:0 .35rem;padding:0}
+body .empty-book-alt button:hover{color:#fff}

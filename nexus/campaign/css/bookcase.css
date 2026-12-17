@@ -1,0 +1,94 @@
+/* The library as a room: a wooden bookcase, books standing on shelves by their spines, a reading desk, a working dock.
+   Layered over library.css / arch.css / wings.css; each wing sets its own wood and trim. */
+body[data-wing="custodians"]{--case:#4a2f1a;--case-hi:#6e4a2b;--case-lo:#2a190d;--trim:#c5a059}
+body[data-wing="archivists"]{--case:#2c1a1c;--case-hi:#52302f;--case-lo:#170c0d;--trim:#b8423a}
+body[data-wing]{background:radial-gradient(ellipse 70% 45% at 50% 0,rgba(225,170,90,.18),transparent 70%),linear-gradient(#1b110b,#0e0805)}
+
+/* room heading */
+#library-view > div:first-child{display:block;text-align:center;border:0;margin-bottom:34px;padding-bottom:0}
+#library-view > div:first-child > div:first-child h2{font-size:2rem;letter-spacing:.3em;text-shadow:0 2px 0 #000a}
+#library-view > div:first-child > div:first-child h2::after{content:"";display:block;width:140px;height:1px;margin:12px auto 10px;background:linear-gradient(90deg,transparent,var(--trim),transparent)}
+#library-actions-container{margin-top:14px}
+
+/* the bookcase */
+#library-shelves-container{position:relative;display:block;padding:54px 30px 34px;
+  background:linear-gradient(90deg,var(--case-lo),var(--case) 2.5%,var(--case) 97.5%,var(--case-lo));
+  border:1px solid #000a;border-radius:4px 4px 2px 2px;
+  box-shadow:0 40px 70px #000b,inset 0 0 0 2px #0007,inset 0 0 0 6px rgba(255,255,255,.04)}
+#library-shelves-container > *{margin-top:0!important}
+#library-shelves-container::before{content:"";position:absolute;left:-16px;right:-16px;top:-2px;height:34px;border:1px solid #000a;border-radius:3px;
+  background:linear-gradient(var(--case-hi),var(--case) 55%,var(--case-lo));box-shadow:0 8px 16px #0009,inset 0 1px 0 rgba(255,255,255,.18)}
+#library-shelves-container::after{content:"";position:absolute;left:-10px;right:-10px;bottom:-14px;height:14px;background:linear-gradient(var(--case),var(--case-lo));
+  border:1px solid #000a;border-radius:0 0 3px 3px;box-shadow:0 14px 20px #000a}
+
+/* one shelf: dark back panel, books, a plank under them */
+.library-shelf{display:flex!important;flex-wrap:wrap;align-items:flex-end;gap:0 2px;min-height:262px;padding:22px 20px 0;margin:0 0 46px!important;position:relative;
+  background:linear-gradient(#090503,#150c07 55%,#1d1109);border:0;border-radius:0;
+  box-shadow:inset 0 16px 26px #000d,inset 12px 0 20px #000a,inset -12px 0 20px #000a}
+.library-shelf:last-child{margin-bottom:0!important}
+.library-shelf::after{content:"";position:absolute;left:-30px;right:-30px;bottom:-16px;height:16px;z-index:3;border-radius:1px;
+  background:linear-gradient(var(--case-hi),var(--case) 45%,var(--case-lo));box-shadow:0 10px 14px #000b,inset 0 1px 0 rgba(255,255,255,.2)}
+.library-shelf > div:only-child{width:100%;align-self:center}
+
+/* a book on the shelf: a spine */
+.library-shelf .book-item{--w:48px;--h:226px;--foil:#dcba6c;flex:none;position:relative;z-index:1;margin:0;width:auto;display:block;transform-origin:50% 100%;transition:transform .22s ease}
+.book-item:nth-child(7n+1){--w:46px;--h:226px}.book-item:nth-child(7n+2){--w:56px;--h:246px}.book-item:nth-child(7n+3){--w:41px;--h:208px}
+.book-item:nth-child(7n+4){--w:60px;--h:236px}.book-item:nth-child(7n+5){--w:48px;--h:252px}.book-item:nth-child(7n+6){--w:44px;--h:218px}.book-item:nth-child(7n){--w:52px;--h:232px}
+.library-shelf .book-item:hover{transform:translateY(-16px)}
+.library-shelf:last-of-type .book-item:last-child:not(:first-child){transform:rotate(-7deg);margin-left:8px}
+.library-shelf:last-of-type .book-item:last-child:not(:first-child):hover{transform:rotate(-7deg) translateY(-12px)}
+.library-shelf .book-cover{width:var(--w)!important;height:var(--h)!important;padding:0!important;border:0!important;border-radius:3px 3px 1px 1px!important;display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 3px 0 4px rgba(255,255,255,.16),inset -4px 0 6px rgba(0,0,0,.55),3px 0 4px rgba(0,0,0,.7)!important;color:var(--foil)}
+.library-shelf .book-cover::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);pointer-events:none}
+.library-shelf .book-decoration{inset:15px 0!important;border:0!important;border-top:2px solid var(--foil)!important;border-bottom:2px solid var(--foil)!important;border-radius:0!important;opacity:.85}
+.library-shelf .book-decoration::before,.library-shelf .book-decoration::after{content:"";position:absolute;left:0;right:0;border-top:1px solid var(--foil)}
+.library-shelf .book-decoration::before{top:4px}.library-shelf .book-decoration::after{bottom:4px}
+.library-shelf .book-title{writing-mode:vertical-rl;transform:rotate(180deg);max-height:calc(var(--h) - 64px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font:700 12px/1 Cinzel,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--foil)!important;text-shadow:0 1px 0 rgba(0,0,0,.55)}
+.library-shelf .book-author{display:none}
+
+/* bindings by kind of volume */
+.library-shelf .type-book .book-cover{background:linear-gradient(90deg,#27402f,#355842 45%,#1c3024)}
+.library-shelf .type-journal .book-cover{background:linear-gradient(90deg,#4a1f19,#6a2e25 45%,#341510)}
+.library-shelf .type-textbook .book-cover{background:linear-gradient(90deg,#222f45,#2f4262 45%,#18212f)}
+.library-shelf .type-song .book-cover{background:linear-gradient(90deg,#472941,#63395a 45%,#311a2d)}
+.library-shelf .type-manuscript .book-cover{background:linear-gradient(90deg,#b4a37a,#d3c398 45%,#9b8a62);--foil:#4a3418}
+.library-shelf .type-newspaper .book-cover{background:linear-gradient(90deg,#a9a290,#c7c0ac 45%,#8f8878);--foil:#2e2a22}
+.library-shelf .type-parchment .book-cover{background:linear-gradient(90deg,#a88c58,#c6a96f 45%,#8e7547);--foil:#3a2810}
+.library-shelf .type-manuscript,.library-shelf .type-newspaper,.library-shelf .type-parchment{--foil:#3a2a14}
+.library-shelf .type-manuscript .book-title,.library-shelf .type-newspaper .book-title,.library-shelf .type-parchment .book-title{text-shadow:none}
+.library-shelf .book-item:nth-child(3n+2) .book-cover{filter:brightness(.9) saturate(1.1)}
+.library-shelf .book-item:nth-child(4n) .book-cover{filter:brightness(1.08)}
+
+/* label on hover, status, DM controls */
+.library-shelf .book-item::after{content:attr(data-title);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;
+  background:#120b07;color:#f3e5ab;border:1px solid var(--trim);padding:4px 10px;font:600 11px Cinzel,serif;letter-spacing:.06em;opacity:0;pointer-events:none;transition:opacity .15s;z-index:30}
+.library-shelf .book-item:hover::after{opacity:1}
+.library-shelf .badge-new{top:7px!important;left:50%!important;right:auto!important;transform:translateX(-50%);width:9px;height:9px;padding:0!important;font-size:0!important;border-radius:50%;background:#f0c35a;border:0;box-shadow:0 0 9px #f0c35a;animation:none}
+.library-shelf .badge-personal{top:-10px!important;left:50%!important;right:auto!important;transform:translateX(-50%);white-space:nowrap;font-size:8px;padding:2px 6px;border-radius:2px}
+.library-shelf .book-item.is-personal{transform:translateY(-12px)}
+.library-shelf .book-dm-controls{bottom:auto!important;top:0!important;left:calc(100% + 6px)!important;transform:none!important;flex-direction:column;width:96px;padding:6px;gap:5px}
+.library-shelf .book-item:hover .book-dm-controls{bottom:auto!important;opacity:1}
+.library-shelf .book-item:nth-last-child(-n+2) .book-dm-controls{left:auto!important;right:calc(100% + 6px)}
+.library-shelf .book-dm-controls select{width:100%}
+
+/* ---- reading desk: an open volume, one measure of text ---- */
+.book-cover-wrap{max-width:860px;padding:10px 14px 10px 44px;border-radius:4px 10px 10px 4px;background-color:var(--case-lo);border:1px solid #000a;
+  box-shadow:0 44px 60px -18px #000d,inset 10px 0 20px #000a,inset 0 0 0 3px rgba(255,255,255,.03)}
+.desk-pages{padding:64px clamp(24px,8vw,92px) 84px;border-radius:2px 6px 6px 2px;
+  box-shadow:inset 18px 0 28px rgba(60,35,10,.22),1px 1px 0 #e6d8b4,2px 2px 0 #c9b78c,3px 3px 0 #e6d8b4,4px 4px 0 #bba97c}
+.desk-header{margin-bottom:42px;padding-bottom:22px;border-bottom:3px double var(--trim)}
+.desk-title{font-size:2.3rem;letter-spacing:.06em}
+.desk-meta{letter-spacing:.3em;font-size:11px}
+.manual-p{font-size:1.06rem;line-height:1.75;text-align:left;hyphens:auto;max-width:62ch;margin-left:auto;margin-right:auto}
+.manual-h3{font-size:1.25rem;letter-spacing:.12em;border-bottom:1px solid rgba(139,38,29,.35);max-width:62ch;margin-left:auto;margin-right:auto}
+#desk-content-container > .content-block:first-child .manual-p::first-letter{float:left;font:900 3.4rem/.85 Cinzel,serif;color:var(--accent-dark,#7a1b1b);padding:6px 9px 0 0}
+
+/* ---- working dock: a slim bar, not a panel of big buttons ---- */
+#dm-global-controls{min-width:0!important;width:auto;max-width:94vw;flex-direction:row;align-items:center;gap:4px;padding:5px 10px;border-radius:3px;border-top-width:1px;bottom:18px;
+  background:linear-gradient(#21150d,#130b07);border:1px solid rgba(197,160,89,.5)}
+#dm-global-controls #dm-toolbar-title{margin:0!important;padding:0 12px 0 4px!important;width:auto;border:0!important;border-right:1px solid rgba(197,160,89,.3)!important;white-space:nowrap;font-size:9px;letter-spacing:.18em}
+#dm-global-controls #toolbar-library,#dm-global-controls #toolbar-desk{gap:2px!important;flex-wrap:nowrap;overflow-x:auto}
+#dm-global-controls .arch-btn{padding:6px 10px;font-size:10px;letter-spacing:.06em;background:transparent;border:1px solid transparent;box-shadow:none;color:#e8d9a8;transform:none}
+#dm-global-controls .arch-btn:hover{background:rgba(197,160,89,.18);border-color:rgba(197,160,89,.5);color:#fff4cf}
+@media(max-width:700px){.library-shelf{padding:18px 8px 0}.library-shelf .book-item{--w:38px!important}#library-shelves-container{padding:50px 12px 30px}#dm-global-controls{flex-wrap:wrap;justify-content:center}}

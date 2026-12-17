@@ -1,0 +1,4 @@
+/* Graveyard — page-specific only. Everything else comes from assets/theme.css */
+.tombstone img { filter: grayscale(1); opacity: .6; }
+.tombstone:hover img { opacity: .85; }
+.hidden-view { display: none !important; }

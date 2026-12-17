@@ -1,0 +1,582 @@
+/* css/worldlore.css - World Lore Player's Handbook Style */
+
+* { 
+    box-sizing: border-box; 
+}
+
+body {
+    color: #1a0f0a;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;}
+
+.tome-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* ==========================================================================
+   1. TABLE OF CONTENTS SIDEBAR (Left)
+   ========================================================================== */
+.toc-sidebar {
+    width: 300px;
+    background: #120b07;
+    border-right: 3px solid #c5a059;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.toc-header {
+    padding: 24px 20px 12px 20px;
+    text-align: center;
+}
+
+.toc-header h2 {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    color: #c5a059;
+    letter-spacing: 2px;
+    font-size: 1.3rem;
+    margin: 0 0 8px 0;
+}
+
+.toc-list-wrapper {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 12px;
+}
+
+.toc-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    margin-bottom: 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #c5a059;
+    border: 1px solid rgba(197, 160, 89, 0.2);
+    background: #1a100a;
+}
+
+.toc-item:hover {
+    background: rgba(197, 160, 89, 0.25);
+    color: #f3e5ab;
+    border-color: #c5a059;
+}
+
+.toc-item.active {
+    background: #8b261d;
+    color: #f3e5ab;
+    font-weight: bold;
+    border-color: #c5a059;
+}
+
+.toc-page-num {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    background: rgba(0,0,0,0.6);
+    padding: 3px 8px;
+    border-radius: 3px;
+    border: 1px solid rgba(197, 160, 89, 0.4);
+}
+
+.toc-title {
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.toc-add-btn {
+    width: 100%;
+    padding: 10px;
+    background: #22150c;
+    color: #c5a059;
+    border: 1px solid rgba(197, 160, 89, 0.5);
+    border-radius: 4px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.toc-add-btn:hover { 
+    background: #8b261d; 
+    color: #f3e5ab; 
+    border-color: #f3e5ab;
+}
+
+.toc-return-btn {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    background: #8b261d;
+    color: #f3e5ab !important;
+    border: 1px solid #c5a059;
+    border-radius: 4px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+.toc-return-btn:hover {
+    background: #b83227;
+    border-color: #f3e5ab;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+/* ==========================================================================
+   2. AUTHENTIC 5E HARDCOVER FRONT & CANVAS
+   ========================================================================== */
+.book-canvas {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 60px;
+    overflow-y: auto;
+    background-color: #0d0906;
+}
+
+.book-page-wrapper {
+    width: 100%;
+    max-width: 1050px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.dnd-hardcover-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 1250px;
+    background: #050302;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.95), 0 0 0 3px #1a0f0a;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.dnd-cover-bg-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.cover-art-dm-controls {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 50;
+    display: flex;
+    gap: 8px;
+    background: rgba(18, 11, 7, 0.85);
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #c5a059;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.8);
+}
+
+.cover-control-btn {
+    background: #8b261d;
+    color: #f3e5ab !important;
+    border: 1px solid #c5a059;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.cover-control-btn:hover {
+    background: #b83227;
+}
+
+.dnd-cover-header {
+    position: relative;
+    z-index: 10;
+    padding: 50px 40px 0 40px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0) 100%);
+}
+
+.dnd-cover-brand-logo {
+    margin-bottom: 6px;
+}
+
+.dnd-ampersand {
+    font-family: 'Cinzel', serif;
+    font-size: 3.2rem;
+    font-weight: 900;
+    color: #cc2200;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.9);
+}
+
+.dnd-cover-main-title {
+    font-family: 'Cinzel', serif;
+    font-size: 4.2rem;
+    font-weight: 900;
+    color: #ffffff !important;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0;
+    text-shadow: 
+        -2px -2px 0 #000, 
+         2px -2px 0 #000, 
+        -2px  2px 0 #000, 
+         2px  2px 0 #000, 
+         0 6px 20px rgba(0,0,0,0.9);
+}
+
+.dnd-red-slash-line {
+    height: 4px;
+    width: 85%;
+    margin: 12px auto 0 auto;
+    background: linear-gradient(90deg, transparent, #cc2200 15%, #cc2200 85%, transparent);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.9);
+}
+
+.dnd-cover-footer {
+    position: relative;
+    z-index: 10;
+    padding: 0 40px 60px 40px;
+    text-align: center;
+    background: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0) 100%);
+}
+
+.dnd-banner-ribbon {
+    display: inline-block;
+    background: #cc2200;
+    padding: 10px 36px;
+    letter-spacing: 2px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.9);
+    transform: skewX(-12deg);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.dnd-banner-text {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 1.25rem;
+    color: #ffffff !important;
+    display: inline-block;
+    transform: skewX(12deg);
+    outline: none;
+    min-width: 120px;
+}
+
+.dnd-banner-text[contenteditable="true"]:focus {
+    background: rgba(0, 0, 0, 0.3) !important;
+    box-shadow: 0 0 0 2px #ffffff;
+    border-radius: 3px;
+    padding: 2px 8px;
+}
+
+.dnd-cover-subtext {
+    font-family: 'Lora', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: #ffffff !important;
+    margin-top: 20px;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 0 3px 12px rgba(0,0,0,0.95);
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   3. INNER TITLE PAGE & PARCHMENT PAGES
+   ========================================================================== */
+.phb-inner-title-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    padding: 90px 70px 60px 70px;
+}
+
+.phb-inner-main-title {
+    font-family: 'Cinzel', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #22150c !important;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.phb-vignette-wrapper {
+    position: relative;
+    max-width: 80%;
+    margin: 30px 0;
+}
+
+.phb-vignette-art {
+    width: 100%;
+    max-height: 600px;
+    object-fit: contain;
+    mask-image: radial-gradient(circle, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%);
+}
+
+.phb-page {
+    background-color: #f8f1e1;
+    background-image: radial-gradient(circle at center, rgba(255,255,255,0.6) 0%, rgba(235, 215, 180, 0.4) 100%);
+    min-height: 1150px;
+    padding: 60px 70px;
+    border-radius: 6px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.85), 0 0 0 2px #c5a059;
+    position: relative;
+    color: #1a0f0a !important;
+}
+
+.phb-page * {
+    color: #1a0f0a;
+}
+
+.phb-double-col { 
+    column-count: 2; 
+    column-gap: 48px; 
+    column-rule: 1px solid rgba(139, 38, 29, 0.35); 
+}
+.phb-single-col { 
+    column-count: 1; 
+}
+
+/* ==========================================================================
+   4. TYPOGRAPHY & ELEMENTS
+   ========================================================================== */
+.phb-h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.1rem;
+    font-weight: 900;
+    color: #8b261d !important;
+    border-bottom: 2.5px solid #8b261d;
+    padding-bottom: 6px;
+    margin: 20px 0 12px 0;
+    break-after: avoid;
+}
+
+.phb-h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1a0f0a !important;
+    border-bottom: 1.5px solid #c5a059;
+    padding-bottom: 4px;
+    margin: 16px 0 8px 0;
+    break-after: avoid;
+}
+
+.phb-text-block { 
+    font-size: 1.05rem; 
+    line-height: 1.75; 
+    color: #1a0f0a !important; 
+    margin-bottom: 16px; 
+    text-align: justify;
+}
+
+.phb-sidebar-box {
+    background: #eddca8;
+    border: 2px solid #c5a059;
+    padding: 18px 22px;
+    margin: 18px 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    break-inside: avoid;
+}
+
+.phb-stat-block {
+    background: #fbf0d9;
+    border: 2px solid #9c2b1b;
+    border-top: 6px solid #9c2b1b;
+    padding: 18px 22px;
+    margin: 18px 0;
+    break-inside: avoid;
+}
+
+.phb-header-divider {
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, #c5a059, #8b261d, #c5a059, transparent);
+    margin: 12px 0;
+}
+
+/* ==========================================================================
+   5. DM TOOLBAR & NAVIGATION
+   ========================================================================== */
+.page-dm-toolbar {
+    background: #120b07;
+    border: 1px solid #c5a059;
+    border-radius: 6px;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #c5a059;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+}
+
+.page-dm-toolbar * { color: #f3e5ab; }
+
+.toolbar-btn {
+    background: #22150c;
+    color: #f3e5ab !important;
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: bold;
+}
+.toolbar-btn:hover { background: #c5a059; color: #120b07 !important; }
+
+.phb-select {
+    background: #22150c;
+    color: #f3e5ab !important;
+    border: 1px solid #c5a059;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+}
+
+.page-footer-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    background: #120b07;
+    border: 1px solid #c5a059;
+    border-radius: 6px;
+}
+
+.phb-nav-btn {
+    background: #8b261d;
+    color: #f3e5ab !important;
+    border: 1px solid #c5a059;
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.phb-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.page-number-display {
+    font-family: 'Cinzel', serif;
+    color: #c5a059 !important;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.phb-btn-primary { background: #8b261d; color: #f3e5ab !important; border: 1px solid #c5a059; padding: 10px 20px; border-radius: 4px; font-family: 'Cinzel', serif; font-size: 12px; font-weight: bold; cursor: pointer; }
+.phb-btn-secondary { background: #22150c; color: #c5a059 !important; border: 1px solid #c5a059; padding: 10px 20px; border-radius: 4px; font-family: 'Cinzel', serif; font-size: 12px; font-weight: bold; cursor: pointer; }
+.phb-btn-danger { background: #8b261d; color: #ffffff !important; border: 1px solid #c5a059; padding: 6px 14px; border-radius: 4px; font-family: 'Cinzel', serif; font-size: 11px; font-weight: bold; cursor: pointer; }
+
+.block-del-btn { position: absolute; right: -10px; top: -10px; background: #8b261d; color: #ffffff !important; border: 1px solid #c5a059; border-radius: 50%; width: 24px; height: 24px; display: none; align-items: center; justify-content: center; font-size: 12px; cursor: pointer; z-index: 10; }
+.phb-block-wrapper { position: relative; }
+.phb-block-wrapper:hover .block-del-btn { display: flex; }
+
+.img-change-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0,0,0,0.8);
+    color: #f3e5ab;
+    border: 1px solid #c5a059;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.empty-book-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+    color: #f3e5ab;
+    text-align: center;
+    font-family: 'Cinzel', serif;
+}
+
+.dm-editable:focus {
+    outline: 2px dashed #8b261d !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-radius: 4px;
+    padding: 4px;
+}
+
+.phb-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #120b07;
+    color: #f3e5ab;
+    border: 1px solid #c5a059;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 200000;
+}
+.phb-toast.show { opacity: 1; }
+/* Fix the focus ring for all editable text */
+.dm-editable:focus {
+    outline: none !important;
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border-radius: 4px;
+}
+
+/* Fix hardcover title line-height and text wrapping */
+.dnd-cover-main-title {
+    outline: none;
+    line-height: 1.1;
+    word-wrap: break-word;
+    max-width: 100%;
+}
+
+/* Protect large blocks from splitting across columns */
+.phb-table-wrapper, 
+.phb-inline-art-box, 
+.phb-sidebar-box, 
+.phb-stat-block {
+    break-inside: avoid-column;
+    page-break-inside: avoid;
+}
+
+/* Bring the Full Art change image button to the front */
+.full-art-overlay {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 100; 
+    display: flex;
+    gap: 10px;
+}

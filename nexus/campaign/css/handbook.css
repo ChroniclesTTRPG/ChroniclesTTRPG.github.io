@@ -1,0 +1,80 @@
+body { 
+    color: #2c1e16; 
+    overflow-x: hidden;}
+
+.dashboard-bg { background-color: transparent; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* HANDBOOK SPECIFIC STYLES */
+.manual-body [contenteditable], .manual-body [contenteditable] * { color: #2c1e16 !important; }
+.arch-link, .definition-word { color: #7a1b1b !important; }
+
+.manual-h2 { font-family: 'Cinzel', serif; font-weight: 900; font-size: 2.5rem; border-bottom: 3px double #c5a059; padding-bottom: 10px; text-transform: uppercase; margin: 40px 0 20px 0; width: 100%; display: block; color: #7a1b1b; }
+.manual-h3 { font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.5rem; border-bottom: 1px solid rgba(139, 90, 43, 0.3); padding-bottom: 5px; text-transform: uppercase; margin: 25px 0 15px 0; width: 100%; display: block; color: #2c1e16; }
+
+.dm-editable { outline: none; min-height: 1.2em; transition: background 0.2s ease; }
+.dm-mode-active .dm-editable:hover { background: rgba(255,255,255,0.4); border-radius: 4px; }
+.dm-editable:focus { background: rgba(255, 255, 255, 0.6) !important; box-shadow: inset 0 0 0 1px #c5a059; border-radius: 8px; padding: 4px; }
+
+.definition-word { border-bottom: 2px dotted #c5a059; cursor: help; position: relative; font-weight: 700; }
+.arch-link { text-decoration: underline; text-decoration-style: double; text-decoration-color: #c5a059; font-weight: 700; transition: 0.2s; }
+
+.manual-note-box, .manual-info-box { border: 2px solid #c5a059; border-radius: 8px; padding: 30px; margin-bottom: 30px; position: relative; background: rgba(255,255,255,0.4); box-shadow: inset 0 0 20px rgba(139,90,43,0.1); }
+.manual-note-box { background: rgba(122, 27, 27, 0.05) !important; border-color: #7a1b1b; }
+
+.adaptive-carousel { position: relative; width: 100%; background: rgba(255,255,255,0.4); border: 2px solid #c5a059; border-radius: 8px; overflow: hidden; margin: 30px 0; }
+.carousel-viewport { position: relative; width: 100%; display: flex; align-items: center; justify-content: center; min-height: 250px; }
+.carousel-slide { display: none; width: 100%; padding: 40px; text-align: center; }
+.carousel-slide.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.carousel-img { max-width: 100%; max-height: 60vh; height: auto; object-fit: contain; border-radius: 4px; border: 1px solid #c5a059; cursor: zoom-in; }
+.carousel-nav { position: absolute; top: 50%; transform: translateY(-50%); background: #1a110b; color: #c5a059; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid #c5a059; z-index: 20; }
+
+.table-wrap { width: 100%; overflow-x: auto; background: rgba(255,255,255,0.4); border: 2px solid #c5a059; border-radius: 8px; margin-bottom: 30px; }
+.manual-table { width: 100%; border-collapse: collapse; text-align: left; }
+.manual-table th { background: rgba(139,90,43,0.2); padding: 16px; border-bottom: 2px solid #7a1b1b; font-family: 'Cinzel', serif; font-weight: 900; color: #7a1b1b; text-transform: uppercase; }
+.manual-table td { padding: 14px 16px; border-bottom: 1px dashed rgba(139,90,43,0.3); font-size: 14px; }
+
+#dm-global-controls { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); display: none; gap: 8px; padding: 10px 20px; background: #1a110b; border-radius: 8px; border: 2px solid #c5a059; box-shadow: 0 20px 50px rgba(0,0,0,0.8); z-index: 10000; align-items: center; }
+#dm-global-controls.dm-active { display: flex; }
+
+.tuner-panel { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; padding: 10px; background: #1a110b; border-radius: 8px; border: 1px solid #c5a059; position: relative; z-index: 10; }
+.tuner-select, .tuner-num-input { background: #2c1e16; border: 1px solid #c5a059; color: #f1e5c5; font-size: 10px; padding: 4px; border-radius: 4px; font-family: 'Cinzel', serif; outline: none; }
+.format-btn { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 4px; font-weight: bold; cursor: pointer; background: #2c1e16; color: #c5a059; border: 1px solid transparent; }
+.format-btn.active { background: #7a1b1b !important; color: #f1e5c5 !important; }
+
+.table-tool-btn { font-size: 9px; font-weight: 900; background: #2c1e16; color: #c5a059; padding: 4px 8px; border-radius: 4px; border: 1px solid #c5a059; cursor: pointer; text-transform: uppercase; font-family: 'Cinzel', serif; }
+
+.insert-menu-btn { width: 30px; height: 30px; background: #2c1e16; color: #c5a059; border: 1px solid #c5a059; border-radius: 4px; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+.insert-dropdown { position: absolute; top: 110%; left: 0; background: #1a110b; border: 1px solid #c5a059; border-radius: 4px; padding: 6px; display: none; z-index: 100; min-width: 120px; }
+.insert-menu-btn:focus-within .insert-dropdown { display: block; }
+.insert-option { padding: 8px 12px; font-size: 9px; font-weight: 700; text-transform: uppercase; color: #f1e5c5; cursor: pointer; font-family: 'Cinzel', serif; }
+.insert-option:hover { background: #7a1b1b; }
+
+.manual-section-unit.unit-dragging { opacity: 0.2 !important; transform: scale(0.97); transition: 0.2s; }
+
+.sidebar-link { display: block; padding: 12px 16px; margin-bottom: 8px; border-radius: 4px; font-family: 'Cinzel', serif; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: #f1e5c5; background: rgba(0,0,0,0.4); border: 1px solid #584e3f; transition: all 0.2s; }
+.sidebar-link:hover { background: rgba(0,0,0,0.8); border-color: #c5a059; transform: translateX(4px); }
+.sidebar-link.active-page { background: #7a1b1b; border-color: #c5a059; color: white; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); }
+
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); padding: 12px 24px; z-index: 100000; pointer-events: none; opacity: 0;}
+.modal-overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 200000; padding: 20px;}
+
+
+
+.hidden-view { display: none !important; }
+
+/* Custom scrollbar for modal */
+.modal-scroll::-webkit-scrollbar { width: 6px; }
+.modal-scroll::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius: 4px; }
+.modal-scroll::-webkit-scrollbar-thumb { background: #c5a059; border-radius: 4px; }

@@ -1,0 +1,39 @@
+@media print{
+  html,body{background:#fff!important;color:#000!important}
+  nav,#toast,.modal-overlay,button,input,select,.no-print,#sheet-turn-banner,#sheet-held-banner{display:none!important}
+  #sheet-container{box-shadow:none!important;max-width:none!important;margin:0!important}
+  body.printing-book>*:not(#print-all){display:none!important}
+  .page-dm-toolbar{display:none!important}
+  .print-sheet{break-after:page;width:100%}
+  .print-sheet *{box-shadow:none!important}
+}
+
+/* Printable character sheet (assets/sheet-print-core.js). Original layout, letter paper, ink-friendly. */
+#print-sheet{display:none}
+@media print{
+  body.printing-sheet>*:not(#print-sheet){display:none!important}
+  body.printing-sheet #print-sheet{display:block!important}
+  @page{size:letter;margin:.4in}
+}
+#print-sheet{font:10.5px/1.3 Georgia,serif;color:#000;background:#fff}
+.ps-page{break-after:page;page-break-after:always;min-height:9.9in}.ps-page:last-of-type{break-after:auto}
+.ps-head{display:flex;gap:10px;border:2px solid #000;border-radius:6px;padding:6px;margin-bottom:8px;align-items:stretch}
+.ps-name{flex:0 0 28%;border-bottom:0;display:flex;flex-direction:column;justify-content:center}.ps-name b{font:700 20px Georgia,serif;border-bottom:1px solid #000}.ps-name span,.ps-stat span{font:700 7px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.ps-meta{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 10px}
+.ps-stat{border-bottom:1px solid #000;display:flex;flex-direction:column-reverse;min-height:24px}.ps-stat b{font-weight:400;font-size:12px}
+.ps-cols{display:grid;grid-template-columns:1.05fr 1.2fr 1.15fr;gap:8px}.ps-cols.two{grid-template-columns:1fr 1fr}
+.ps-col{display:flex;flex-direction:column;gap:6px}
+.ps-box{border:1.5px solid #000;border-radius:6px;padding:4px 6px 6px;break-inside:avoid}.ps-box h4{font:700 8px Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;text-align:center;border-bottom:1px solid #000;margin:0 0 3px;padding-bottom:2px}
+.ps-box p{margin:2px 0}
+.ps-abils{display:grid;grid-template-columns:1fr 1fr;gap:5px}.ps-abil{border:2px solid #000;border-radius:8px;text-align:center;padding:3px 0;position:relative}
+.ps-abil span{display:block;font:700 7px Arial,sans-serif;text-transform:uppercase}.ps-abil b{display:block;font-size:20px}.ps-abil i{display:block;font-style:normal;border:1.5px solid #000;border-radius:12px;width:34px;margin:0 auto;font-size:11px}
+.ps-side{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ps-list{list-style:none;margin:0;padding:0}.ps-list li{display:flex;gap:4px;align-items:center;font-size:9.5px}.ps-list b{width:24px;text-align:right;border-bottom:1px solid #000}
+.ps-list u{display:inline-block;width:7px;height:7px;border:1px solid #000;border-radius:50%}.ps-list u.on{background:#000}.ps-list small{color:#555}
+.ps-combat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.ps-combat .ps-stat{border:1.5px solid #000;border-radius:8px;align-items:center;padding:4px}.ps-combat b{font-size:18px}
+.ps-hp{display:flex;gap:10px;font-size:9px;justify-content:space-between}.ps-hp b{font-size:14px;border-bottom:1px solid #000;display:inline-block;min-width:34px;text-align:center}
+.ps-atk{width:100%;border-collapse:collapse;font-size:9.5px}.ps-atk th{font:700 7px Arial,sans-serif;text-transform:uppercase;text-align:left;border-bottom:1px solid #000}.ps-atk td{border-bottom:1px dotted #777;padding:2px}
+.ps-coins{display:flex;gap:10px;font-size:9px}.ps-coins b{border-bottom:1px solid #000;padding:0 4px}
+.ps-portrait{border:2px solid #000;border-radius:6px;overflow:hidden;height:2.1in}.ps-portrait.big{height:4in}.ps-portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.ps-spell{margin-bottom:4px;break-inside:avoid}.ps-spell p{margin:0;font-size:9px}.ps-spells{columns:2;column-gap:12px}
+.ps-foot{text-align:center;font:7px Arial,sans-serif;color:#555;margin-top:6px}

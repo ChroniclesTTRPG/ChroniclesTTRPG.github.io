@@ -1,0 +1,119 @@
+body { 
+    color: #2c1e16; 
+    overflow-x: hidden;}
+
+/* Parchment Card Styling */
+.parchment-paper, .parchment-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;}
+
+/* Fantasy Buttons */
+
+
+.fantasy-btn:disabled { filter: grayscale(1); cursor: not-allowed;}
+
+
+
+
+/* Navigation Links */
+
+
+
+
+/* DROPDOWN MENU FOR HANDBOOK */
+
+
+
+
+
+
+/* Filter Tabs */
+.filter-tab { background: rgba(0,0,0,0.6); border: 1px solid #473f32; color: #8d7d65; font-family: 'Cinzel', serif; font-size: 11px; font-weight: 900; text-transform: uppercase; padding: 8px 16px; border-radius: 4px; transition: all 0.3s; cursor: pointer; letter-spacing: 1px; white-space: nowrap; position: relative; z-index: 10; backdrop-filter: blur(4px); }
+.filter-tab:hover { border-color: #c5a059; color: #c5a059; background: rgba(0,0,0,0.8); }
+.filter-tab.active { background: #7a1b1b; color: #f1e5c5; border-color: #c5a059; box-shadow: 0 0 15px rgba(122, 27, 27, 0.6); transform: scale(1.02); }
+
+/* Category Type Tabs */
+.type-tab { background: rgba(0,0,0,0.5); border: 1px solid #473f32; color: #8d7d65; font-family: 'Cinzel', serif; font-size: 10px; font-weight: 900; text-transform: uppercase; padding: 6px 12px; border-radius: 4px; transition: all 0.2s; cursor: pointer; letter-spacing: 1px; white-space: nowrap; }
+.type-tab:hover { border-color: #c5a059; color: #c5a059; background: rgba(0,0,0,0.7); }
+.type-tab.active { background: #c5a059; color: #1a110b; border-color: #e8cd87; box-shadow: 0 0 15px rgba(197, 160, 89, 0.4); transform: scale(1.05); z-index: 10; }
+
+/* Rarities */
+.rarity-common { color: #4b5563; }
+.rarity-uncommon { color: #16a34a; }
+.rarity-rare { color: #2563eb; }
+.rarity-epic { color: #9333ea; }
+.rarity-legendary { color: #d97706; }
+.rarity-mythic { color: #dc2626; text-shadow: 0 0 5px rgba(220,38,38,0.5); }
+
+/* Rarity Border Glows */
+.card-common { border-color: #4b5563 !important; }
+.card-uncommon { border-color: #16a34a !important; box-shadow: inset 0 0 15px rgba(22, 163, 74, 0.1), 0 5px 15px rgba(0,0,0,0.4) !important; }
+.card-rare { border-color: #2563eb !important; box-shadow: inset 0 0 15px rgba(37, 99, 235, 0.2), 0 5px 15px rgba(0,0,0,0.4) !important; }
+.card-epic { border-color: #9333ea !important; box-shadow: inset 0 0 20px rgba(147, 51, 234, 0.3), 0 5px 20px rgba(147, 51, 234, 0.2) !important; }
+.card-legendary { border-color: #d97706 !important; box-shadow: inset 0 0 25px rgba(217, 119, 6, 0.4), 0 5px 25px rgba(217, 119, 6, 0.3) !important; }
+.card-mythic { border-color: #dc2626 !important; box-shadow: inset 0 0 30px rgba(220, 38, 38, 0.5), 0 5px 30px rgba(220, 38, 38, 0.4) !important; }
+
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); padding: 12px 24px; z-index: 100000; pointer-events: none; opacity: 0;}
+.modal-overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 200000; padding: 20px;}
+
+
+
+.hidden-view { display: none !important; }
+
+@keyframes targetPulseGlow {
+    0% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.7); border-color: #c5a059; }
+    70% { box-shadow: 0 0 0 20px rgba(197, 160, 89, 0); border-color: #f1e5c5; }
+    100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); border-color: #c5a059; }
+}
+.target-highlight {
+    animation: targetPulseGlow 2s infinite !important;
+    background-color: rgba(197, 160, 89, 0.15) !important;
+    transform: scale(1.02) !important;
+    z-index: 20;
+}
+/* NAVBAR OVERFLOW FIX */
+
+
+/* DROPDOWN MENU FOR HANDBOOK */
+
+
+
+
+/* Scrollbar for long menu list */
+
+
+
+/* Create an invisible bridge between the link and the dropdown menu */
+
+
+/* Ensure padding-top on the container keeps hover active */
+
+
+
+
+
+/* High Quality Image Rendering */
+#view-item-image-container img,
+.parchment-card img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    backface-visibility: hidden;
+}
+
+/* Ensure Lightbox Overlay sits above all parchment modals and cards */
+#lightbox {
+    z-index: 300000 !important;
+}
+
+#lightbox-content {
+    z-index: 300001 !important;
+}
+
+#lightbox-content img,
+#lightbox-content video {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.95), 0 0 20px rgba(197, 160, 89, 0.5);
+}

@@ -1,0 +1,5 @@
+::highlight(hc){text-decoration:underline dotted #b8860b;text-underline-offset:3px}
+.hc-card{position:fixed;z-index:9500;width:min(300px,calc(100vw - 16px));background:#fbf3e0;color:#2a1f17;border:1px solid #bda27e;border-radius:6px;padding:.7rem .8rem;box-shadow:0 8px 24px rgba(0,0,0,.45);font:.85rem/1.4 Lora,serif}
+.hc-card[hidden]{display:none}
+.hc-name{display:block;font:700 1rem Cinzel,serif}.hc-kind{display:block;color:#7a1b1b;font-size:.72rem;margin-bottom:.3rem}
+.hc-desc{margin:.2rem 0 .5rem}.hc-open{color:#7a1b1b;font:700 .72rem Cinzel,serif;text-decoration:none}.hc-open:hover{text-decoration:underline}

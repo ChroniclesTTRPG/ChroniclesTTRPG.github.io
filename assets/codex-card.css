@@ -1,0 +1,37 @@
+/* --- Records Codex: printed-card look. Two inks: blue for spells, red for martial moves. --- */
+.sc-card { --ink:#2d3b5a; position:relative; display:flex; flex-direction:column; padding:16px 20px 14px; cursor:pointer; color:#2a1a0a;
+    background:#f0e4c4; border:1px solid #a8894f; border-top:4px solid var(--ink); border-radius:2px; box-shadow:0 2px 0 #00000055,0 8px 16px #00000050; transition:transform .15s; }
+.sc-card.sc-move, .sc-sheet.sc-move { --ink:#7a1b1b; }
+.sc-card:hover, .sc-card:focus-visible { transform:translateY(-2px); outline:none; }
+.sc-card:focus-visible { box-shadow:0 0 0 2px #c5a059,0 8px 16px #00000050; }
+.sc-name { font:700 17px/1.2 Cinzel,serif; letter-spacing:.04em; color:var(--ink); padding-right:26px; overflow-wrap:anywhere; }
+.sc-kind { font:italic 13px Lora,serif; color:#5a4a33; margin:2px 0 10px; padding-bottom:9px; border-bottom:1px solid #a8894f88; }
+.sc-line { font:13px/1.5 Lora,serif; margin:0 0 2px; } .sc-line b { font-weight:700; color:var(--ink); margin-right:4px; }
+.sc-mat { color:var(--ink); text-decoration:underline dotted; text-underline-offset:3px; font-weight:700; }
+.sc-mat:hover { text-decoration-style:solid; background:#00000012; }
+.sc-desc { margin-top:9px; font:13px/1.6 Lora,serif; color:#3a2a18; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; flex:1; }
+.sc-open { margin-top:10px; font:700 10px Cinzel,serif; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); opacity:.75; }
+.sc-card:hover .sc-open { opacity:1; text-decoration:underline; text-underline-offset:3px; }
+.sc-actions { position:absolute; top:8px; right:8px; z-index:2; display:flex; gap:4px; }
+.sc-edit { width:24px; height:24px; border:1px solid #a8894f; border-radius:2px; background:#00000010; color:#5a4a33; font-size:10px; }
+.sc-edit:hover { background:var(--ink); color:#f0e4c4; }
+
+/* opened record */
+.sc-sheet { --ink:#2d3b5a; padding:40px 48px; background:#f0e4c4; color:#2a1a0a; border:1px solid #a8894f; border-top:6px solid var(--ink); border-radius:2px; box-shadow:0 20px 60px #000000b0; }
+.sc-sheet-head { border-bottom:1px solid #a8894f; padding-bottom:12px; margin-bottom:16px; padding-right:40px; }
+.sc-sheet-title { font:700 30px/1.15 Cinzel,serif; letter-spacing:.04em; color:var(--ink); overflow-wrap:anywhere; }
+.sc-sheet-meta { font:italic 15px Lora,serif; color:#5a4a33; margin-top:4px; }
+.sc-sheet-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:14px; margin-bottom:18px; font:14px/1.5 Lora,serif; }
+.sc-sheet-grid b { display:block; font:700 10px Cinzel,serif; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); margin-bottom:2px; }
+.sc-sheet-desc { font:16px/1.7 Lora,serif; white-space:pre-wrap; margin-bottom:16px; }
+.sc-sheet-desc.sc-first::first-letter { font:700 3em/.85 Cinzel,serif; float:left; padding:4px 8px 0 0; color:var(--ink); }
+.sc-sheet-higher { border-top:1px solid #a8894f88; padding-top:14px; } .sc-sheet-higher h3 { font:700 12px Cinzel,serif; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); margin-bottom:6px; }
+.sc-sheet-foot { display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; border-top:1px solid #a8894f; padding-top:16px; margin-top:20px; }
+.sc-sheet-foot p:first-child { font:700 10px Cinzel,serif; letter-spacing:.12em; text-transform:uppercase; color:#5a4a33; } .sc-sheet-foot .italic { font:italic 13px Lora,serif; margin-top:2px; }
+.sc-close { position:absolute; top:12px; right:14px; width:32px; height:32px; color:#5a4a33; font-size:18px; }
+.sc-close:hover { color:var(--ink); }
+@media (max-width:640px) { .sc-sheet { padding:30px 20px; } .sc-sheet-title { font-size:23px; } }
+.sc-sheet-lists { margin-top:18px; padding-top:12px; border-top:1px solid #a8894f88; font:italic 13px Lora,serif; } .sc-sheet-lists b { display:block; font:700 10px Cinzel,serif; letter-spacing:.12em; text-transform:uppercase; color:#5a4a33; font-style:normal; margin-bottom:2px; }
+.sc-foot { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; border-top:1px solid #a8894f; padding-top:16px; margin-top:20px; }
+/* inside a character-sheet tier box the same card, a little tighter */
+.lvl-card .sc-card { padding:11px 14px 10px; margin:6px 0; } .lvl-card .sc-name { font-size:14px; } .lvl-card .sc-desc { -webkit-line-clamp:2; }

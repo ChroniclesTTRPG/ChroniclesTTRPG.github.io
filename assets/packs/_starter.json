@@ -1,0 +1,515 @@
+{
+ "name": "Starter Books",
+ "howtoplayPages": [
+  {
+   "layout": "cover",
+   "pageTitle": "Hardcover Front",
+   "blocks": [
+    {
+     "id": "s1",
+     "type": "cover-title",
+     "content": "Player's Handbook"
+    },
+    {
+     "id": "s2",
+     "type": "cover-subtitle",
+     "content": "Everything a player needs to join this story"
+    },
+    {
+     "id": "s3",
+     "type": "cover-banner",
+     "content": "A book of this campaign"
+    },
+    {
+     "id": "s4",
+     "type": "cover-image",
+     "content": "../../assets/books/crest.png"
+    }
+   ],
+   "order": 0,
+   "_originalId": "p0"
+  },
+  {
+   "layout": "2-column",
+   "pageTitle": "Welcome, Adventurer",
+   "blocks": [
+    {
+     "id": "s7",
+     "type": "heading",
+     "content": "Welcome, Adventurer"
+    },
+    {
+     "id": "s5",
+     "type": "text",
+     "content": "<p>Tell your players what this world is like, what kind of stories you will tell together, and what is expected at the table.</p>"
+    },
+    {
+     "id": "s6",
+     "type": "note",
+     "content": "DMs: click any text to rewrite it, and use the page tools to add tables, pictures and columns. Delete this note when you are done."
+    }
+   ],
+   "order": 1,
+   "_originalId": "p1"
+  },
+  {
+   "layout": "2-column",
+   "pageTitle": "Making a Character",
+   "blocks": [
+    {
+     "id": "s10",
+     "type": "heading",
+     "content": "Making a Character"
+    },
+    {
+     "id": "s8",
+     "type": "text",
+     "content": "<p>Describe the steps for building a character: pick a people, pick a calling, choose a background, then spend points or roll for abilities.</p>"
+    },
+    {
+     "id": "s9",
+     "type": "table",
+     "content": "",
+     "tableData": {
+      "headers": [
+       "Step",
+       "What to do"
+      ],
+      "rows": [
+       [
+        "1",
+        "Choose a people"
+       ],
+       [
+        "2",
+        "Choose a calling"
+       ],
+       [
+        "3",
+        "Choose a background"
+       ],
+       [
+        "4",
+        "Choose abilities and gear"
+       ]
+      ]
+     }
+    }
+   ],
+   "order": 2,
+   "_originalId": "p2"
+  },
+  {
+   "layout": "2-column",
+   "pageTitle": "Peoples",
+   "blocks": [
+    {
+     "id": "s13",
+     "type": "heading",
+     "content": "Peoples"
+    },
+    {
+     "id": "s11",
+     "type": "text",
+     "content": "<p>Introduce the peoples of your world here. Add one picture and one short paragraph for each.</p>"
+    },
+    {
+     "id": "s12",
+     "type": "table",
+     "content": "",
+     "tableData": {
+      "headers": [
+       "People",
+       "Traits"
+      ],
+      "rows": [
+       [
+        "Name",
+        "What makes them special"
+       ]
+      ]
+     }
+    }
+   ],
+   "order": 3,
+   "_originalId": "p3"
+  },
+  {
+   "layout": "2-column",
+   "pageTitle": "Callings",
+   "blocks": [
+    {
+     "id": "s16",
+     "type": "heading",
+     "content": "Callings"
+    },
+    {
+     "id": "s14",
+     "type": "text",
+     "content": "<p>Describe each class or calling, what it is good at, and how it grows.</p>"
+    },
+    {
+     "id": "s15",
+     "type": "table",
+     "content": "",
+     "tableData": {
+      "headers": [
+       "Calling",
+       "Role",
+       "Strengths"
+      ],
+      "rows": [
+       [
+        "Name",
+        "Role",
+        "Strengths"
+       ]
+      ]
+     }
+    }
+   ],
+   "order": 4,
+   "_originalId": "p4"
+  },
+  {
+   "layout": "2-column",
+   "pageTitle": "Equipment and Coin",
+   "blocks": [
+    {
+     "id": "s19",
+     "type": "heading",
+     "content": "Equipment and Coin"
+    },
+    {
+     "id": "s17",
+     "type": "text",
+     "content": "<p>List common gear and what money is called in your world.</p>"
+    },
+    {
+     "id": "s18",
+     "type": "table",
+     "content": "",
+     "tableData": {
+      "headers": [
+       "Item",
+       "Cost",
+       "Notes"
+      ],
+      "rows": [
+       [
+        "Item",
+        "Price",
+        "Notes"
+       ]
+      ]
+     }
+    }
+   ],
+   "order": 5,
+   "_originalId": "p5"
+  },
+  {
+   "layout": "2-column",
+   "pageTitle": "How the Game Works",
+   "blocks": [
+    {
+     "id": "s21",
+     "type": "heading",
+     "content": "How the Game Works"
+    },
+    {
+     "id": "s20",
+     "type": "text",
+     "content": "<p>Explain how a roll is made, how hard things are, how fights work and how characters heal. A short page is fine.</p>"
+    }
+   ],
+   "order": 6,
+   "_originalId": "p6"
+  }
+ ],
+ "dmGuidePages": [
+  {
+   "layout": "cover",
+   "pageTitle": "Hardcover Front",
+   "blocks": [
+    {
+     "id": "s22",
+     "type": "cover-title",
+     "content": "Dungeon Master's Guide"
+    },
+    {
+     "id": "s23",
+     "type": "cover-subtitle",
+     "content": "Running this campaign"
+    },
+    {
+     "id": "s24",
+     "type": "cover-banner",
+     "content": "A book of this campaign"
+    },
+    {
+     "id": "s25",
+     "type": "cover-image",
+     "content": "../../assets/books/crest.png"
+    }
+   ],
+   "order": 0,
+   "_originalId": "p0"
+  },
+  {
+   "layout": "2-column",
+   "pageTitle": "Your Table, Your Rules",
+   "blocks": [
+    {
+     "id": "s28",
+     "type": "heading",
+     "content": "Your Table, Your Rules"
+    },
+    {
+     "id": "s26",
+     "type": "text",
+     "content": "<p>Write the promises you make as a DM: tone, safety tools, house rules and how often you play.</p>"
+    },
+    {
+     "id": "s27",
+     "type": "note",
+     "content": "DMs: click any text to rewrite it, and use the page tools to add tables, pictures and columns. Delete this note when you are done."
+    }
+   ],
+   "order": 1,
+   "_originalId": "p1"
+  },
+  {
+   "layout": "2-column",
+   "pageTitle": "Running a Session",
+   "blocks": [
+    {
+     "id": "s30",
+     "type": "heading",
+     "content": "Running a Session"
+    },
+    {
+     "id": "s29",
+     "type": "text",
+     "content": "<p>Note your session routine: recap, scenes, rest, and how you wrap up.</p>"
+    }
+   ],
+   "order": 2,
+   "_originalId": "p2"
+  },
+  {
+   "layout": "2-column",
+   "pageTitle": "Rewards and Treasure",
+   "blocks": [
+    {
+     "id": "s33",
+     "type": "heading",
+     "content": "Rewards and Treasure"
+    },
+    {
+     "id": "s31",
+     "type": "text",
+     "content": "<p>Describe how characters grow and what they find.</p>"
+    },
+    {
+     "id": "s32",
+     "type": "table",
+     "content": "",
+     "tableData": {
+      "headers": [
+       "Reward",
+       "When"
+      ],
+      "rows": [
+       [
+        "Experience or milestone",
+        "How it is earned"
+       ]
+      ]
+     }
+    }
+   ],
+   "order": 3,
+   "_originalId": "p3"
+  },
+  {
+   "layout": "2-column",
+   "pageTitle": "Creatures and Challenges",
+   "blocks": [
+    {
+     "id": "s35",
+     "type": "heading",
+     "content": "Creatures and Challenges"
+    },
+    {
+     "id": "s34",
+     "type": "text",
+     "content": "<p>Describe how you build foes and how tough they should be. Add creatures in the Bestiary.</p>"
+    }
+   ],
+   "order": 4,
+   "_originalId": "p4"
+  },
+  {
+   "layout": "2-column",
+   "pageTitle": "Secrets of the World",
+   "blocks": [
+    {
+     "id": "s37",
+     "type": "heading",
+     "content": "Secrets of the World"
+    },
+    {
+     "id": "s36",
+     "type": "text",
+     "content": "<p>Keep your plots, secrets and plans here. Only DMs can open this book.</p>"
+    }
+   ],
+   "order": 5,
+   "_originalId": "p5"
+  }
+ ],
+ "worldLorePages": [
+  {
+   "layout": "cover",
+   "pageTitle": "Hardcover Front",
+   "blocks": [
+    {
+     "id": "s38",
+     "type": "cover-title",
+     "content": "World Lore"
+    },
+    {
+     "id": "s39",
+     "type": "cover-subtitle",
+     "content": "The history and secrets of this realm"
+    },
+    {
+     "id": "s40",
+     "type": "cover-banner",
+     "content": "A book of this campaign"
+    },
+    {
+     "id": "s41",
+     "type": "cover-image",
+     "content": "../../assets/books/crest.png"
+    }
+   ],
+   "order": 0,
+   "_originalId": "p0"
+  },
+  {
+   "layout": "2-column",
+   "pageTitle": "The World",
+   "blocks": [
+    {
+     "id": "s44",
+     "type": "heading",
+     "content": "The World"
+    },
+    {
+     "id": "s42",
+     "type": "text",
+     "content": "<p>Describe the shape of your world: its lands, seas, cities and what makes it feel different.</p>"
+    },
+    {
+     "id": "s43",
+     "type": "note",
+     "content": "DMs: click any text to rewrite it, and use the page tools to add tables, pictures and columns. Delete this note when you are done."
+    }
+   ],
+   "order": 1,
+   "_originalId": "p1"
+  },
+  {
+   "layout": "2-column",
+   "pageTitle": "Ages and History",
+   "blocks": [
+    {
+     "id": "s47",
+     "type": "heading",
+     "content": "Ages and History"
+    },
+    {
+     "id": "s45",
+     "type": "text",
+     "content": "<p>Tell the story of how the world came to be.</p>"
+    },
+    {
+     "id": "s46",
+     "type": "table",
+     "content": "",
+     "tableData": {
+      "headers": [
+       "Age",
+       "What happened"
+      ],
+      "rows": [
+       [
+        "Name of age",
+        "Key events"
+       ]
+      ]
+     }
+    }
+   ],
+   "order": 2,
+   "_originalId": "p2"
+  },
+  {
+   "layout": "2-column",
+   "pageTitle": "Gods and Beliefs",
+   "blocks": [
+    {
+     "id": "s50",
+     "type": "heading",
+     "content": "Gods and Beliefs"
+    },
+    {
+     "id": "s48",
+     "type": "text",
+     "content": "<p>Who is worshipped, and what do people fear or hope for?</p>"
+    },
+    {
+     "id": "s49",
+     "type": "table",
+     "content": "",
+     "tableData": {
+      "headers": [
+       "Name",
+       "Domain",
+       "Followers"
+      ],
+      "rows": [
+       [
+        "Name",
+        "Domain",
+        "Followers"
+       ]
+      ]
+     }
+    }
+   ],
+   "order": 3,
+   "_originalId": "p3"
+  },
+  {
+   "layout": "2-column",
+   "pageTitle": "Peoples and Powers",
+   "blocks": [
+    {
+     "id": "s52",
+     "type": "heading",
+     "content": "Peoples and Powers"
+    },
+    {
+     "id": "s51",
+     "type": "text",
+     "content": "<p>Describe the kingdoms, guilds and factions your players will meet.</p>"
+    }
+   ],
+   "order": 4,
+   "_originalId": "p4"
+  }
+ ]
+}

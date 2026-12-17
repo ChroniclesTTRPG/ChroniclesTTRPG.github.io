@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { pathsFor, planPath, planApply, contentFor, parseSkills, parseSaves, newNpcBase } from './storybook-core.js';
+const elf = { name: 'Elf', size: 'M', speed: '35', mechTraits: '<p>Darkvision 60 ft. Keen Senses.</p>', desc: 'Graceful.', category: 'Core' };
+let p = planApply('species', elf, { race: 'Human', traits: 'old' });
+assert.equal(p.updates.race, 'Elf'); assert.equal(p.updates.speed, '35'); assert.match(p.updates.traits, /^old\n\n\[Species: Elf\]\nDarkvision/);
+assert.equal(planApply('species', elf, { traits: p.updates.traits }).updates.traits, p.updates.traits, 'idempotent');
+const bg = { name: 'Sage', skillProf: 'Arcana, History', toolProf: 'Calligrapher\'s Supplies', abilityScores: 'Con, Int, Wis', featureName: 'Feature: Researcher', featureDesc: 'You know where to look.' };
+p = planApply('background', bg, {});
+assert.equal(p.updates.prof_arcana, true); assert.equal(p.updates.prof_history, true); assert.equal(p.updates.backgroundTitle, 'Sage');
+assert.match(p.updates.traits, /\[Background: Sage\] Researcher/); assert.ok(p.summary.some((s) => /ability scores/i.test(s)));
+assert.deepEqual(parseSkills('Sleight of Hand and stealth'), ['Sleight of Hand', 'Stealth']);
+assert.deepEqual(parseSaves('Strength, Constitution'), ['str', 'con']);
+const wiz = { name: 'Wizard', hitDie: 'd6', saves: 'Intelligence, Wisdom', armor: 'None', weapons: 'Simple', tools: 'None' };
+p = planApply('vocation', wiz, { level: 3, class: 'Fighter' });
+assert.equal(p.updates.hd, '3d6'); assert.equal(p.updates.save_prof_int, true); assert.equal(p.updates.save_prof_str, false); assert.equal(p.updates.profArmor, undefined);
+p = planApply('vocation', wiz, { level: 3, class: 'Fighter' }, 'multi');
+assert.equal(p.updates.level, 4); assert.equal(p.updates.class, 'Fighter 3 / Wizard 1'); assert.equal(p.updates.hd, undefined);
+assert.ok(planApply('vocation', wiz, { level: 3, class: 'Wizard' }, 'multi').error);
+assert.ok(planApply('vocation', wiz, { level: 20, class: 'Fighter' }, 'multi').error);
+assert.equal(planApply('vocation', wiz, { level: 2 }, 'multi').updates.class, 'Wizard');
+const c = contentFor('species', elf);
+assert.deepEqual(c.plates.map((x) => x[0]), ['Creature Type', 'Size', 'Speed', 'Lineage Type']); assert.equal(c.plates[2][1], '35 ft.');
+assert.equal(contentFor('vocation', { name: 'X', subclasses: '[{"name":"Path","desc":"d"}]' }).sections.at(-1).list[0].h, 'Path');
+assert.equal(newNpcBase('A').type, 'NPC');
+console.log('storybook-core ok');
+
+{ const ps = pathsFor({ subclasses: '[{"name":"Champion","desc":"d","features":[{"level":"3","title":"Crit","desc":"19-20"}]},{"desc":"nameless"}]' });
+  assert.equal(ps.length, 1); assert.equal(ps[0].features[0].h, 'Crit');
+  const u = planPath('Fighter', ps[0], { archetype: 'Old', level: 1, pathNotes: 'mine' });
+  assert.equal(u.updates.archetype, 'Champion'); assert.ok(u.updates.pathNotes.startsWith('mine\n\n[Path: Champion]')); assert.ok(u.summary.some((x) => /level 3/.test(x)));
+  assert.equal(planPath('Fighter', ps[0], { pathNotes: u.updates.pathNotes, level: 5 }).updates.pathNotes, u.updates.pathNotes); }

@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data: blob:; media-src * data: blob:; connect-src 'self' https://*.googleapis.com https://*.google.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://*.firebasestorage.app https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script src="../../assets/security.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronicles - Characters</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script src="../../assets/tailwind-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+    <link rel="stylesheet" href="../../assets/theme.css">
+    <link rel="stylesheet" href="css/characters.css">
+    <link rel="stylesheet" href="css/print.css">
+    <link rel="stylesheet" href="../../assets/codex-card.css">
+    <link rel="stylesheet" href="css/market-stall.css">
+    <link rel="stylesheet" href="css/shop-loot.css">
+    <link rel="stylesheet" href="css/dice.css">
+    <link rel="stylesheet" href="css/calendar.css">
+    <link rel="stylesheet" href="css/tooltips.css">
+    <link rel="icon" type="image/x-icon" href="../../assets/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+    <meta name="theme-color" content="#1a110b">
+    <script src="/assets/pwa.js" defer></script>
+</head>
+<body class="min-h-screen">
+
+    <div id="toast" class="toast">Message</div>
+    <div id="sync-indicator" class="fixed top-4 right-4 bg-green-800 text-parchment px-3 py-1 border border-green-600 rounded text-[10px] font-black uppercase tracking-widest opacity-0 pointer-events-none transition-opacity shadow-lg font-heading">Cloud Synced</div>
+
+    <div id="critical-fail-overlay">
+        <div class="font-serif">
+            <div class="text-[12rem] leading-none mb-4 text-blood font-black drop-shadow-[0_0_30px_rgba(122,27,27,0.5)]">1</div>
+            <div class="text-4xl tracking-[0.2em] font-black uppercase text-parchment font-heading drop-shadow-lg">Critical Fail</div>
+        </div>
+    </div>
+    <div id="critical-success-overlay">
+        <div class="font-serif">
+            <div class="text-[12rem] leading-none mb-4 text-gold font-black drop-shadow-[0_0_50px_rgba(197,160,89,0.6)] animate-bounce">20</div>
+            <div class="text-4xl tracking-[0.2em] font-black uppercase text-parchment font-heading drop-shadow-lg">Critical Success</div>
+        </div>
+    </div>
+    <canvas id="fireworks-canvas"></canvas>
+
+    <div id="initial-loading" class="flex flex-col items-center justify-center h-screen fade-in w-full text-center">
+        <i class="fa-solid fa-compass fa-spin text-6xl text-gold mb-6"></i>
+        <h2 class="font-heading text-2xl text-parchment animate-pulse">Entering the Realm...</h2>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div id="dashboard-screen" class="min-h-screen dashboard-bg p-4 md:p-8 hidden w-full">
+        <div class="max-w-6xl mx-auto">
+            <header class="flex flex-col items-center md:items-start md:flex-row justify-between mb-8 border-b border-gray-700 pb-6 gap-6 relative">
+                <div class="absolute -bottom-1.5 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-gray-700 to-transparent opacity-50"></div>
+                
+                <div class="text-center md:text-left w-full md:w-auto">
+                    <h1 id="main-campaign-title" class="text-4xl md:text-5xl text-gold font-bold mb-1 font-heading tracking-tight leading-none drop-shadow-md">Chronicles</h1>
+                    <div class="flex flex-col md:flex-row items-center gap-3 mt-2">
+                        <p class="text-gray-500 text-xs uppercase tracking-[0.2em] font-bold font-heading">Campaign Management Suite</p>
+                        <div class="bg-black bg-opacity-60 border border-gray-700 px-3 py-1 rounded flex items-center gap-2 shadow-inner">
+                            <span class="w-1.5 h-1.5 rounded-full bg-gray-500"></span>
+                            <span id="user-display-name" class="text-[10px] font-black text-gray-400 uppercase tracking-widest font-heading">Guest</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center md:items-end gap-4 w-full md:w-auto mt-4 md:mt-0">
+                    <div class="flex items-center gap-4">
+                        <button onclick="try { window.routeTo ? window.location.href='../nexus.html' : window.location.href='../nexus.html' } catch(e) { window.showToast('Redirects disabled in preview window.') }" class="fantasy-btn-alt px-4 py-1.5 text-xs rounded"><i class="fa-solid fa-arrow-left mr-2"></i>Nexus</button>
+                    </div>
+
+                    <nav id="main-nav" class="flex gap-4 md:gap-6 items-center w-full overflow-x-auto scrollbar-hide pb-2 px-2 md:px-0 md:pb-0 justify-start md:justify-end mt-2">
+                        <a href="#" onclick="window.routeTo('characters.html'); return false;" id="nav-party" class="nav-link active dyn-term" data-term="nav_party">Party</a>
+                        <a href="#" onclick="window.routeTo('npcs.html'); return false;" class="nav-link dyn-term" data-term="nav_npcs">NPCs</a>
+                        <a href="#" onclick="window.routeTo('beasts.html'); return false;" id="nav-beasts" class="nav-link dyn-term" data-term="nav_beasts">Bestiary</a>
+                        <a href="#" onclick="window.routeTo('backpack.html'); return false;" class="nav-link dyn-term" data-term="nav_backpack">Backpack</a>
+                        <a href="#" onclick="window.routeTo('handbook.html'); return false;" class="nav-link dyn-term" data-term="nav_handbook">Handbook</a>
+                        <a href="#" onclick="window.routeTo('graveyard.html'); return false;" class="nav-link dyn-term" data-term="nav_graveyard">Graveyard</a>
+                    </nav>
+                </div>
+            </header>
+
+            <div id="ended-banner" class="hidden mb-6 p-4 rounded border-2 border-gold bg-black/50 text-parchment font-serif text-sm"></div>
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+                <h2 id="view-title" class="text-xl md:text-2xl font-heading text-gray-500 uppercase font-bold tracking-widest drop-shadow">The Party</h2>
+                <div id="create-actions" class="flex gap-2 w-full md:w-auto hidden">
+                    <button id="btn-dm-screen" onclick="window.routeTo('dm-screen.html')" class="hidden flex-1 md:flex-none bg-black text-gold hover:text-white border border-gold px-4 py-2.5 rounded text-xs md:text-sm shadow font-heading font-bold uppercase transition-colors"><i class="fa-solid fa-dragon mr-1"></i> DM Screen</button>
+                    <button id="btn-create-party" onclick="window.openPartyModal()" class="flex-1 md:flex-none fantasy-btn-alt px-4 py-2.5 rounded text-xs md:text-sm shadow">New Party</button>
+                    <button onclick="window.routeTo ? window.routeTo('builder.html') : (location.href='builder.html'+location.search)" class="flex-1 md:flex-none fantasy-btn px-6 py-2.5 rounded text-xs md:text-sm shadow"><i class="fa-solid fa-hammer mr-1"></i> Guided Builder</button>
+                    <button id="btn-end-story" onclick="window.openEndModal()" class="hidden flex-1 md:flex-none bg-black text-gold hover:text-white border border-gold px-4 py-2.5 rounded text-xs md:text-sm shadow"><i class="fa-solid fa-flag-checkered mr-1"></i> End the Story</button>
+                    <button id="btn-create-pc" onclick="window.createChar('PC')" class="flex-1 md:flex-none fantasy-btn px-6 py-2.5 rounded text-xs md:text-sm shadow">+ Quick PC</button>
+                </div>
+            </div>
+
+            <div id="view-content" class="space-y-8">
+                <div id="party-view-container" class="space-y-8"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SHEET SCREEN -->
+    <div id="sheet-screen" class="hidden-view">
+        <nav class="sticky top-0 z-[60] bg-[#1a110b] p-2 shadow-2xl border-b border-gray-800 font-heading">
+            <div class="max-w-6xl mx-auto flex justify-between items-center text-gray-300 px-4">
+                <button onclick="window.closeSheet()" class="text-gold hover:text-white font-bold flex items-center gap-2 text-xs uppercase tracking-widest"><span>←</span> Depart</button>
+                <div id="sheet-readonly-badge" class="hidden bg-gray-800 text-gray-400 px-4 py-1 rounded text-[10px] font-black uppercase tracking-widest border border-gray-600">VIEW ONLY</div>
+                
+<div class="flex items-center gap-4">
+    <button onclick="window.printSheet()" class="text-gold hover:text-white text-[10px] font-black uppercase tracking-widest font-heading"><i class="fa-solid fa-print"></i> Print / PDF</button>
+    <!-- SUNDIAL CALENDAR BUTTON FOR PC -->
+    <button onclick="window.openCalendarModal(false)" class="bg-[#1a110b] hover:bg-[#2c1e16] text-gold border border-gold px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest font-heading shadow transition-all duration-300 flex items-center gap-1.5 group" title="World Calendar & Personal Events">
+        <div class="relative w-3.5 h-3.5 rounded-full border border-gold flex items-center justify-center overflow-hidden group-hover:border-amber-400">
+            <div class="absolute w-0.5 h-1.5 bg-gold top-0 origin-bottom transform transition-transform duration-500 group-hover:rotate-[120deg]"></div>
+            <i class="fa-solid fa-sun text-[7px] text-gold group-hover:text-amber-400"></i>
+        </div>
+        <span>Calendar</span>
+    </button>
+
+<!-- ADD: Shop Closed Modal -->
+<div id="shop-closed-modal" class="modal-overlay hidden fixed inset-0 flex justify-center items-center z-[800]">
+    <div class="bg-[#1a110b] border-2 border-gold rounded-lg p-6 max-w-sm w-full shadow-2xl text-center">
+        <h3 class="font-heading text-xl text-gold font-black uppercase tracking-widest mb-2">Merchant Unavailable</h3>
+        <p class="text-sm text-parchment font-serif mb-6">The wandering merchant is not currently accepting visitors. Wait for the Dungeon Master to open the shop.</p>
+        <button onclick="document.getElementById('shop-closed-modal').classList.add('hidden')" class="fantasy-btn-alt px-6 py-2 rounded text-xs font-bold uppercase tracking-widest">Return</button>
+    </div>
+</div>
+
+    <button id="btn-level-up-wizard" onclick="window.openLevelUpWizard()" class="lu-pulse hidden bg-gold hover:bg-yellow-400 text-black px-4 py-1 rounded text-[10px] font-black uppercase tracking-widest border border-yellow-200 animate-bounce font-heading shadow-md">Level Up Available!</button>
+    <span id="sheet-type-badge" class="bg-blood text-parchment px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest border border-gold">PC</span>
+    <div class="flex items-center gap-2">
+        <button id="btn-open-player-shop" onclick="window.marketStall?.open()" class="hidden ms-open-btn bg-indigo-900 hover:bg-indigo-800 text-white border border-indigo-400 px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest hidden shadow transition-all duration-300 items-center gap-1.5 animate-pulse" title="A shop is open!">
+            <i class="fa-solid fa-store"></i> Shop
+        </button>
+        <button id="btn-open-loot-discovery" onclick="window.openLootDiscoveryModal()" class="loot-chest-entry-button hidden" aria-label="Open Loot Discoveries">
+            <span class="loot-chest-entry-icon" aria-hidden="true"><span class="loot-chest-entry-lid"></span><span class="loot-chest-entry-base"></span></span>
+            <span>Loot</span>
+        </button>
+        <button id="claim-char-btn" onclick="window.claimCharacter()" class="fantasy-btn px-4 py-1 rounded text-[10px] font-black uppercase tracking-widest hidden animate-pulse">Claim</button>
+        <button id="sync-btn" onclick="window.saveCurrentCharacter(true)" class="fantasy-btn-alt px-4 py-1 rounded text-[10px] font-black uppercase tracking-widest">Sync</button>
+        <button id="delete-char-btn" onclick="window.triggerDeleteModal()" class="bg-transparent border border-blood text-blood hover:bg-blood hover:text-parchment px-3 py-1 rounded text-[10px] font-black uppercase transition-colors">Manage</button>
+    </div>
+</div>
+            </div>
+        </nav>
+
+        <!-- COMBAT ACTIVE BANNER -->
+        <div id="sheet-turn-banner" class="hidden bg-ink py-3 px-4 shadow-2xl border-b-2 border-gold relative z-[55] flex flex-col md:flex-row items-center justify-between gap-4 font-heading">
+            <div class="w-full md:w-1/3 text-center md:text-left">
+                <span id="turn-banner-status" class="text-xs text-gold uppercase tracking-widest font-bold">COMBAT IN PROGRESS</span>
+            </div>
+            <div class="w-full md:w-1/3 text-center">
+                <span id="turn-banner-text" class="text-xl md:text-2xl font-bold uppercase tracking-widest text-gold drop-shadow-md animate-pulse">⚔️ YOUR TURN ⚔️</span>
+            </div>
+            <div class="turn-controls w-full md:w-1/3 flex justify-center md:justify-end gap-2">
+                <button onclick="window.openHoldActionModal()" class="fantasy-btn-alt px-3 py-1.5 rounded text-[10px] font-bold uppercase tracking-widest">🛡️ Hold / Double Team</button>
+                <button onclick="window.endCharacterTurn()" class="fantasy-btn px-4 py-1.5 rounded text-[10px] font-bold uppercase tracking-widest">End Turn ➔</button>
+            </div>
+        </div>
+
+        <!-- HELD ACTION STATUS BANNER -->
+        <div id="sheet-held-banner" class="hidden bg-blue-950 py-3 px-4 shadow-2xl border-b-2 border-blue-500 relative z-[55] flex flex-col md:flex-row items-center justify-between gap-4 font-heading">
+            <div>
+                <span class="text-sm font-bold uppercase tracking-widest text-blue-300">🛡️ ACTION HELD / READY</span>
+                <span id="held-details-text" class="text-xs block text-blue-100 italic font-serif mt-0.5">Trigger: Waiting for ally attack...</span>
+            </div>
+            <button onclick="window.cancelHeldAction()" class="bg-gray-800 hover:bg-gray-700 text-gray-300 px-4 py-1.5 rounded text-[10px] font-bold uppercase tracking-widest border border-gray-600">Cancel Hold</button>
+        </div>
+
+        <div id="sheet-container" class="parchment-paper max-w-6xl">
+            <div class="p-4 md:p-8">
+                <div id="dm-oversight-panel" class="dm-panel hidden-view !bg-[#1d1a15] !border-[#f59e0b] !rounded-xl shadow-xl">
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-6 border-b border-[#f59e0b]/30 pb-3">
+                        <div>
+                            <p class="text-[10px] font-black uppercase tracking-[0.2em] text-[#f59e0b] font-heading">DM Oversight</p>
+                            <p class="text-[11px] text-gray-400 font-serif italic mt-1">Private tools for guiding this character's story.</p>
+                        </div>
+                        <span class="text-[9px] text-gray-500 uppercase tracking-widest font-heading">Admin Controls</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <section class="bg-black/20 border border-gray-700 rounded-lg p-4">
+                            <h4 class="text-xs font-black uppercase text-[#f59e0b] mb-2 font-heading tracking-wider">Private Whisper</h4>
+                            <p class="text-[10px] text-gray-400 font-serif italic mb-3">Send a secret note visible only to the player and DM.</p>
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <input type="text" id="dm-whisper-input" class="bg-[#0a0907] border border-[#2c271f] rounded-lg p-2.5 text-white font-bold text-sm font-serif flex-grow focus:outline-none focus:border-[#f59e0b] transition-colors placeholder-gray-600" placeholder="Write a private note..." aria-label="Private DM whisper">
+                                <button onclick="window.sendDmWhisper()" class="bg-[#a855f7] hover:bg-[#9333ea] text-white px-6 py-2.5 rounded-lg text-xs font-black uppercase shadow transition-colors font-heading tracking-wider">Send</button>
+                            </div>
+                        </section>
+
+                        <section class="bg-black/20 border border-gray-700 rounded-lg p-4">
+                            <h4 class="text-xs font-black uppercase text-[#f59e0b] mb-3 font-heading tracking-wider">Character Status</h4>
+                            <div class="grid grid-cols-3 gap-2 font-heading">
+                                <button onclick="window.updateCharStatus('alive')" class="bg-[#166534] hover:bg-[#15803d] text-white px-2 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-widest shadow transition-colors">Alive</button>
+                                <button onclick="window.updateCharStatus('coma')" class="bg-[#92400e] hover:bg-[#b45309] text-white px-2 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-widest shadow transition-colors">Coma</button>
+                                <button onclick="window.updateCharStatus('dead')" class="bg-[#475569] hover:bg-[#64748b] text-white px-2 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-widest shadow transition-colors">Death</button>
+                            </div>
+                            <label class="flex items-center gap-2 mt-4 text-[9px] font-black uppercase text-[#f59e0b] tracking-wider font-heading cursor-pointer">
+                                <input type="checkbox" id="dm-unlock-sheet" class="w-3 h-3 accent-[#f59e0b] cursor-pointer" onchange="window.toggleSheetUnlock(this.checked)">
+                                Unlock class and stats for player
+                            </label>
+                        </section>
+                    </div>
+
+                    <section class="mt-6 pt-4 border-t border-[#f59e0b]/30">
+                        <h4 class="text-[10px] font-black uppercase text-gray-400 mb-3 font-heading tracking-wider">Progression & Recovery</h4>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button id="dm-grant-single-lvl" onclick="window.grantSingleMilestone()" class="flex-1 bg-amber-600 hover:bg-amber-500 text-black px-3 py-2.5 rounded text-[9px] font-black uppercase tracking-widest shadow font-heading">Grant Milestone (+1 Level)</button>
+                            <button id="dm-reset-roll-btn" onclick="window.dmResetAbilityScores()" class="flex-1 bg-blood hover:bg-red-800 text-parchment px-3 py-2.5 rounded text-[9px] font-black uppercase tracking-widest shadow border border-gold font-heading">Reset Ability Scores</button>
+                            <button onclick="window.openTraumaAssignmentModal()" class="flex-1 bg-[#7a1b1b] hover:bg-red-800 text-parchment px-3 py-2.5 rounded text-[9px] font-black uppercase tracking-widest border border-gold shadow font-heading">Assign Trauma</button>
+                            <button id="dm-award-dice-style" onclick="window.openDiceAwardModal()" class="flex-1 bg-indigo-900 hover:bg-indigo-800 text-white px-3 py-2.5 rounded text-[9px] font-black uppercase tracking-widest border border-indigo-400 shadow font-heading">Award Dice Style</button>
+                        </div>
+                    </section>
+                    
+                    <div class="flex items-center gap-2 mt-4 pt-2 border-t border-gold/30">
+                        <button id="toggle-edit-btn" onclick="window.toggleEditMode()" class="fantasy-btn px-3 py-1.5 rounded text-[10px] font-bold uppercase tracking-wider">Enable Customization Mode</button>
+                        <button onclick="window.openAddSectionModal()" class="fantasy-btn-alt px-3 py-1.5 rounded text-[10px] font-bold uppercase tracking-wider">+ Add Custom Section</button>
+                    </div>
+                </div>
+
+                <div id="pc-sheet-layout">
+                    <header class="sheet-card mb-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                            <div class="lg:col-span-5 flex flex-col gap-4">
+                                <div><input type="text" id="pc-name-field" class="text-4xl font-bold font-heading w-full mb-1 text-blood drop-shadow-sm !border-b-2 !border-gold" placeholder="Character Name" data-key="name"><label class="tiny-label">Character Name</label></div>
+                                <div>
+                                    <div class="flex justify-between items-center pr-1">
+                                        <input type="text" data-key="class" id="class-input" class="text-lg font-serif font-bold text-ink w-full mr-2" placeholder="Fighter" oninput="window.calcMods(); window.updateClassSpecifics();">
+                                        <button id="btn-multiclass" onclick="window.openMulticlassModal()" class="text-[8px] font-black uppercase text-blood bg-[rgba(122,27,27,0.1)] px-1.5 py-0.5 rounded hover:bg-blood hover:text-parchment transition-colors read-only-hide whitespace-nowrap shrink-0 shadow-sm border border-[rgba(122,27,27,0.3)]">M.Class</button>
+                                    </div>
+                                    <label id="class-label" class="tiny-label">Class</label>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-4">
+                                <div><input type="number" data-key="level" placeholder="1" onchange="window.updateLevelDependencies(this.value)"><label id="label-term-level" class="tiny-label">Level</label></div>
+                                <div id="xp-progress" class="hidden">
+                                    <div class="xp-track"><div id="xp-progress-bar" class="xp-fill"></div></div>
+                                    <span id="xp-progress-text" class="xp-text"></span><label class="tiny-label">Experience</label>
+                                </div>
+                                <div><select id="party-select" data-key="partyId" class="cursor-pointer"><option value="">Unassigned</option></select><label id="label-term-party" class="tiny-label">Party</label></div>
+                                <div><input type="text" data-key="race" placeholder="Human"><label id="label-term-race" class="tiny-label">Race</label></div>
+                                <div><input type="text" id="archetype-field" data-key="archetype" placeholder="Survivor"><label id="label-term-archetype" class="tiny-label">Archetype</label></div>
+                                <div><input type="text" data-key="belief" placeholder="Belief"><label id="label-term-belief" class="tiny-label">Belief</label></div>
+                            </div>
+                        </div>
+                    </header>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-6">
+                                <div class="sheet-card">
+                                    <h3 class="flex justify-between items-center"><span id="label-term-abilities">Abilities</span> <button id="main-gen-btn" onclick="window.openScoreGenModal()" class="bg-transparent border border-blood text-blood px-2 py-0.5 rounded text-[8px] font-bold hover:bg-blood hover:text-parchment transition-colors font-heading">Roll</button></h3>
+                                    <div class="grid grid-cols-2 gap-4 mb-4">
+                                        <div class="text-center"><input type="number" data-key="profBonus" class="text-xl font-black text-center text-blood font-heading" value="2" onchange="window.calcMods()"><label id="label-term-prof" class="tiny-label">Proficiency</label></div>
+                                        <div class="text-center"><input type="number" data-key="passivePerception" class="text-xl font-black text-center text-ink font-heading" value="10" readonly><label class="tiny-label">Pass. Perception</label></div>
+                                    </div>
+                                    <hr class="ornamental-hr">
+                                    <div id="stats-container" class="space-y-3"></div>
+                                </div>
+                                <div class="sheet-card" id="sheet-card-saves">
+                                    <h3 id="label-term-saves">Saves</h3>
+                                    <div class="row-header">
+                                        <div class="w-4 header-item">Prof</div>
+                                        <div class="w-8 header-item ml-2">Mod</div>
+                                        <div class="flex-grow header-item">Stat</div>
+                                        <div class="w-10 header-item text-right pr-2">Bonus</div>
+                                    </div>
+                                    <div id="saves-container" class="space-y-0.5"></div>
+                                </div>
+                                <div class="sheet-card" id="sheet-card-skills">
+                                    <h3 id="label-term-skills">Skills</h3>
+                                    <div class="row-header">
+                                        <div class="w-4 header-item">Prof</div>
+                                        <div class="w-8 header-item ml-2">Mod</div>
+                                        <div class="flex-grow header-item">Skill</div>
+                                        <div class="w-10 header-item text-right pr-2">Bonus</div>
+                                    </div>
+                                    <div id="skills-container" class="space-y-0.5 max-h-[600px] overflow-y-auto pr-1 scrollbar-hide"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="grid grid-cols-4 gap-2">
+                                    <div class="vital-container vital-inspiration-frame" id="vital-insp">
+                                        <div id="label-term-insp" class="vital-label">Insp</div>
+                                        <input type="text" data-key="heroicInspiration" class="vital-input" placeholder="0">
+                                    </div>
+                                    <div class="vital-container vital-shield">
+                                        <div id="label-term-ac" class="vital-label">AC</div>
+                                        <input type="text" class="vital-input" data-key="ac" placeholder="10">
+                                    </div>
+                                    <div class="vital-container vital-square-init">
+                                        <div id="label-term-init" class="vital-label">INIT</div>
+                                        <button onclick="window.rollIndividualInitiative()" class="absolute top-1 right-1 text-[8px] bg-parchment hover:bg-gold text-ink p-0.5 rounded border border-gold transition-colors z-20 read-only-hide">🎲</button>
+                                        <input type="text" class="vital-input" data-key="init" placeholder="0" onchange="window.saveCurrentCharacter()">
+                                    </div>
+                                    <div class="vital-container vital-square-speed">
+                                        <div id="label-term-speed" class="vital-label">Speed</div>
+                                        <input type="text" class="vital-input" data-key="speed" placeholder="30">
+                                    </div>
+                                </div>
+                                
+                                <div class="sheet-card text-center py-8 relative shadow-inner">
+                                    <button onclick="window.openHpAdjustmentModal()" class="absolute top-2 left-2 text-xs bg-transparent hover:bg-blood text-blood hover:text-parchment border border-blood p-1.5 rounded transition-colors" title="Apply Damage/Healing">⚔️</button>
+                                    
+                                    <div class="flex justify-between px-2 mb-2 text-[10px] font-bold uppercase text-ink font-heading items-center">
+                                        <span class="flex items-center gap-1">MAX HP: 
+                                            <input type="number" class="w-10 text-blood bg-transparent border-b border-dashed border-gray-400 text-center" data-key="hpMax">
+                                            <button onclick="window.autoCalcHP(true)" class="text-[10px] bg-[rgba(255,255,255,0.5)] border border-[rgba(139,90,43,0.4)] text-ink hover:bg-[rgba(197,160,89,0.2)] hover:border-blood px-1.5 rounded transition-all read-only-hide" title="Auto-Calculate HP (Average + CON)">⟳</button>
+                                        </span>
+                                        <span class="flex items-center gap-1"><span id="label-term-hd-inline">HD:</span> 
+                                            <input type="number" class="w-8 text-center bg-transparent border-b border-dashed border-gray-400" data-key="hdCurrent"> / 
+                                            <input type="text" class="w-16 text-center bg-transparent border-b border-dashed border-gray-400" data-key="hd" placeholder="1d10">
+                                        </span>
+                                    </div>
+                                    
+                                    <input type="number" class="text-7xl font-black text-center w-full mb-1 text-blood font-heading drop-shadow-sm bg-transparent border-none mt-4" data-key="hpCurrent" placeholder="10">
+                                    <div id="label-term-hp" class="text-[10px] font-bold uppercase mt-2 font-heading text-555 border-b border-dashed border-gray-400 pb-2 mx-8">Health Points</div>
+                                    
+                                    <input type="number" class="text-xl font-bold text-center w-full mt-6 text-ink bg-transparent border-none" data-key="tempHp" placeholder="Temp HP">
+                                    <div id="label-term-temphp" class="text-[10px] font-bold uppercase mt-1 text-555 font-heading">Temporary Hit Points</div>
+                                    
+                                    <div class="flex gap-2 justify-center mt-6 font-heading">
+                                        <button onclick="window.rest('short')" class="bg-transparent border border-ink text-ink hover:bg-ink hover:text-parchment px-4 py-1.5 rounded text-[10px] font-bold uppercase transition-colors">Short Rest</button>
+                                        <button onclick="window.rest('long')" class="fantasy-btn px-6 py-1.5 rounded text-[10px] font-bold uppercase transition-colors">Long Rest</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="sheet-card" id="sheet-card-death">
+                                    <h3 id="death-coma-header">Death & Coma</h3>
+                                    <div class="text-center space-y-4">
+                                        <button id="death-save-roll-btn" onclick="window.rollDeathSave()" class="w-full bg-blood hover:bg-red-800 text-parchment py-2 rounded font-bold uppercase text-[10px] mb-2 shadow read-only-hide transition-all border border-gold font-heading">Roll Death Save</button>
+                                        
+                                        <div id="save-type-label" class="uppercase text-[10px] font-bold text-555 tracking-widest font-heading">Death Saves</div>
+                                        <div class="flex flex-col items-center gap-2">
+                                            <div class="text-green-900 text-[10px] font-bold uppercase font-heading">Success</div>
+                                            <div class="flex gap-2">
+                                                <div onclick="window.toggleDS('succ', 1)" id="ds-succ-1" class="ds-dot"></div>
+                                                <div onclick="window.toggleDS('succ', 2)" id="ds-succ-2" class="ds-dot"></div>
+                                                <div onclick="window.toggleDS('succ', 3)" id="ds-succ-3" class="ds-dot"></div>
+                                            </div>
+                                            <div class="text-blood text-[10px] font-bold uppercase mt-2 font-heading">Failure</div>
+                                            <div class="flex gap-2">
+                                                <div onclick="window.toggleDS('fail', 1)" id="ds-fail-1" class="ds-dot"></div>
+                                                <div onclick="window.toggleDS('fail', 2)" id="ds-fail-2" class="ds-dot"></div>
+                                                <div onclick="window.toggleDS('fail', 3)" id="ds-fail-3" class="ds-dot"></div>
+                                            </div>
+                                        </div>
+                                        <div class="pt-4 border-t border-dashed border-gray-400 flex items-center justify-center gap-2">
+                                            <input type="checkbox" data-key="comaActive" id="coma-active-check" class="w-4 h-4" onchange="window.handleComaToggle(this.checked)">
+                                            <span class="text-[10px] font-bold uppercase text-blood font-heading">Active Coma</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="sheet-card" id="sheet-card-stress">
+                                    <h3 id="label-term-stress-header" class="flex justify-between items-center"><span>Stress & Trauma</span><span id="trauma-count-badge" class="text-[9px] bg-gray-700 text-gray-300 px-2 py-0.5 rounded font-heading font-black tracking-widest uppercase">0 Records</span></h3>
+                                    <div id="stress-threshold-alert" class="hidden my-3 p-3 bg-[rgba(122,27,27,0.15)] border-2 border-blood rounded text-center shadow-inner animate-pulse">
+                                        <p class="text-[10px] font-black uppercase tracking-widest text-blood font-heading">Scar & Trauma Event Triggered</p>
+                                        <p class="text-[11px] text-ink italic font-serif mt-1">The stress threshold has been reached. Awaiting Dungeon Master assignment.</p>
+                                    </div>
+                                    <div class="flex justify-around items-center mb-4 mt-2">
+                                        <div class="text-center"><input type="number" data-key="currentStress" class="text-3xl font-bold text-center w-20 text-blood font-heading border-b border-dashed border-gray-400" value="0"><label class="tiny-label mt-1">Current</label></div>
+                                        <div class="text-3xl text-gray-400 font-light">/</div>
+                                        <div class="text-center"><input type="number" data-key="stressThreshold" class="text-3xl font-bold text-center w-20 text-ink font-heading border-b border-dashed border-gray-400" value="10"><label class="tiny-label mt-1">Threshold</label></div>
+                                    </div>
+                                    <div id="trauma-records-list" class="space-y-3 border-t border-dashed border-gray-400 pt-3"></div>
+                                </div>
+
+                                <div id="dynamic-class-trackers-card" class="sheet-card hidden">
+                                    <h3 id="dynamic-class-title">Vocation Trackers</h3>
+                                    <div id="dynamic-class-trackers-content" class="mt-4"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-6 space-y-6">
+                            <div id="whisper-display-box" class="hidden-view">
+                                <div class="sheet-card !bg-[rgba(124,58,237,0.1)] !border-[#7c3aed]">
+                                    <h3 class="!text-[#7c3aed] !border-[#7c3aed]">DM Whispers</h3>
+                                    <div id="whispers-list" class="space-y-3 max-h-[200px] overflow-y-auto pr-2 text-sm italic scrollbar-hide text-ink"></div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="flex flex-col gap-2">
+                                    <div class="sheet-card h-48 flex flex-col items-center justify-center border-2 border-dashed border-gold bg-transparent group relative overflow-hidden p-1">
+                                        <div id="portrait-media-display" class="absolute inset-0 w-full h-full p-1"></div>
+                                        <div id="portrait-placeholder" class="text-center opacity-40 transition-opacity z-10">
+                                            <span class="text-4xl text-ink">👤</span><br>
+                                            <span class="text-[10px] font-bold uppercase text-ink font-heading">Portrait Media</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="tiny-label">Media URL (Img/Gif/Mp4)</label>
+                                        <input type="text" id="portrait-url-input" data-key="imageSrc" class="text-[10px] w-full" placeholder="Paste URL here..." onchange="window.saveCurrentCharacter()">
+                                    </div>
+                                </div>
+                                <div class="sheet-card h-48 flex flex-col">
+                                    <h3>Roll History</h3>
+                                    <div id="dice-log" class="flex-grow overflow-y-auto text-[10px] font-mono p-2 space-y-1 bg-[rgba(255,255,255,0.4)] rounded border border-[rgba(139,90,43,0.3)] scrollbar-hide"></div>
+                                </div>
+                            </div>
+
+                            <div class="sheet-tabs-container">
+                                <div class="tab-header-row">
+                                    <button onclick="window.switchSheetTab('actions')" class="tab-btn active" id="tab-btn-actions">Actions</button>
+                                    <button onclick="window.switchSheetTab('inventory')" class="tab-btn" id="tab-btn-inventory">Inventory</button>
+                                    <button onclick="window.switchSheetTab('features')" class="tab-btn" id="tab-btn-features">Traits</button>
+                                    <button onclick="window.switchSheetTab('background')" class="tab-btn" id="tab-btn-background">Background</button>
+                                    <button onclick="window.location.href='companions.html';" class="tab-btn" id="tab-btn-companion">Companion 🐾</button>
+                                </div>
+                                
+                                <div class="tab-content-area">
+                                    <div id="tab-content-actions" class="tab-pane">
+                                        <div id="label-term-attacks" class="beyond-header">Attacks & Scriptcasting</div>
+                                        <div class="equip-header"><span>Name</span><span>Atk</span><span>Dmg</span><span></span></div>
+                                        <div id="attacks-list" class="space-y-1 mb-4"></div>
+                                        <button id="add-attack-btn" onclick="window.addAttackItem()" class="w-full py-2 border-2 border-dashed border-[rgba(139,90,43,0.4)] text-[10px] font-bold text-ink uppercase rounded hover:border-blood transition-colors font-heading">+ Add Weapon</button>
+                                        
+                                        <div id="section-defenses">
+                                            <div id="label-term-defenses" class="beyond-header">Defenses</div>
+                                            <div class="bg-[rgba(255,255,255,0.3)] border border-[rgba(139,90,43,0.3)] rounded p-4 shadow-inner space-y-3 mb-4">
+                                                <div>
+                                                    <label class="prof-label">Damage Resistances</label>
+                                                    <input type="text" data-key="defResistances" class="prof-list-text w-full italic" placeholder="Fire, Poison...">
+                                                </div>
+                                                <div>
+                                                    <label class="prof-label">Damage Immunities</label>
+                                                    <input type="text" data-key="defImmunities" class="prof-list-text w-full italic" placeholder="Mortis, Piercing...">
+                                                </div>
+                                                <div>
+                                                    <label class="prof-label">Damage Vulnerabilities</label>
+                                                    <input type="text" data-key="defVulnerabilities" class="prof-list-text w-full italic" placeholder="Radiant, Bludgeoning...">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div id="section-conditions">
+                                            <div id="label-term-conditions" class="beyond-header">Conditions & Exhaustion</div>
+                                            <div class="bg-[rgba(255,255,255,0.3)] border border-[rgba(139,90,43,0.3)] rounded p-4 shadow-inner mb-4">
+                                                <div class="mb-4">
+                                                    <label class="prof-label">Exhaustion Level (0-6)</label>
+                                                    <div class="flex items-center justify-center gap-4 mb-4">
+                                                        <button onclick="window.adjustExhaustion(-1)" class="w-8 h-8 bg-transparent border border-blood text-blood font-black rounded hover:bg-blood hover:text-parchment">-</button>
+                                                        <span id="exhaustion-level-display" class="text-3xl font-black text-blood font-heading">0</span>
+                                                        <button onclick="window.adjustExhaustion(1)" class="w-8 h-8 bg-blood border border-gold text-parchment font-black rounded hover:bg-red-800">+</button>
+                                                        <button onclick="window.adjustExhaustion(0, true)" class="text-[9px] bg-transparent border border-gray-600 text-gray-600 px-2 py-1 rounded font-bold uppercase hover:bg-gray-600 hover:text-parchment">Reset</button>
+                                                    </div>
+                                                    <div id="exhaustion-status-list" class="space-y-1.5"></div>
+                                                    <div class="text-[9px] text-gray-500 italic mt-3">Level 6 marks the character dead and sets current HP to 0.</div>
+                                                </div>
+                                                <div class="prof-label mb-2 border-t border-dashed border-[rgba(139,90,43,0.3)] pt-2">Active Conditions</div>
+                                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-y-2 gap-x-2">
+                                                    <label class="cond-row"><input type="checkbox" data-key="cond_blinded"> Blinded</label>
+                                                    <label class="cond-row"><input type="checkbox" data-key="cond_charmed"> Charmed</label>
+                                                    <label class="cond-row"><input type="checkbox" data-key="cond_deafened"> Deafened</label>
+                                                    <label class="cond-row"><input type="checkbox" data-key="cond_frightened"> Frightened</label>
+                                                    <label class="cond-row"><input type="checkbox" data-key="cond_grappled"> Grappled</label>
+                                                    <label class="cond-row"><input type="checkbox" data-key="cond_incapacitated"> Incap.</label>
+                                                    <label class="cond-row"><input type="checkbox" data-key="cond_invisible"> Invisible</label>
+                                                    <label class="cond-row"><input type="checkbox" data-key="cond_paralyzed"> Paralyzed</label>
+                                                    <label class="cond-row"><input type="checkbox" data-key="cond_petrified"> Petrified</label>
+                                                    <label class="cond-row"><input type="checkbox" data-key="cond_poisoned"> Poisoned</label>
+                                                    <label class="cond-row"><input type="checkbox" data-key="cond_prone"> Prone</label>
+                                                    <label class="cond-row"><input type="checkbox" data-key="cond_restrained"> Restrained</label>
+                                                    <label class="cond-row"><input type="checkbox" data-key="cond_stunned"> Stunned</label>
+                                                    <label class="cond-row"><input type="checkbox" data-key="cond_unconscious"> Unconscious</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div id="label-term-proficiencies" class="beyond-header">Proficiencies & Training</div>
+                                        <div class="bg-[rgba(255,255,255,0.3)] border border-[rgba(139,90,43,0.3)] rounded p-4 shadow-inner">
+                                            <div class="prof-group">
+                                                <label class="prof-label">Armor</label>
+                                                <input type="text" data-key="profArmor" class="prof-list-text w-full italic" placeholder="Shield, Light Armor: Leather..." oninput="window.calcMods()">
+                                            </div>
+                                            <div class="prof-group">
+                                                <label class="prof-label">Weapons</label>
+                                                <input type="text" data-key="profWeapons" class="prof-list-text w-full italic" placeholder="Simple Weapons, Martial Weapons...">
+                                            </div>
+                                            <div class="prof-group">
+                                                <label class="prof-label">Tools</label>
+                                                <input type="text" data-key="profTools" class="prof-list-text w-full italic" placeholder="Tinker's Tools, Thieves' Tools...">
+                                            </div>
+                                            <div class="prof-group">
+                                                <label class="prof-label">Languages</label>
+                                                <div id="languages-list" class="flex flex-wrap gap-x-2 gap-y-1 mb-2 text-xs font-bold text-ink"></div>
+                                                <div class="flex gap-2 read-only-hide mt-2">
+                                                    <input type="text" id="lang-input" class="text-xs border-b border-gold px-2 h-7 flex-grow" placeholder="Add Language...">
+                                                    <button onclick="window.addLanguageItem()" class="bg-transparent border border-ink text-ink hover:bg-ink hover:text-parchment px-3 rounded text-[9px] font-bold h-7 transition-colors font-heading uppercase">Add</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div id="tab-content-inventory" class="tab-pane hidden">
+                                        <!-- CURRENCY -->
+                                        <div id="section-currency">
+                                            <div id="label-term-currency" class="beyond-header">Currency</div>
+                                            <p class="text-[9px] text-gray-500 uppercase tracking-widest font-heading text-center mb-3">10 Scrap = 1 Circuit | 10 Circuit = 1 Byte | 10 Byte = 1 Volt</p>
+                                            <div class="grid grid-cols-4 gap-4 mb-8">
+                                                <div class="char-box text-center cursor-help" title='"Endure. Adapt. Continue." - The money of scavengers and ordinary people.'>
+                                                    <label class="char-label">SCRAP</label>
+                                                    <input type="text" data-key="currencyCP" class="char-val text-center text-lg font-heading font-bold text-[#b87333]" placeholder="0">
+                                                </div>
+                                                <div class="char-box text-center cursor-help" title='"Order Sustains the Whole." - Used for skilled work and established settlements.'>
+                                                    <label class="char-label">CIRCUIT</label>
+                                                    <input type="text" data-key="currencySP" class="char-val text-center text-lg font-heading font-bold text-gray-300" placeholder="0">
+                                                </div>
+                                                <div class="char-box text-center cursor-help" title='"From Effort, Worth." - Wealth accumulated through craftsmanship and achievement.'>
+                                                    <label class="char-label">BYTE</label>
+                                                    <input type="text" data-key="currencyGP" class="char-val text-center text-lg font-heading font-bold text-yellow-500" placeholder="0">
+                                                </div>
+                                                <div class="char-box text-center cursor-help" title='"Failure Was Data." - Resources needed to advance civilization.'>
+                                                    <label class="char-label">VOLT</label>
+                                                    <input type="text" data-key="currencyPP" class="char-val text-center text-lg font-heading font-bold text-blue-300" placeholder="0">
+                                                </div>
+                                            </div>
+                                            <button onclick="window.openBackpackContributionModal()" class="read-only-hide fantasy-btn-alt w-full py-2 rounded text-[10px] font-bold uppercase mb-6">
+                                                <i class="fa-solid fa-arrow-right-arrow-left mr-2"></i>Contribute Currency to Party Backpack
+                                            </button>
+                                        </div>
+                                        
+                                        <div id="dynamic-class-equip-section" class="hidden mb-6 mt-6">
+                                            <div class="beyond-header">Vocation Loadout</div>
+                                            <div id="dynamic-class-equip-content" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                                        </div>
+
+                                        <div class="flex justify-between items-end border-b border-[rgba(139,90,43,0.3)] pb-1 mb-4 mt-6">
+                                            <div id="label-term-equipment" class="beyond-header !border-0 !mb-0 !mt-0 !pb-0">Equipment</div>
+                                            <div class="text-[10px] font-heading font-bold text-ink flex items-center gap-1" title="DMs/Admins set the maximum pocket capacity.">
+                                                <span>Weight: <span id="current-weight-display" class="text-blood">0</span> /</span>
+                                                <input type="number" data-key="maxWeight" class="w-12 text-center font-bold bg-transparent border-b border-dashed border-gray-400" placeholder="Limit" onchange="window.saveCurrentCharacter()">
+                                                <span>lbs</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div id="personal-inventory-empty" class="hidden text-center text-xs text-gray-500 italic font-serif border border-dashed border-gold/40 rounded p-6 mb-4">No Gear & Artifacts in personal inventory.</div>
+                                        <div id="personal-inventory-items" class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6"></div>
+                                        <label class="block text-[9px] text-gray-500 uppercase tracking-widest font-heading font-bold mb-1">Other Inventory Notes</label>
+                                        <textarea data-key="inventory" class="text-[12px] h-32 p-3 bg-[rgba(255,255,255,0.4)] border border-[rgba(139,90,43,0.3)] rounded w-full font-serif" placeholder="Notes for unlisted items, gear, and supplies..."></textarea>
+                                    </div>
+
+                                    <div id="tab-content-features" class="tab-pane hidden">
+                                        <div id="label-term-traits" class="beyond-header">Personality & Traits</div>
+                                        <div class="trait-section">
+                                            <label id="label-term-personality" class="trait-title">Personality Traits</label>
+                                            <textarea data-key="traits" class="trait-input-area font-serif" placeholder="+ Add Personality Traits"></textarea>
+                                        </div>
+                                        <div class="trait-section">
+                                            <label id="label-term-ideals" class="trait-title">Ideals</label>
+                                            <textarea data-key="ideals" class="trait-input-area font-serif" placeholder="+ Add Ideals"></textarea>
+                                        </div>
+                                        <div class="trait-section">
+                                            <label id="label-term-bonds" class="trait-title">Bonds</label>
+                                            <textarea data-key="bonds" class="trait-input-area font-serif" placeholder="+ Add Bonds"></textarea>
+                                        </div>
+                                        <div class="trait-section">
+                                            <label id="label-term-flaws" class="trait-title">Flaws</label>
+                                            <textarea data-key="flaws" class="trait-input-area font-serif" placeholder="+ Add Flaws"></textarea>
+                                        </div>
+                                        
+                                        <div id="dynamic-class-features-section" class="hidden mt-6">
+                                            <div class="beyond-header">Vocation Features</div>
+                                            <div id="dynamic-class-features-content" class="space-y-4"></div>
+                                        </div>
+                                    </div>
+
+                                    <div id="tab-content-background" class="tab-pane hidden">
+                                        <div class="sub-filter-row">
+                                            <button onclick="window.switchSubFilter('all')" class="sub-btn active" id="sub-btn-all">All</button>
+                                            <button onclick="window.switchSubFilter('background')" class="sub-btn" id="sub-btn-background">Background</button>
+                                            <button onclick="window.switchSubFilter('characteristics')" class="sub-btn" id="sub-btn-characteristics">Appearance</button>
+                                        </div>
+                                        <div id="sub-content-background" class="sub-pane">
+                                            <div id="label-term-background" class="beyond-header">Background</div>
+                                            <div class="mb-6">
+                                                <input type="text" data-key="backgroundTitle" class="text-lg font-bold w-full mb-1 font-heading text-blood" placeholder="Background Title">
+                                                <textarea data-key="backgroundDesc" class="text-sm text-ink w-full h-24 bg-transparent border-t border-[rgba(139,90,43,0.2)] pt-2" placeholder="Feature Description..."></textarea>
+                                            </div>
+                                        </div>
+                                        <div id="sub-content-characteristics" class="sub-pane">
+                                            <div id="label-term-characteristics" class="beyond-header">Characteristics & Appearance</div>
+                                            <div class="char-grid">
+                                                <div class="char-box"><label class="char-label">Gender</label><input type="text" data-key="gender" class="char-val" placeholder="--"></div>
+                                                <div class="char-box"><label class="char-label">Eyes</label><input type="text" data-key="eyes" class="char-val" placeholder="--"></div>
+                                                <div class="char-box"><label class="char-label">Size</label><input type="text" data-key="size" class="char-val" placeholder="--"></div>
+                                                <div class="char-box"><label class="char-label">Height</label><input type="text" data-key="height" class="char-val" placeholder="--"></div>
+                                                <div class="char-box"><label class="char-label">Hair</label><input type="text" data-key="hair" class="char-val" placeholder="--"></div>
+                                                <div class="char-box"><label class="char-label">Skin</label><input type="text" data-key="skin" class="char-val" placeholder="--"></div>
+                                                <div class="char-box"><label class="char-label">Age</label><input type="text" data-key="age" class="char-val" placeholder="--"></div>
+                                                <div class="char-box"><label class="char-label">Weight</label><input type="text" data-key="weight" class="char-val" placeholder="--"></div>
+                                            </div>
+                                            <textarea data-key="appearance" class="text-sm text-ink w-full h-32 bg-transparent border-t border-[rgba(139,90,43,0.2)] pt-2 mt-4" placeholder="+ Add Appearance information"></textarea>
+                                        </div>
+                                    </div>
+                                    
+                                    <div id="tab-content-companion" class="tab-pane hidden">
+                                        <div id="label-term-companion" class="beyond-header">Personal Companion & Pets</div>
+                                        <div class="bg-[rgba(255,255,255,0.3)] border border-[rgba(139,90,43,0.3)] rounded p-6 text-center space-y-4 shadow-inner">
+                                            <p class="text-xs font-serif italic text-ink">Manage your beast companions, familiar spirits, mounts, and active pets.</p>
+                                            <button onclick="window.location.href='companions.html'" class="fantasy-btn px-6 py-2.5 rounded text-xs font-bold uppercase tracking-widest shadow-md">
+                                                🐾 Open Companions Ledger
+                                            </button>
+                                        </div>
+                                        <div id="companion-view-area" class="mt-4"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 hidden" id="system-section">
+                        <div class="sheet-card">
+                            <div class="border-b border-[rgba(139,90,43,0.3)] pb-2 mb-4">
+                                <h2 class="font-heading font-bold text-lg uppercase tracking-wider text-blood" id="system-card-title"></h2>
+                                <p class="tiny-label" id="system-card-note"></p>
+                            </div>
+                            <div id="system-fields" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8" id="paths-section">
+                        <div class="sheet-card">
+                            <div class="flex flex-wrap justify-between items-center gap-2 border-b border-[rgba(139,90,43,0.3)] pb-2 mb-4">
+                                <h2 class="font-heading font-bold text-lg uppercase tracking-wider text-blood"><i class="fa-solid fa-signs-post mr-2"></i><span id="label-term-paths">Paths (Sub-classes)</span></h2>
+                                <a href="vocations.html" class="text-[10px] font-black uppercase tracking-widest text-blood underline">Browse paths in the Handbook</a>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 mb-3 read-only-hide">
+                                <select id="path-pick" class="flex-1 min-w-[180px]" aria-label="Choose a path from the Handbook"></select>
+                                <button type="button" id="path-pick-btn" onclick="window.choosePath()" class="text-[10px] font-black uppercase tracking-widest text-parchment bg-blood border border-gold px-3 py-2 rounded">Choose path</button>
+                            </div>
+                            <p class="tiny-label mb-2">Current path: <b id="path-current" class="text-ink">None yet</b></p>
+                            <div id="path-features" class="font-serif text-sm text-ink/80 mb-3"></div>
+                            <textarea data-key="pathNotes" rows="4" placeholder="Path features and notes (choosing a path from the Handbook fills this in)"></textarea>
+                            <label class="tiny-label">Path Notes</label>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <div class="sheet-card">
+                            <div class="flex justify-between items-center border-b border-[rgba(139,90,43,0.3)] pb-2 mb-6">
+                                <h2 class="font-heading font-bold text-lg uppercase tracking-wider text-blood">Abilities & Scripts</h2>
+                                <div class="flex items-center gap-2">
+                                    <button id="btn-codex-open" type="button" onclick="window.openCodexPicker()" class="fantasy-btn px-3 py-1 rounded text-[10px] font-bold uppercase font-heading"><i class="fa-solid fa-book-open mr-1"></i>Add from Codex</button>
+                                    <label class="text-[10px] font-bold uppercase text-555 font-heading">Viewing:</label>
+                                    <select id="moves-selector" onchange="window.renderMovesGrid()" class="text-[10px] font-bold uppercase border rounded px-2 py-1 bg-transparent border-gold text-ink cursor-pointer font-heading">
+                                        <option value="features">Features</option>
+                                        <option value="scriptcasting">Scripts</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="features-lvl-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LEVEL-UP WIZARD -->
+    <div id="level-up-modal" class="modal-overlay hidden z-[870]">
+        <section class="lu-shell" role="dialog" aria-modal="true" aria-labelledby="lu-name">
+            <header class="lu-head">
+                <button type="button" class="lu-x" onclick="window.closeLevelUp()" aria-label="Close">&times;</button>
+                <p class="lu-kicker">Level Up</p>
+                <h2 id="lu-name" class="lu-title"></h2>
+                <div class="lu-levels"><span id="lu-from">1</span><i class="fa-solid fa-arrow-right-long"></i><span id="lu-to" class="to">2</span></div>
+                <ol id="lu-dots" class="lu-dots"></ol>
+            </header>
+            <div id="lu-body" class="lu-body"></div>
+            <footer class="lu-foot">
+                <button id="lu-back" type="button" class="lu-btn ghost" onclick="window.luBack()"><i class="fa-solid fa-arrow-left mr-1"></i>Back</button>
+                <button id="lu-next" type="button" class="lu-btn" onclick="window.luNext()">Next<i class="fa-solid fa-arrow-right ml-1"></i></button>
+                <button id="lu-confirm" type="button" class="lu-btn gold hidden" onclick="window.confirmLevelUp()"><i class="fa-solid fa-star mr-1"></i>Confirm Level Up</button>
+            </footer>
+        </section>
+    </div>
+
+    <!-- XP AWARD (DM) -->
+    <div id="xp-award-modal" class="modal-overlay hidden z-[870]" onclick="if(event.target===this) this.classList.add('hidden')">
+        <div class="modal-container max-w-sm">
+            <h2 id="xp-award-title" class="text-xl font-heading font-bold uppercase tracking-wider text-blood border-b-2 border-gold pb-2 mb-4">Award XP</h2>
+            <label class="tiny-label">Experience points</label>
+            <input id="xp-award-amount" type="number" class="form-input w-full text-2xl font-heading text-center" placeholder="e.g. 250" onkeydown="if(event.key==='Enter') window.confirmAwardXp()">
+            <p id="xp-award-hint" class="text-[11px] italic font-serif text-ink/70 mt-2"></p>
+            <div class="modal-footer font-heading w-full mt-4">
+                <button type="button" onclick="document.getElementById('xp-award-modal').classList.add('hidden')" class="px-4 py-2 font-bold uppercase text-xs underline">Cancel</button>
+                <button type="button" onclick="window.confirmAwardXp()" class="fantasy-btn px-6 py-2 rounded font-bold uppercase text-xs">Award</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ENTRY DETAIL CARD (abilities, scripts, inventory) -->
+    <div id="entry-view-modal" class="modal-overlay hidden z-[860]" onclick="if(event.target===this) window.closeEntryView()">
+        <article class="entry-view" role="dialog" aria-modal="true" aria-labelledby="ev-title">
+            <button type="button" class="entry-view-close" onclick="window.closeEntryView()" aria-label="Close">&times;</button>
+            <header>
+                <p id="ev-kicker" class="ev-kicker"></p>
+                <div class="ev-head">
+                    <div id="ev-art" class="ev-art hidden"></div>
+                    <div class="min-w-0">
+                        <h2 id="ev-title" class="ev-title"></h2>
+                        <p id="ev-meta" class="ev-meta"></p>
+                    </div>
+                </div>
+            </header>
+            <dl id="ev-stats" class="ev-stats"></dl>
+            <p id="ev-body" class="ev-body"></p>
+            <div id="ev-extra" class="ev-extra"></div>
+            <footer id="ev-actions" class="ev-actions"></footer>
+        </article>
+    </div>
+
+    <!-- SCRIPT / FEATURE EDITOR MODAL -->
+    <div id="move-modal" class="modal-overlay hidden z-[700]">
+        <div class="modal-container max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b-2 border-gold mb-6 pb-2 w-full gap-2">
+                <h2 id="move-modal-title" class="text-xl font-heading font-bold uppercase tracking-wider text-blood">Edit Script</h2>
+                <div class="flex gap-2">
+                    <button type="button" onclick="window.openCodexPicker()" class="fantasy-btn-alt px-3 py-1 rounded text-[10px] font-bold uppercase"><i class="fa-solid fa-book-open mr-1"></i>From Codex</button>
+                    <button id="move-import-btn" type="button" onclick="window.toggleImportView()" class="fantasy-btn-alt px-3 py-1 rounded text-[10px] font-bold uppercase"><i class="fa-solid fa-paste mr-1"></i>Paste</button>
+                </div>
+            </div>
+            <div id="import-view" class="hidden space-y-4 mb-6 w-full">
+                <div class="bg-[rgba(255,255,255,0.4)] p-4 rounded border border-gold w-full">
+                    <p id="import-hint-text" class="text-[10px] font-bold text-ink uppercase mb-2 font-heading">Paste Text Below:</p>
+                    <textarea id="import-paste-area" class="w-full h-48 bg-transparent p-3 rounded border border-dashed border-gold font-mono text-xs leading-relaxed text-ink" placeholder="NAME: ...&#10;SCHOOL: ...&#10;EFFECT: ..."></textarea>
+                    <div class="flex gap-2 mt-4 font-heading w-full">
+                        <button type="button" onclick="window.executeMoveImport()" class="fantasy-btn px-6 py-2 rounded text-xs font-bold uppercase shadow-md">Parse &amp; Fill</button>
+                        <button type="button" onclick="window.toggleImportView()" class="px-4 py-2 text-xs font-bold uppercase underline">Cancel</button>
+                    </div>
+                </div>
+            </div>
+            <div id="modal-standard-view" class="space-y-4 w-full">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+                    <div><label class="tiny-label">Name</label><input type="text" id="move-name-in" class="form-input w-full font-bold uppercase font-heading text-blood"></div>
+                    <div><label class="tiny-label">Dice/Effect Roll (Optional)</label><input type="text" id="move-roll-in" class="form-input w-full font-mono" placeholder="E.g. 2d6+4"></div>
+                </div>
+                <div id="script-extra-fields" class="hidden space-y-4 w-full">
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 w-full">
+                        <div><label class="tiny-label">Level</label><input type="text" id="script-lvl-in" class="form-input w-full font-bold" readonly></div>
+                        <div><label class="tiny-label">School</label><input type="text" id="script-school-in" class="form-input w-full" placeholder="E.g. Dominion"></div>
+                        <div><label class="tiny-label">Type</label><input type="text" id="script-type-in" class="form-input w-full" placeholder="Standard"></div>
+                        <div><label class="tiny-label">Activation</label><input type="text" id="script-activation-in" class="form-input w-full" placeholder="1 Action"></div>
+                        <div><label class="tiny-label">Range</label><input type="text" id="script-range-in" class="form-input w-full" placeholder="30 Feet"></div>
+                        <div><label class="tiny-label">Components</label><input type="text" id="script-comp-in" class="form-input w-full" placeholder="V, S, M"></div>
+                    </div>
+                    <div class="w-full"><label class="tiny-label">Duration</label><input type="text" id="script-duration-in" class="form-input w-full" placeholder="Instantaneous"></div>
+                </div>
+                <div class="w-full">
+                    <label id="move-desc-label" class="tiny-label">Description</label>
+                    <textarea id="move-desc-in" class="form-input w-full h-32 leading-relaxed font-serif" placeholder="Detailed effects..."></textarea>
+                </div>
+                <div id="script-scaling-field" class="hidden w-full">
+                    <label class="tiny-label">Scaling</label>
+                    <textarea id="script-scaling-in" class="form-input w-full h-20 leading-relaxed font-serif" placeholder="Higher level effects..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer font-heading w-full">
+                <button id="move-delete-btn" type="button" onclick="window.deleteMove()" class="hidden mr-auto text-blood font-black uppercase text-[10px] underline pr-4">Remove</button>
+                <button type="button" onclick="document.getElementById('move-modal').classList.add('hidden')" class="px-4 py-2 font-bold uppercase text-xs underline">Cancel</button>
+                <button type="button" onclick="window.saveMove()" class="fantasy-btn px-8 py-2 rounded font-bold uppercase text-xs shadow-lg">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT CODEX PICKER -->
+    <div id="codex-picker-modal" class="modal-overlay hidden z-[750]" onclick="if(event.target===this) this.classList.add('hidden')">
+        <div class="modal-container max-w-2xl max-h-[90vh] flex flex-col">
+            <div class="flex justify-between items-center border-b-2 border-gold mb-4 pb-2 w-full">
+                <h2 id="codex-picker-title" class="text-xl font-heading font-bold uppercase tracking-wider text-blood">Script Codex</h2>
+                <button type="button" onclick="document.getElementById('codex-picker-modal').classList.add('hidden')" class="text-2xl text-ink/60 hover:text-blood" aria-label="Close">&times;</button>
+            </div>
+            <div class="flex gap-2 mb-3 w-full">
+                <input id="codex-search" type="search" oninput="window.renderCodexPicker()" placeholder="Search by name, school or vocation..." class="form-input flex-grow">
+                <select id="codex-level-filter" onchange="window.renderCodexPicker()" class="form-input w-32"></select>
+            </div>
+            <div id="codex-picker-list" class="overflow-y-auto flex-grow space-y-2 pr-1 min-h-[200px]"></div>
+            <p class="text-[10px] font-serif italic text-ink/70 mt-3">Entries come from this campaign's Script Codex. Adding one copies it onto your sheet; you can edit or remove it afterwards.</p>
+        </div>
+    </div>
+
+    <!-- FLOATING NOTES (LEFT): private to the player -->
+    <div id="quick-notes-bar" class="floating-notes font-heading minimized hidden-view z-50">
+        <div id="notes-expanded-view" class="hidden h-full flex flex-col w-full">
+            <div class="flex items-center justify-between mb-2 border-b border-[rgba(139,90,43,0.3)] pb-2 text-ink shrink-0">
+                <h3 class="font-heading font-bold text-blood uppercase tracking-wider"><i class="fa-solid fa-lock text-[11px] mr-1 text-gold-dark"></i>Private Notes</h3>
+                <span id="private-notes-status" class="text-[10px] italic font-serif text-ink/60 ml-auto mr-3"></span>
+                <button type="button" onclick="window.toggleNotes(true)" class="text-gray-500 hover:text-blood transition-colors w-8 h-8 flex items-center justify-center rounded-full" title="Minimize" aria-label="Minimize notes"><i class="fa-solid fa-minus"></i></button>
+            </div>
+            <textarea id="private-notes-text" oninput="window.savePrivateNotes()" class="text-[13px] h-[50vh] min-h-[260px] p-4 bg-[rgba(255,255,255,0.4)] border border-[rgba(139,90,43,0.3)] rounded font-serif w-full shadow-inner resize-y focus:outline-none focus:border-blood" placeholder="Secrets, plans, rumours, who owes you a favour... Only you can read this."></textarea>
+            <p class="text-[10px] italic font-serif text-ink/60 mt-2">Stored on your account for this character. Not shown to the party or the DM.</p>
+        </div>
+        <div id="notes-minimized-view">
+            <button type="button" onclick="window.toggleNotes(false)" class="w-14 h-14 flex items-center justify-center bg-parchment rounded-full border-2 border-gold text-ink hover:text-blood hover:border-blood shadow-[0_4px_15px_rgba(0,0,0,0.6)] transition-all transform hover:scale-105" title="Private notes" aria-label="Open private notes"><i class="fa-solid fa-book-journal-whills text-2xl"></i></button>
+        </div>
+    </div>
+
+    <!-- FLOATING DICE ROLLER (RIGHT) -->
+    <div id="quick-roll-bar" class="floating-roller font-heading minimized hidden-view z-50">
+        <div id="roller-expanded-view" class="hidden w-full">
+            <div class="flex items-center justify-between mb-4 border-b border-[rgba(139,90,43,0.3)] pb-3 text-ink relative">
+                <h3 class="font-heading font-black text-blood uppercase tracking-widest text-lg">Dice Roller</h3>
+                <button type="button" onclick="window.toggleRoller(true)" class="text-gray-500 hover:text-blood transition-colors w-8 h-8 flex items-center justify-center rounded-full" title="Minimize" aria-label="Minimize roller"><i class="fa-solid fa-minus"></i></button>
+            </div>
+            <div class="roll-mode-group flex border-2 border-[rgba(139,90,43,0.4)] rounded-md overflow-hidden bg-[rgba(255,255,255,0.5)] w-full mb-4">
+                <button type="button" onclick="window.setRollMode('normal')" class="mode-btn roll-mode active-norm px-3 py-1 text-[10px] font-black uppercase flex-1" id="mode-norm">NRM</button>
+                <button type="button" onclick="window.setRollMode('adv')" class="mode-btn roll-mode px-3 py-1 text-[10px] font-black uppercase border-l border-[rgba(139,90,43,0.2)] flex-1" id="mode-adv">ADV</button>
+                <button type="button" onclick="window.setRollMode('dis')" class="mode-btn roll-mode px-3 py-1 text-[10px] font-black uppercase border-l border-[rgba(139,90,43,0.2)] flex-1" id="mode-dis">DIS</button>
+            </div>
+            <div class="flex items-center justify-between gap-4 mb-3 w-full">
+                <label for="roll-count" class="text-[10px] font-black uppercase tracking-widest font-heading">Dice Count</label>
+                <input type="number" id="roll-count" value="1" min="1" max="20" class="w-16 h-8 text-center font-black bg-[rgba(255,255,255,0.7)] rounded border border-[rgba(139,90,43,0.4)] font-serif shadow-inner text-lg focus:outline-none focus:border-blood">
+            </div>
+            <div class="flex items-center justify-between gap-4 mb-4 border-b border-[rgba(139,90,43,0.2)] pb-4 w-full">
+                <label for="dice-style-select" class="text-[10px] font-black uppercase tracking-widest font-heading">Dice Style</label>
+                <select id="dice-style-select" class="dice-style-picker w-24 focus:outline-none" aria-label="Dice style"></select>
+            </div>
+            <div class="grid grid-cols-4 gap-3 w-full">
+                <button type="button" onclick="window.rollDice(4)" class="dice-grid-btn w-full !h-12">D4</button>
+                <button type="button" onclick="window.rollDice(6)" class="dice-grid-btn w-full !h-12">D6</button>
+                <button type="button" onclick="window.rollDice(8)" class="dice-grid-btn w-full !h-12">D8</button>
+                <button type="button" onclick="window.rollDice(10)" class="dice-grid-btn w-full !h-12">D10</button>
+                <button type="button" onclick="window.rollDice(12)" class="dice-grid-btn w-full !h-12">D12</button>
+                <button type="button" onclick="window.rollDice(20)" class="dice-grid-btn w-full !h-12 col-span-2 !border-blood !text-blood hover:!bg-blood hover:!text-parchment">D20</button>
+                <button type="button" onclick="window.rollDice(100)" class="dice-grid-btn w-full !h-12">D%</button>
+            </div>
+        </div>
+        <div id="roller-minimized-view">
+            <button type="button" onclick="window.toggleRoller(false)" class="w-14 h-14 flex items-center justify-center bg-parchment rounded-full border-2 border-gold text-ink hover:text-blood hover:border-blood shadow-[0_4px_15px_rgba(0,0,0,0.6)] transition-all transform hover:scale-105" title="Dice roller" aria-label="Open dice roller"><i class="fa-solid fa-dice-d20 text-2xl"></i></button>
+        </div>
+    </div>
+
+    <!-- MANAGE CHARACTER MODAL -->
+    <div id="end-modal" class="modal-overlay hidden" style="z-index:100000">
+        <div class="modal-container parchment-bg border-2 border-blood" style="max-width:480px">
+            <h2 class="font-heading text-xl font-bold text-blood uppercase mb-1 border-b border-blood pb-2">End the Story</h2>
+            <p class="text-xs italic font-serif text-ink mb-3">Mark this chapter as over. Heroes you pick become NPCs, kept in this world for your next campaign. Players can also choose for their own heroes.</p>
+            <label class="block text-sm text-ink mb-1"><input type="radio" name="end-kind" value="tpk" checked> Total party kill</label>
+            <label class="block text-sm text-ink mb-3"><input type="radio" name="end-kind" value="complete"> The campaign is complete</label>
+            <div id="end-list" class="text-sm text-ink space-y-1 mb-4 max-h-48 overflow-auto"></div>
+            <div class="flex gap-2"><button type="button" onclick="window.confirmEnd()" class="fantasy-btn px-4 py-2 rounded text-xs flex-1">End the story</button>
+            <button type="button" onclick="document.getElementById('end-modal').classList.add('hidden')" class="fantasy-btn-alt px-4 py-2 rounded text-xs flex-1">Cancel</button></div>
+        </div>
+    </div>
+    <div id="delete-modal" class="modal-overlay hidden" style="z-index:100000">
+        <div class="modal-container parchment-bg border-2 border-blood" style="max-width:440px">
+            <h2 class="font-heading text-xl font-bold text-blood uppercase mb-1 border-b border-blood pb-2">Manage Character</h2>
+            <p class="text-xs italic font-serif text-ink mb-4">Choose what happens to this character.</p>
+            <div id="delete-stage-1" class="space-y-3 font-heading">
+                <button id="archive-btn" type="button" onclick="window.archiveCharacter()" class="mg-opt"><i class="fa-solid fa-skull"></i><span><b>Move to Graveyard</b><small>Retire the character. You can recover them from the Graveyard later.</small></span></button>
+                <button type="button" onclick="window.retireAsNpc()" class="mg-opt"><i class="fa-solid fa-user-tie"></i><span><b>Retire as an NPC</b><small>Keep this character in the world as an NPC, so the Dungeon Master can use them in a new campaign.</small></span></button>
+                <button id="restore-btn" type="button" onclick="window.restoreCharacter()" class="mg-opt mg-good hidden"><i class="fa-solid fa-heart-pulse"></i><span><b>Recover from Graveyard</b><small>Bring the character back to the living.</small></span></button>
+                <button type="button" onclick="window.showPermDeleteConfirm()" class="mg-opt mg-danger"><i class="fa-solid fa-trash"></i><span><b>Delete Permanently</b><small>Erase the character and everything on the sheet. This cannot be undone.</small></span></button>
+                <button type="button" onclick="document.getElementById('delete-modal').classList.add('hidden')" class="w-full text-xs font-bold text-gray-600 uppercase tracking-widest hover:text-ink underline pt-2">Cancel</button>
+            </div>
+            <div id="delete-stage-confirm" class="hidden space-y-4 text-center font-heading">
+                <p class="text-sm font-bold text-blood uppercase border-b border-dashed border-blood pb-2 mb-4">This action is irreversible.</p>
+                <div class="flex gap-2">
+                    <button type="button" onclick="window.resetDeleteModal()" class="flex-grow py-3 bg-transparent text-ink border border-ink rounded text-xs font-bold hover:bg-gray-200">Cancel</button>
+                    <button type="button" onclick="window.executePermDelete()" class="flex-grow py-3 bg-blood text-parchment border border-gold rounded text-xs font-bold shadow">Yes, delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MULTICLASS MODAL -->
+    <div id="multiclass-modal" class="modal-overlay hidden" style="z-index:100000">
+        <div class="modal-container parchment-bg border-2 border-blood" style="max-width:520px">
+            <h2 class="font-heading text-xl font-bold text-blood uppercase mb-1 border-b border-blood pb-2">Classes &amp; Multiclassing</h2>
+            <p class="text-xs italic font-serif text-ink mb-3">Your first class is your primary. Add another class and split your levels between them. Total level is capped at 20.</p>
+            <datalist id="mc-class-list"><option value="Vanguard"><option value="Warrior"><option value="Peacekeeper"><option value="Scavenger"><option value="Heartbound"><option value="Nomad"><option value="Wilderness Warden"><option value="Chronicler"><option value="Orator"><option value="Scriptweaver"><option value="War-Touched"><option value="Archivist"><option value="Fabricator"></datalist>
+            <div id="multiclass-list" class="mc-list"></div>
+            <button type="button" onclick="window.addMulticlassRow()" class="w-full py-2 mb-3 border border-dashed border-gold text-gold hover:bg-gold hover:text-ink rounded font-heading font-bold text-xs uppercase transition-colors"><i class="fa-solid fa-plus mr-1"></i> Add Another Class</button>
+            <div class="flex items-center justify-between gap-3">
+                <span id="mc-total" class="mc-total">Total level 1 / 20</span>
+                <div class="flex gap-3 items-center">
+                    <button type="button" onclick="document.getElementById('multiclass-modal').classList.add('hidden')" class="text-xs font-bold text-gray-600 uppercase tracking-widest hover:text-ink font-heading px-4">Cancel</button>
+                    <button type="button" onclick="window.saveMulticlass()" class="fantasy-btn px-6 py-2 rounded text-xs">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PLAYER LOOT DISCOVERY MODAL -->
+    <div id="player-loot-modal" class="modal-overlay hidden fixed inset-0 bg-black/85 flex justify-center items-center z-[800]">
+        <div class="market-stall-frame max-w-md w-full bg-[#1a110b] border-4 border-[#c5a059] rounded-lg shadow-2xl overflow-hidden relative" style="background-image: radial-gradient(circle at center, rgba(44,30,22,0.9) 0%, rgba(26,17,11,0.98) 100%);">
+            
+            <div class="bg-gradient-to-r from-[#2c1e16] via-[#7a1b1b] to-[#2c1e16] h-3 border-b-2 border-[#c5a059] flex justify-between px-4">
+                <span class="w-3 h-full bg-[#c5a059] border-x border-[#1a110b]"></span>
+                <span class="w-3 h-full bg-[#c5a059] border-x border-[#1a110b]"></span>
+            </div>
+
+            <div class="p-6 text-center">
+                <div id="loot-chest-animation" class="loot-chest-scene mb-3" role="img" aria-label="A treasure chest">
+                    <div class="loot-chest-light"></div>
+                    <div class="loot-chest-lid"><span class="loot-chest-lid-band"></span></div>
+                    <div class="loot-chest-base"><span class="loot-chest-front-band"></span><span class="loot-chest-lock"><i class="fa-solid fa-lock"></i></span></div>
+                    <span class="loot-chest-spark loot-chest-spark-one">✦</span>
+                    <span class="loot-chest-spark loot-chest-spark-two">✦</span>
+                    <span class="loot-chest-spark loot-chest-spark-three">✦</span>
+                </div>
+
+                <h2 class="font-heading text-2xl text-[#c5a059] font-black uppercase tracking-widest drop-shadow-md mb-1">Loot Discovery</h2>
+                <p class="text-xs text-parchment/80 font-serif italic mb-5">Make a Perception check to reveal what lies within.</p>
+
+                <section id="loot-perception-panel" class="bg-black/50 border border-[#c5a059]/40 p-4 rounded-lg shadow-inner mb-4">
+                    <p id="loot-perception-check-info" class="text-[10px] text-[#c5a059] font-heading font-bold uppercase tracking-widest mb-3">Perception Bonus Applies</p>
+                    <button id="btn-roll-loot-perception" onclick="window.rollForLootDiscovery()" class="fantasy-btn w-full py-3 rounded text-xs font-bold uppercase tracking-widest shadow-lg transition-transform active:scale-95">
+                        🎲 Roll Perception
+                    </button>
+                    <p id="loot-discovery-roll-status" class="text-[10px] text-gray-300 font-serif italic mt-2" aria-live="polite"></p>
+                </section>
+
+                <div id="loot-items-container" class="hidden space-y-2 max-h-60 overflow-y-auto w-full p-2 bg-black/40 border border-[#c5a059]/30 rounded-lg text-left"></div>
+
+                <button onclick="document.getElementById('player-loot-modal').classList.add('hidden')" class="mt-5 w-full bg-black/40 border border-[#c5a059]/60 text-parchment hover:text-white py-2 text-xs font-heading font-bold uppercase rounded transition-colors">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MERCHANT STALL (rendered by js/market-stall.js) -->
+    <div id="market-stall" class="ms-overlay hidden"></div>
+
+    <!-- DICE OVERLAY -->
+    <div id="dice-result-overlay" class="fixed inset-0 bg-black/90 flex items-center justify-center z-[600] hidden" onclick="this.classList.add('hidden')">
+        <div class="text-center text-white p-12">
+            <div id="dice-table" class="dice-table">
+                <div id="dice-visual" class="dice-visual dice-style-ember"></div>
+            </div>
+            <div id="roll-label" class="text-gold font-heading text-2xl mb-2 uppercase tracking-widest">ROLL</div>
+            <div id="roll-total" class="text-9xl font-black mb-4 font-serif">20</div>
+            <div id="roll-breakdown" class="text-gray-300 font-mono text-lg bg-black/40 border border-gray-600 px-6 py-2 rounded-full inline-block"></div>
+        </div>
+    </div>
+
+<!-- Sheet modals (damage, rests, hold action, party, encounter, etc.) -->
+<div id="hp-adjustment-modal" class="modal-overlay hidden fixed inset-0 flex justify-center items-center z-[800] p-4" role="dialog" aria-modal="true" aria-label="Damage or Healing">
+    <div class="bg-[#1a110b] border-2 border-gold rounded-lg p-6 max-w-md w-full shadow-2xl text-parchment max-h-[90vh] overflow-y-auto">
+        <h3 class="font-heading text-xl text-gold font-black uppercase tracking-widest mb-4 text-center">Damage or Healing</h3>
+        <input id="hp-adjust-amount" type="number" min="1" inputmode="numeric" placeholder="Amount" class="w-full bg-black/40 border border-gold/50 rounded p-2 text-parchment font-serif text-sm" onkeydown="if(event.key==='Enter')window.applyHpAdjustment('dmg')">
+        <p class="text-[10px] text-parchment/70 mt-2 text-center">Damage is absorbed by Temp HP first. At 0 HP you fall unconscious.</p>
+        <div class="flex gap-2 justify-center mt-4 flex-wrap">
+            <button type="button" onclick="window.applyHpAdjustment('dmg')" class="bg-blood text-parchment border border-gold px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Take Damage</button>
+            <button type="button" onclick="window.applyHpAdjustment('heal')" class="fantasy-btn px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Heal</button>
+            <button type="button" onclick="document.getElementById('hp-adjustment-modal').classList.add('hidden')" class="fantasy-btn-alt px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Cancel</button>
+        </div>
+    </div>
+</div>
+<div id="short-rest-modal" class="modal-overlay hidden fixed inset-0 flex justify-center items-center z-[800] p-4" role="dialog" aria-modal="true" aria-label="Short Rest">
+    <div class="bg-[#1a110b] border-2 border-gold rounded-lg p-6 max-w-md w-full shadow-2xl text-parchment max-h-[90vh] overflow-y-auto">
+        <h3 class="font-heading text-xl text-gold font-black uppercase tracking-widest mb-4 text-center">Short Rest</h3>
+        <p class="text-sm font-serif text-center mb-3">Spend Hit Dice to recover HP. Each die heals <b id="sr-die-type-label">d8</b> + <b id="sr-con-mod-display" data-mod="0">+0</b>.</p>
+        <p class="text-center text-xs uppercase tracking-widest text-gold">Hit Dice available: <b id="sr-hd-available">0 / 1</b></p>
+        <div id="sr-roll-result-area" class="hidden text-center my-3 p-3 border border-gold/40 rounded bg-black/30">
+            <div id="sr-last-roll-total" class="text-3xl font-black text-gold font-heading"></div>
+            <div id="sr-last-roll-breakdown" class="text-xs text-parchment/70"></div>
+        </div>
+        <div class="flex gap-2 justify-center mt-4 flex-wrap">
+            <button id="sr-spend-btn" type="button" onclick="window.confirmShortRest()" class="fantasy-btn px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Roll 1 Hit Die</button>
+            <button type="button" onclick="document.getElementById('short-rest-modal').classList.add('hidden')" class="fantasy-btn-alt px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Done</button>
+        </div>
+    </div>
+</div>
+<div id="hold-action-modal" class="modal-overlay hidden fixed inset-0 flex justify-center items-center z-[800] p-4" role="dialog" aria-modal="true" aria-label="Hold Your Action">
+    <div class="bg-[#1a110b] border-2 border-gold rounded-lg p-6 max-w-md w-full shadow-2xl text-parchment max-h-[90vh] overflow-y-auto">
+        <h3 class="font-heading text-xl text-gold font-black uppercase tracking-widest mb-4 text-center">Hold Your Action</h3>
+        <label class="block text-[10px] font-heading uppercase tracking-widest text-gold mb-1 mt-3">Trigger (what makes you act?)</label><input id="hold-trigger-input" type="text" maxlength="120" placeholder="When the goblin steps through the door" class="w-full bg-black/40 border border-gold/50 rounded p-2 text-parchment font-serif text-sm">
+        <label class="block text-[10px] font-heading uppercase tracking-widest text-gold mb-1 mt-3">Action (what do you do?)</label><input id="hold-action-input" type="text" maxlength="120" placeholder="I loose an arrow at it" class="w-full bg-black/40 border border-gold/50 rounded p-2 text-parchment font-serif text-sm">
+        <div class="flex gap-2 justify-center mt-5">
+            <button type="button" onclick="window.confirmHoldAction()" class="fantasy-btn px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Hold Action</button>
+            <button type="button" onclick="document.getElementById('hold-action-modal').classList.add('hidden')" class="fantasy-btn-alt px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Cancel</button>
+        </div>
+    </div>
+</div>
+<div id="backpack-contribution-modal" class="modal-overlay hidden fixed inset-0 flex justify-center items-center z-[800] p-4" role="dialog" aria-modal="true" aria-label="Contribute to the Party Pack">
+    <div class="bg-[#1a110b] border-2 border-gold rounded-lg p-6 max-w-md w-full shadow-2xl text-parchment max-h-[90vh] overflow-y-auto">
+        <h3 class="font-heading text-xl text-gold font-black uppercase tracking-widest mb-4 text-center">Contribute to the Party Pack</h3>
+        <p class="text-xs font-serif text-center mb-3 text-parchment/80">Move currency from your purse into the shared backpack.</p>
+        <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-[10px] font-heading uppercase tracking-widest text-gold mb-1 mt-3">Scrap</label><input id="contribute-scrap" type="number" min="0" value="0" class="w-full bg-black/40 border border-gold/50 rounded p-2 text-parchment font-serif text-sm"></div>
+            <div><label class="block text-[10px] font-heading uppercase tracking-widest text-gold mb-1 mt-3">Circuit</label><input id="contribute-circuit" type="number" min="0" value="0" class="w-full bg-black/40 border border-gold/50 rounded p-2 text-parchment font-serif text-sm"></div>
+            <div><label class="block text-[10px] font-heading uppercase tracking-widest text-gold mb-1 mt-3">Byte</label><input id="contribute-byte" type="number" min="0" value="0" class="w-full bg-black/40 border border-gold/50 rounded p-2 text-parchment font-serif text-sm"></div>
+            <div><label class="block text-[10px] font-heading uppercase tracking-widest text-gold mb-1 mt-3">Volt</label><input id="contribute-volt" type="number" min="0" value="0" class="w-full bg-black/40 border border-gold/50 rounded p-2 text-parchment font-serif text-sm"></div>
+        </div>
+        <div class="flex gap-2 justify-center mt-5">
+            <button type="button" onclick="window.contributeCurrencyToBackpack()" class="fantasy-btn px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Contribute</button>
+            <button type="button" onclick="document.getElementById('backpack-contribution-modal').classList.add('hidden')" class="fantasy-btn-alt px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Cancel</button>
+        </div>
+    </div>
+</div>
+<div id="score-gen-modal" class="modal-overlay hidden fixed inset-0 flex justify-center items-center z-[800] p-4" role="dialog" aria-modal="true" aria-label="Generate Ability Scores">
+    <div class="bg-[#1a110b] border-2 border-gold rounded-lg p-6 max-w-md w-full shadow-2xl text-parchment max-h-[90vh] overflow-y-auto">
+        <h3 class="font-heading text-xl text-gold font-black uppercase tracking-widest mb-4 text-center">Generate Ability Scores</h3>
+        <div id="gen-controls" class="space-y-2 text-center">
+            <button type="button" onclick="window.generateScores('standard')" class="fantasy-btn px-4 py-2 rounded text-xs font-bold uppercase tracking-widest" style="width:100%">Standard Array (15, 14, 13, 12, 10, 8)</button>
+            <button type="button" onclick="window.generateScores('roll')" class="fantasy-btn px-4 py-2 rounded text-xs font-bold uppercase tracking-widest" style="width:100%">Roll 4d6, drop the lowest</button>
+            <button type="button" onclick="window.generateScores('heroic')" class="fantasy-btn px-4 py-2 rounded text-xs font-bold uppercase tracking-widest" style="width:100%">Heroic Roll (one reroll)</button>
+        </div>
+        <div id="gen-results-area" class="hidden mt-3 text-center">
+            <div id="gen-numbers-display" class="mb-3"></div>
+            <div id="assign-grid" class="space-y-2 text-left"></div>
+            <div id="heroic-reroll-area" class="hidden mt-3"><button type="button" onclick="window.generateScores('heroic', true)" class="fantasy-btn px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Reroll Once</button></div>
+        </div>
+        <div class="flex gap-2 justify-center mt-5">
+            <span id="gen-apply-area" class="hidden"><button type="button" onclick="window.applyScores()" class="fantasy-btn px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Apply Scores</button></span>
+            <button type="button" onclick="document.getElementById('score-gen-modal').classList.add('hidden')" class="fantasy-btn-alt px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Close</button>
+        </div>
+    </div>
+</div>
+<div id="trauma-assignment-modal" class="modal-overlay hidden fixed inset-0 flex justify-center items-center z-[800] p-4" role="dialog" aria-modal="true" aria-label="Assign Scar & Trauma">
+    <div class="bg-[#1a110b] border-2 border-gold rounded-lg p-6 max-w-md w-full shadow-2xl text-parchment max-h-[90vh] overflow-y-auto">
+        <h3 class="font-heading text-xl text-gold font-black uppercase tracking-widest mb-4 text-center">Assign Scar & Trauma</h3>
+        <label class="block text-[10px] font-heading uppercase tracking-widest text-gold mb-1 mt-3">What happened? *</label><textarea id="trauma-what" rows="2" class="w-full bg-black/40 border border-gold/50 rounded p-2 text-parchment font-serif text-sm"></textarea>
+        <label class="block text-[10px] font-heading uppercase tracking-widest text-gold mb-1 mt-3">Cause *</label><textarea id="trauma-why" rows="2" class="w-full bg-black/40 border border-gold/50 rounded p-2 text-parchment font-serif text-sm"></textarea>
+        <label class="block text-[10px] font-heading uppercase tracking-widest text-gold mb-1 mt-3">How does the character react?</label><textarea id="trauma-how" rows="2" class="w-full bg-black/40 border border-gold/50 rounded p-2 text-parchment font-serif text-sm"></textarea>
+        <label class="block text-[10px] font-heading uppercase tracking-widest text-gold mb-1 mt-3">Benefit</label><textarea id="trauma-benefit" rows="2" class="w-full bg-black/40 border border-gold/50 rounded p-2 text-parchment font-serif text-sm"></textarea>
+        <label class="block text-[10px] font-heading uppercase tracking-widest text-gold mb-1 mt-3">Complication</label><textarea id="trauma-complication" rows="2" class="w-full bg-black/40 border border-gold/50 rounded p-2 text-parchment font-serif text-sm"></textarea>
+        <div class="flex gap-2 justify-center mt-5">
+            <button type="button" onclick="window.assignTraumaRecord()" class="bg-blood text-parchment border border-gold px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Record Trauma</button>
+            <button type="button" onclick="document.getElementById('trauma-assignment-modal').classList.add('hidden')" class="fantasy-btn-alt px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Cancel</button>
+        </div>
+    </div>
+</div>
+<div id="dice-award-modal" class="modal-overlay hidden fixed inset-0 flex justify-center items-center z-[800] p-4" role="dialog" aria-modal="true" aria-label="Award a Dice Style">
+    <div class="bg-[#1a110b] border-2 border-gold rounded-lg p-6 max-w-md w-full shadow-2xl text-parchment max-h-[90vh] overflow-y-auto">
+        <h3 class="font-heading text-xl text-gold font-black uppercase tracking-widest mb-4 text-center">Award a Dice Style</h3>
+        <label class="block text-[10px] font-heading uppercase tracking-widest text-gold mb-1 mt-3">Dice style</label><select id="dice-style-award-select" class="w-full bg-black/40 border border-gold/50 rounded p-2 text-parchment font-serif text-sm"><option value="ember">Ember</option><option value="frost">Frost</option><option value="verdant">Verdant</option><option value="void">Void</option><option value="gold">Gilded</option></select>
+        <p class="text-[10px] text-parchment/70 mt-2">The style is added to the owner's account, so it follows them to every campaign.</p>
+        <div class="flex gap-2 justify-center mt-5">
+            <button type="button" onclick="window.awardDiceStyle()" class="fantasy-btn px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Award</button>
+            <button type="button" onclick="document.getElementById('dice-award-modal').classList.add('hidden')" class="fantasy-btn-alt px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Cancel</button>
+        </div>
+    </div>
+</div>
+<div id="party-modal" class="modal-overlay hidden fixed inset-0 flex justify-center items-center z-[800] p-4" role="dialog" aria-modal="true" aria-label="Form a Party">
+    <div class="bg-[#1a110b] border-2 border-gold rounded-lg p-6 max-w-md w-full shadow-2xl text-parchment max-h-[90vh] overflow-y-auto">
+        <h3 class="font-heading text-xl text-gold font-black uppercase tracking-widest mb-4 text-center">Form a Party</h3>
+        <label class="block text-[10px] font-heading uppercase tracking-widest text-gold mb-1 mt-3">Party name</label><input id="party-name-input" type="text" maxlength="60" placeholder="The Silver Hands" class="w-full bg-black/40 border border-gold/50 rounded p-2 text-parchment font-serif text-sm" onkeydown="if(event.key==='Enter')window.createParty()">
+        <div class="flex gap-2 justify-center mt-5">
+            <button type="button" onclick="window.createParty()" class="fantasy-btn px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Form Party</button>
+            <button type="button" onclick="document.getElementById('party-modal').classList.add('hidden')" class="fantasy-btn-alt px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Cancel</button>
+        </div>
+    </div>
+</div>
+<div id="manage-party-modal" class="modal-overlay hidden fixed inset-0 flex justify-center items-center z-[800] p-4" role="dialog" aria-modal="true" aria-label="Manage Party">
+    <div class="bg-[#1a110b] border-2 border-gold rounded-lg p-6 max-w-md w-full shadow-2xl text-parchment max-h-[90vh] overflow-y-auto">
+        <h3 class="font-heading text-xl text-gold font-black uppercase tracking-widest mb-4 text-center">Manage Party</h3>
+        <div id="party-manage-main">
+            <label class="block text-[10px] font-heading uppercase tracking-widest text-gold mb-1 mt-3">Rename party</label><input id="manage-party-name" type="text" maxlength="60" class="w-full bg-black/40 border border-gold/50 rounded p-2 text-parchment font-serif text-sm">
+            <div class="flex gap-2 justify-center mt-5 flex-wrap">
+                <button type="button" onclick="window.savePartyRename()" class="fantasy-btn px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Save Name</button>
+                <button type="button" onclick="window.confirmDeletePartyState()" class="bg-blood text-parchment border border-gold px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Disband</button>
+                <button type="button" onclick="document.getElementById('manage-party-modal').classList.add('hidden')" class="fantasy-btn-alt px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Close</button>
+            </div>
+        </div>
+        <div id="party-manage-delete" class="hidden text-center">
+            <p class="font-serif mb-4">Disband this party? Its members stay in the campaign but become unassigned.</p>
+            <div class="flex gap-2 justify-center">
+                <button type="button" onclick="window.executeDeleteParty()" class="bg-blood text-parchment border border-gold px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Yes, Disband</button>
+                <button type="button" onclick="window.resetPartyManageState()" class="fantasy-btn-alt px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Keep Party</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="encounter-prompt-modal" class="modal-overlay hidden fixed inset-0 flex justify-center items-center z-[800] p-4" role="dialog" aria-modal="true" aria-label="">
+    <div class="bg-[#1a110b] border-2 border-gold rounded-lg p-6 max-w-md w-full shadow-2xl text-parchment max-h-[90vh] overflow-y-auto">
+        <h3 class="font-heading text-xl text-gold font-black uppercase tracking-widest mb-4 text-center"></h3>
+        <h3 id="prompt-encounter-title" class="font-heading text-2xl text-blood font-black uppercase tracking-widest text-center -mt-10 mb-3" style="color:#e05252">ENCOUNTER!</h3>
+        <div id="prompt-actions-default" class="flex flex-col gap-2">
+            <button type="button" onclick="window.playerJoinEncounter()" class="bg-blood text-parchment border border-gold px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Join the Fight (roll initiative)</button>
+            <button type="button" onclick="window.startStealthAttempt()" class="fantasy-btn px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Try to Sneak Away</button>
+            <button type="button" onclick="window.playerRemoveFromPrompt()" class="fantasy-btn-alt px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Not My Character</button>
+        </div>
+        <div id="prompt-stealth-area" class="hidden text-center">
+            <p class="font-serif mb-2">Stealth successes needed: <b id="stealth-target-count">2</b></p>
+            <p class="text-sm mb-3">Successes <b id="stealth-succ-count">0</b> · Failures <b id="stealth-fail-count">0</b></p>
+            <div class="flex gap-2 justify-center flex-wrap">
+                <button type="button" onclick="window.rollStealthForEncounter()" class="fantasy-btn px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Roll Stealth</button>
+                <button type="button" onclick="window.playerFleeEncounter()" class="bg-blood text-parchment border border-gold px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Give Up &amp; Fight</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="section-modal" class="modal-overlay hidden fixed inset-0 flex justify-center items-center z-[800] p-4" role="dialog" aria-modal="true" aria-label="Custom Section">
+    <div class="bg-[#1a110b] border-2 border-gold rounded-lg p-6 max-w-md w-full shadow-2xl text-parchment max-h-[90vh] overflow-y-auto">
+        <h3 class="font-heading text-xl text-gold font-black uppercase tracking-widest mb-4 text-center">Custom Section</h3>
+        <label class="block text-[10px] font-heading uppercase tracking-widest text-gold mb-1 mt-3">Section title</label><input id="section-title" type="text" maxlength="60" class="w-full bg-black/40 border border-gold/50 rounded p-2 text-parchment font-serif text-sm">
+        <label class="block text-[10px] font-heading uppercase tracking-widest text-gold mb-1 mt-3">Hover tip (optional)</label><input id="section-tooltip" type="text" maxlength="160" class="w-full bg-black/40 border border-gold/50 rounded p-2 text-parchment font-serif text-sm">
+        <input id="section-type" type="hidden" value="standard">
+        <div class="flex gap-2 justify-center mt-5">
+            <button type="button" onclick="window.saveSection(); window.closeSectionModal()" class="fantasy-btn px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Save Section</button>
+            <button type="button" onclick="window.closeSectionModal()" class="fantasy-btn-alt px-4 py-2 rounded text-xs font-bold uppercase tracking-widest">Cancel</button>
+        </div>
+    </div>
+</div>
+
+    <script src="js/CStemplate.js"></script>
+    <script src="js/milestones.js"></script>
+    <script src="js/abilities&spells.js"></script>
+    <script type="module" src="js/characters.js"></script>
+    <script type="module" src="js/dice.js"></script>
+    <script src="js/navigation.js"></script>
+    <script type="module" src="js/calendar.js"></script>
+    <script src="js/tooltips.js"></script>
+    <script type="module" src="js/market-stall.js"></script>
+    <script src="../../assets/handbook-nav.js"></script>
+    <script src="../../assets/nav-groups.js"></script>
+    <script type="module" src="../../assets/terminology.js"></script>
+    <script type="module" src="../../assets/system-ui.js"></script>
+    <script type="module" src="../../assets/reminders.js"></script>
+</body>
+</html>

@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data: blob:; media-src * data: blob:; connect-src 'self' https://*.googleapis.com https://*.google.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://*.firebasestorage.app https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script src="../../assets/security.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronicles - DM Screen</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script src="../../assets/tailwind-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+    <link rel="stylesheet" href="../../assets/theme.css">
+    <link rel="stylesheet" href="css/characters.css">
+    <link rel="stylesheet" href="css/dice.css">
+    <link rel="stylesheet" href="css/dm-screen.css">
+    <link rel="stylesheet" href="css/shop-loot.css">
+    <link rel="stylesheet" href="css/calendar.css">
+
+    <style>
+        /* EVENT CONTROLS: Custom CSS Buttons */
+        .event-btn-loot {
+            background: linear-gradient(180deg, #3730a3 0%, #1e1b4b 100%);
+            border: 1px solid #4f46e5;
+            color: #f1e5c5;
+            text-transform: uppercase;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+        }
+        .event-btn-loot:hover {
+            background: linear-gradient(180deg, #4338ca 0%, #312e81 100%);
+            border-color: #6366f1;
+            box-shadow: 0 0 12px rgba(79, 70, 229, 0.6);
+            transform: translateY(-1px);
+        }
+
+        .event-btn-currency {
+            background: linear-gradient(180deg, #854d0e 0%, #451a03 100%);
+            border: 1px solid #ca8a04;
+            color: #f1e5c5;
+            text-transform: uppercase;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+        }
+        .event-btn-currency:hover {
+            background: linear-gradient(180deg, #a16207 0%, #78350f 100%);
+            border-color: #eab308;
+            box-shadow: 0 0 12px rgba(202, 138, 4, 0.6);
+            transform: translateY(-1px);
+        }
+
+        .event-btn-shop {
+            background: linear-gradient(180deg, #14532d 0%, #064e3b 100%);
+            border: 1px solid #16a34a;
+            color: #f1e5c5;
+            text-transform: uppercase;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+        }
+        .event-btn-shop:hover {
+            background: linear-gradient(180deg, #166534 0%, #065f46 100%);
+            border-color: #22c55e;
+            box-shadow: 0 0 12px rgba(22, 163, 74, 0.6);
+            transform: translateY(-1px);
+        }
+
+        .event-btn-target {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px dashed rgba(197, 160, 89, 0.5);
+            color: #c5a059;
+            text-transform: uppercase;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            transition: all 0.2s;
+        }
+        .event-btn-target:hover {
+            background: rgba(197, 160, 89, 0.15);
+            border-color: #c5a059;
+            color: #f1e5c5;
+        }
+
+        .event-btn-close {
+            background: #1f2937;
+            border: 1px solid #374151;
+            color: #9ca3af;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .event-btn-close:hover {
+            background: #374151;
+            color: #f3f4f6;
+        }
+    </style>
+    <link rel="icon" type="image/x-icon" href="../../assets/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+    <meta name="theme-color" content="#1a110b">
+    <script src="/assets/pwa.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col overflow-hidden">
+
+    <div id="toast" class="toast">Message</div>
+
+    <!-- INITIAL LOADING -->
+    <div id="initial-loading" class="flex flex-col items-center justify-center h-screen w-full text-center fixed inset-0 bg-wood z-50">
+        <i class="fa-solid fa-compass fa-spin text-6xl text-gold mb-6"></i>
+        <h2 class="font-heading text-2xl text-parchment animate-pulse">Authenticating DM Credentials...</h2>
+    </div>
+
+    <!-- TOP NAVIGATION -->
+    <header class="bg-black border-b border-gold p-4 flex flex-col md:flex-row justify-between items-center shadow-2xl z-40 relative gap-4">
+        <div class="text-center md:text-left w-full xl:w-auto">
+            <h1 id="dm-screen-title" class="text-3xl text-gold font-bold font-heading tracking-tight drop-shadow-md">DM Screen</h1>
+            <div class="flex flex-wrap justify-center md:justify-start items-center gap-3 mt-1">
+                <p id="dm-screen-subtitle" class="text-gray-400 text-[10px] uppercase tracking-[0.2em] font-bold font-heading">Oversight & Roster</p>
+                
+                <div class="w-1.5 h-1.5 rounded-full bg-gray-700 hidden sm:block"></div>
+                
+                <div class="flex flex-wrap justify-center gap-3 lg:gap-4">
+                    <a href="#" onclick="window.location.href='script_codex.html' + window.location.search; return false;" class="text-gray-500 hover:text-gold text-[10px] font-black uppercase tracking-widest font-heading transition-colors whitespace-nowrap">
+                        <i class="fa-solid fa-scroll mr-1"></i> Codex
+                    </a>
+                    <a href="#" onclick="window.location.href='archive.html' + window.location.search; return false;" class="text-gray-500 hover:text-gold text-[10px] font-black uppercase tracking-widest font-heading transition-colors whitespace-nowrap">
+                        <i class="fa-solid fa-box-archive mr-1"></i> Archive
+                    </a>
+                    <a href="#" onclick="window.location.href='sessionlogs.html' + window.location.search; return false;" class="text-gray-500 hover:text-gold text-[10px] font-black uppercase tracking-widest font-heading transition-colors whitespace-nowrap">
+                        <i class="fa-solid fa-feather-pointed mr-1"></i> Logs
+                    </a>
+                    <a href="#" onclick="window.location.href='maps.html' + window.location.search; return false;" class="text-gray-500 hover:text-gold text-[10px] font-black uppercase tracking-widest font-heading transition-colors whitespace-nowrap">
+                        <i class="fa-solid fa-map mr-1"></i> Maps
+                    </a>
+                    <a href="#" onclick="window.location.href='backpack.html' + window.location.search; return false;" class="text-gray-500 hover:text-gold text-[10px] font-black uppercase tracking-widest font-heading transition-colors whitespace-nowrap">
+                        <i class="fa-solid fa-suitcase mr-1"></i> Backpack
+                    </a>
+                    <a href="#" onclick="window.location.href='gear_artifacts.html' + window.location.search; return false;" class="text-gray-500 hover:text-gold text-[10px] font-black uppercase tracking-widest font-heading transition-colors whitespace-nowrap">
+                        <i class="fa-solid fa-gem mr-1"></i> Gear & Artifacts
+                    </a>
+                    <a href="#" onclick="window.location.href='graveyard.html' + window.location.search; return false;" class="text-gray-500 hover:text-gold text-[10px] font-black uppercase tracking-widest font-heading transition-colors whitespace-nowrap">
+                        <i class="fa-solid fa-monument mr-1"></i> Graveyard
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+<div class="flex items-center gap-2 md:gap-4 w-full md:w-auto justify-center md:justify-end shrink-0">
+    <!-- SUNDIAL CALENDAR BUTTON -->
+    <button onclick="window.openCalendarModal(false)" class="flex-1 md:flex-none bg-[#1a110b] hover:bg-[#2c1e16] text-gold border border-gold px-3 py-1.5 text-xs rounded shadow font-black tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-2 group" title="Open Calendar & World Forge">
+        <div class="relative w-4 h-4 rounded-full border border-gold flex items-center justify-center overflow-hidden group-hover:border-amber-400">
+            <div class="absolute w-0.5 h-2 bg-gold top-0 origin-bottom transform transition-transform duration-500 group-hover:rotate-[120deg]"></div>
+            <i class="fa-solid fa-sun text-[8px] text-gold group-hover:text-amber-400"></i>
+        </div>
+        <span>Calendar</span>
+    </button>
+
+    <!-- 1. EVENTS BUTTON -->
+    <button onclick="document.getElementById('world-events-modal').classList.remove('hidden')" class="flex-1 md:flex-none bg-indigo-900 hover:bg-indigo-800 text-parchment border border-indigo-500 px-4 py-1.5 text-xs rounded shadow font-black tracking-widest uppercase transition-colors">
+        <i class="fa-solid fa-bolt mr-2"></i>Events
+    </button>
+
+    <button onclick="window.openTerminology ? window.openTerminology('global') : window.showToast('Terminology is still loading. Try again in a moment.')" class="flex-1 md:flex-none bg-amber-900 hover:bg-amber-800 text-parchment border border-amber-600 px-4 py-1.5 text-xs rounded shadow font-black tracking-widest uppercase transition-colors" title="Rename wording across every page of this campaign">
+        <i class="fa-solid fa-language mr-2"></i>Terminology
+    </button>
+
+    <button onclick="window.openCodexPack ? window.openCodexPack() : window.showToast('Still loading. Try again in a moment.')" class="flex-1 md:flex-none bg-indigo-900 hover:bg-indigo-800 text-parchment border border-indigo-500 px-4 py-1.5 text-xs rounded shadow font-black tracking-widest uppercase transition-colors" title="Save this whole campaign as a Shared World to share or keep">
+        <i class="fa-solid fa-box-archive mr-2"></i>Shared World
+    </button>
+
+    <!-- 2. ROSTER BUTTON -->
+    <button id="btn-view-roster" onclick="window.switchDmView('roster')" class="hidden flex-1 md:flex-none fantasy-btn-alt px-4 py-1.5 text-xs rounded shadow font-black tracking-widest uppercase">
+        <i class="fa-solid fa-users mr-2"></i>Roster
+    </button>
+
+    <!-- 3. ENCOUNTERS BUTTON -->
+    <button id="btn-view-encounters" onclick="window.switchDmView('encounters')" class="flex-1 md:flex-none fantasy-btn px-4 py-1.5 text-xs rounded shadow font-black tracking-widest uppercase">
+        <i class="fa-solid fa-skull mr-2"></i>Encounters
+    </button>
+
+    <!-- 4. EXIT BUTTON -->
+    <button onclick="window.location.href='characters.html' + window.location.search" class="flex-1 md:flex-none fantasy-btn-alt px-4 py-1.5 text-xs rounded shadow font-black tracking-widest uppercase">
+        <i class="fa-solid fa-arrow-left mr-2"></i>Exit
+    </button>
+</div>
+    </header>
+
+    <!-- DM MILESTONE MANAGEMENT BANNER -->
+    <div id="dm-party-levelup-bar" class="p-4 bg-gradient-to-r from-wood via-[#2c1e16] to-wood border-b-2 border-gold flex flex-col sm:flex-row justify-between items-center gap-4 z-30 relative">
+        <div>
+            <h3 class="font-heading font-black text-sm text-gold uppercase tracking-widest">DM Milestone Management</h3>
+            <p class="text-[11px] font-serif italic text-gray-300">Grant a pending level to every active character assigned to a party.</p>
+        </div>
+        <button onclick="window.grantPartyMilestone()" class="fantasy-btn px-6 py-2 rounded text-xs font-bold uppercase tracking-widest">Grant Party Milestone</button>
+    </div>
+
+    <!-- MAIN DM LAYOUT -->
+    <main class="flex-grow flex overflow-hidden w-full h-[calc(100vh-100px)] relative">
+        
+        <div id="dm-roster-view" class="flex-grow flex overflow-hidden w-full h-full relative">
+            <!-- LEFT COLUMN: ROSTER -->
+            <aside class="w-1/3 min-w-[300px] max-w-[400px] bg-black/80 border-r border-gray-700 overflow-y-auto flex flex-col relative z-10 scrollbar-hide shrink-0">
+                <div class="sticky top-0 bg-black/95 p-3 border-b border-gray-700 z-20 flex gap-2">
+                    <input type="text" id="roster-search" placeholder="Search roster..." class="bg-gray-900 border border-gold rounded px-3 py-2 text-xs font-serif text-parchment w-full focus:outline-none focus:border-blood" oninput="window.filterRoster()">
+                </div>
+                <div id="roster-list" class="p-4 space-y-3">
+                    <!-- Roster Cards Injected Here -->
+                </div>
+            </aside>
+
+            <!-- RIGHT COLUMN: DETAILS -->
+            <section class="flex-grow min-w-0 w-full relative flex flex-col bg-transparent overflow-x-hidden overflow-y-auto scrollbar-hide">
+                <div id="character-detail-view" class="p-4 md:p-6 hidden w-full">
+                    
+                    <!-- PARCHMENT 1: LORE, STATS & TRACKERS -->
+                    <div class="w-full max-w-5xl mx-auto parchment-paper p-4 md:p-8 mb-8 shadow-2xl">
+                        
+                        <header class="flex justify-between items-start border-b-2 border-gold pb-4 mb-6">
+                            <div class="flex gap-6 items-center w-2/3">
+                                <div id="detail-portrait" class="w-24 h-24 bg-gray-900 rounded border-2 border-gold overflow-hidden flex items-center justify-center text-4xl shadow-inner shrink-0">👤</div>
+                                <div class="flex-grow">
+                                    <input type="text" id="detail-name" onchange="window.saveDmDetail('name', this.value)" class="w-full bg-transparent text-4xl font-heading font-black text-blood outline-none focus:border-b-2 focus:border-gold px-1 rounded transition-colors" placeholder="Character Name">
+                                    <input type="text" id="detail-meta" onchange="window.saveDmDetail('class', this.value)" class="w-full bg-transparent text-sm font-heading font-bold uppercase tracking-widest text-ink mt-1 outline-none focus:border-b focus:border-gray-400 px-1 rounded transition-colors" placeholder="Class / Type">
+                                </div>
+                            </div>
+                            <div class="flex gap-4 text-center font-heading">
+                                <div class="bg-[rgba(255,255,255,0.4)] border border-gold p-3 rounded">
+                                    <span class="block text-[10px] text-555 font-bold uppercase">AC</span>
+                                    <input type="number" id="detail-ac" onchange="window.saveDmDetail('ac', parseInt(this.value))" class="w-12 text-3xl font-black text-ink bg-transparent text-center outline-none focus:bg-white/50 rounded transition-colors">
+                                </div>
+                                <div class="bg-[rgba(255,255,255,0.4)] border border-gold p-3 rounded">
+                                    <span class="block text-[10px] text-555 font-bold uppercase">HP</span>
+                                    <div class="text-3xl font-black text-blood flex items-center justify-center">
+                                        <input type="number" id="detail-hpCurrent" onchange="window.saveDmDetail('hpCurrent', parseInt(this.value))" class="w-16 bg-transparent text-center outline-none focus:bg-white/50 rounded transition-colors text-blood">
+                                        <span class="text-lg text-ink font-serif mx-1">/</span>
+                                        <input type="number" id="detail-hpMax" onchange="window.saveDmDetail('hpMax', parseInt(this.value))" class="w-16 bg-transparent text-center outline-none focus:bg-white/50 rounded transition-colors text-ink text-lg">
+                                    </div>
+                                </div>
+                                <div class="bg-[rgba(255,255,255,0.4)] border border-gold p-3 rounded">
+                                    <span class="block text-[10px] text-555 font-bold uppercase">PP</span>
+                                    <input type="number" id="detail-passivePerception" onchange="window.saveDmDetail('passivePerception', parseInt(this.value))" class="w-12 text-3xl font-black text-ink bg-transparent text-center outline-none focus:bg-white/50 rounded transition-colors">
+                                </div>
+                            </div>
+                        </header>
+
+                        <!-- FULL DM OVERSIGHT PANEL -->
+                        <div id="dm-oversight-panel" class="dm-panel !bg-[#1d1a15] !border-[#f59e0b] !rounded-xl shadow-xl mb-8">
+                            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-6 border-b border-[#f59e0b]/30 pb-3">
+                                <div>
+                                    <p class="text-[10px] font-black uppercase tracking-[0.2em] text-[#f59e0b] font-heading">DM Oversight</p>
+                                    <p class="text-[11px] text-gray-400 font-serif italic mt-1">Private tools for guiding this character's story.</p>
+                                </div>
+                                <span class="text-[9px] text-gray-500 uppercase tracking-widest font-heading">Admin Controls</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <section class="bg-black/20 border border-gray-700 rounded-lg p-4 flex flex-col h-full">
+                                    <h4 class="text-xs font-black uppercase text-[#f59e0b] mb-2 font-heading tracking-wider">Private Whisper</h4>
+                                    <p class="text-[10px] text-gray-400 font-serif italic mb-3">Send a secret note visible only to the player and DM.</p>
+                                    <div class="flex flex-col sm:flex-row gap-3 mb-4">
+                                        <input type="text" id="dm-whisper-input" class="bg-[#0a0907] border border-[#2c271f] rounded-lg p-2.5 text-white font-bold text-sm font-serif flex-grow focus:outline-none focus:border-[#f59e0b] transition-colors placeholder-gray-600" placeholder="Write a private note..." aria-label="Private DM whisper">
+                                        <button onclick="window.addDmWhisper()" class="bg-[#a855f7] hover:bg-[#9333ea] text-white px-6 py-2.5 rounded-lg text-xs font-black uppercase shadow transition-colors font-heading tracking-wider">Send</button>
+                                    </div>
+                                    <div id="detail-whispers" class="space-y-2 max-h-32 overflow-y-auto scrollbar-hide text-sm italic text-gray-300 font-serif flex-grow"></div>
+                                </section>
+
+                                <section class="bg-black/20 border border-gray-700 rounded-lg p-4">
+                                    <h4 class="text-xs font-black uppercase text-[#f59e0b] mb-3 font-heading tracking-wider">Character Status</h4>
+                                    <div class="grid grid-cols-3 gap-2 font-heading">
+                                        <button onclick="window.updateCharStatus('alive')" class="bg-[#166534] hover:bg-[#15803d] text-white px-2 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-widest shadow transition-colors">Alive</button>
+                                        <button onclick="window.updateCharStatus('coma')" class="bg-[#92400e] hover:bg-[#b45309] text-white px-2 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-widest shadow transition-colors">Coma</button>
+                                        <button onclick="window.updateCharStatus('dead')" class="bg-[#475569] hover:bg-[#64748b] text-white px-2 py-2.5 rounded-lg text-[10px] font-black uppercase tracking-widest shadow transition-colors">Death</button>
+                                    </div>
+                                    <label class="flex items-center gap-2 mt-4 text-[9px] font-black uppercase text-[#f59e0b] tracking-wider font-heading cursor-pointer">
+                                        <input type="checkbox" id="dm-unlock-sheet" class="w-3 h-3 accent-[#f59e0b] cursor-pointer" onchange="window.toggleSheetUnlock(this.checked)">
+                                        Unlock class and stats for player
+                                    </label>
+                                </section>
+                            </div>
+
+                            <section class="mt-6 pt-4 border-t border-[#f59e0b]/30">
+                                <h4 class="text-[10px] font-black uppercase text-gray-400 mb-3 font-heading tracking-wider">Progression & Recovery</h4>
+                                <div class="flex flex-col sm:flex-row gap-3">
+                                    <button id="dm-grant-single-lvl" onclick="window.grantSingleMilestone()" class="flex-1 bg-amber-600 hover:bg-amber-500 text-black px-3 py-2.5 rounded text-[9px] font-black uppercase tracking-widest shadow font-heading">Grant Milestone (+1 Level)</button>
+                                    <button id="dm-reset-roll-btn" onclick="window.dmResetAbilityScores()" class="flex-1 bg-blood hover:bg-red-800 text-parchment px-3 py-2.5 rounded text-[9px] font-black uppercase tracking-widest shadow border border-gold font-heading">Reset Ability Scores</button>
+                                    <button onclick="window.openTraumaAssignmentModal()" class="flex-1 bg-[#7a1b1b] hover:bg-red-800 text-parchment px-3 py-2.5 rounded text-[9px] font-black uppercase tracking-widest border border-gold shadow font-heading">Assign Trauma</button>
+                                    <button onclick="window.openDiceAwardModal()" class="flex-1 bg-indigo-900 hover:bg-indigo-800 text-white px-3 py-2.5 rounded text-[9px] font-black uppercase tracking-widest border border-indigo-400 shadow font-heading">Award Dice Style</button>
+                                </div>
+                            </section>
+                        </div>
+
+                        <!-- LORE & STATS GRID -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full">
+                            <div class="space-y-6">
+                                <div class="sheet-card">
+                                    <h3>Lore & Backstory</h3>
+                                    <div class="mb-4">
+                                        <span class="block text-[10px] font-heading font-bold text-555 uppercase mb-1">Background Title</span>
+                                        <input type="text" id="detail-backgroundTitle" onchange="window.saveDmDetail('backgroundTitle', this.value)" class="w-full font-bold text-blood font-heading bg-transparent outline-none focus:bg-white/50 px-2 py-1 rounded transition-colors" placeholder="Background Title">
+                                    </div>
+                                    <div>
+                                        <span class="block text-[10px] font-heading font-bold text-555 uppercase mb-1">Background Feature / History</span>
+                                        <textarea id="detail-backgroundDesc" onchange="window.saveDmDetail('backgroundDesc', this.value)" class="w-full text-sm text-ink whitespace-pre-wrap bg-transparent outline-none focus:bg-white/50 px-2 py-1 rounded resize-y min-h-[80px] transition-colors" placeholder="Background description..."></textarea>
+                                    </div>
+                                </div>
+                                
+                                <div class="sheet-card">
+                                    <h3>Traits & Personality</h3>
+                                    <div class="space-y-3 text-sm text-ink">
+                                        <div class="flex flex-col"><strong class="text-blood font-heading text-xs uppercase mb-1">Traits:</strong> <textarea id="detail-traits" onchange="window.saveDmDetail('traits', this.value)" class="w-full bg-transparent outline-none focus:bg-white/50 px-2 py-1 rounded resize-y min-h-[60px] transition-colors" placeholder="--"></textarea></div>
+                                        <div class="flex flex-col"><strong class="text-blood font-heading text-xs uppercase mb-1">Ideals:</strong> <textarea id="detail-ideals" onchange="window.saveDmDetail('ideals', this.value)" class="w-full bg-transparent outline-none focus:bg-white/50 px-2 py-1 rounded resize-y min-h-[60px] transition-colors" placeholder="--"></textarea></div>
+                                        <div class="flex flex-col"><strong class="text-blood font-heading text-xs uppercase mb-1">Bonds:</strong> <textarea id="detail-bonds" onchange="window.saveDmDetail('bonds', this.value)" class="w-full bg-transparent outline-none focus:bg-white/50 px-2 py-1 rounded resize-y min-h-[60px] transition-colors" placeholder="--"></textarea></div>
+                                        <div class="flex flex-col"><strong class="text-blood font-heading text-xs uppercase mb-1">Flaws:</strong> <textarea id="detail-flaws" onchange="window.saveDmDetail('flaws', this.value)" class="w-full bg-transparent outline-none focus:bg-white/50 px-2 py-1 rounded resize-y min-h-[60px] transition-colors" placeholder="--"></textarea></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-6">
+                                <div class="sheet-card flex flex-col">
+                                    <h3>Entity Notes</h3>
+                                    <textarea id="detail-notes" onchange="window.saveDmDetail('notes', this.value)" class="w-full text-sm text-ink whitespace-pre-wrap flex-grow min-h-[200px] italic bg-transparent outline-none focus:bg-white/50 px-2 py-1 rounded resize-y transition-colors" placeholder="Entity notes..."></textarea>
+                                </div>
+
+                                <div class="sheet-card">
+                                    <h3>Attributes & Saves</h3>
+                                    <div id="detail-stats" class="grid grid-cols-3 gap-2"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hidden inputs so the external scripts can detect class/level -->
+                        <input type="hidden" id="class-input" data-key="class">
+                        <input type="hidden" data-key="level">
+
+                        <!-- VOCATION TRACKERS -->
+                        <div id="dynamic-class-trackers-card" class="sheet-card hidden mt-6 w-full shadow-xl">
+                            <h3 id="dynamic-class-title" class="font-heading font-bold text-blood uppercase tracking-wider text-center border-b border-[rgba(139,90,43,0.3)] pb-2 mb-4">Vocation Trackers</h3>
+                            <div id="dynamic-class-trackers-content" class="mt-4 w-full"></div>
+                        </div>
+                    </div> 
+                    <!-- END OF PARCHMENT 1 -->
+
+                    <!-- PARCHMENT 2: SEPARATE ABILITIES & SCRIPTS PAPER -->
+                    <div class="w-full max-w-5xl mx-auto parchment-paper p-6 md:p-8 mb-20 shadow-2xl">
+                        <!-- THIS ID WAS CHANGED SO THE EXTERNAL SCRIPTS IGNORE IT -->
+                        <div id="dm-abilities-container" class="w-full"></div>
+                    </div>
+
+                </div>
+
+                <div id="no-selection-view" class="h-full w-full flex flex-col items-center justify-center text-center opacity-50">
+                    <i class="fa-solid fa-book-open text-6xl text-gold mb-4"></i>
+                    <h2 class="font-heading text-2xl text-parchment">Select a character to view details</h2>
+                </div>
+            </section>
+        </div>
+        
+        <!-- ========================================== -->
+        <!-- VIEW 2: ENCOUNTER SUITE                    -->
+        <!-- ========================================== -->
+        <div id="dm-encounters-view" class="flex-grow overflow-y-auto w-full h-full hidden p-4 md:p-8 scrollbar-hide bg-transparent">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 pb-24 w-full">
+                
+                <!-- Left Panel: Initiative Deck & Round Tracker -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="bg-black/60 border border-gold/40 rounded-lg p-4 flex justify-between items-center font-heading shadow-xl">
+                        <div>
+                            <span class="text-xs text-gray-400 uppercase tracking-widest block">Round</span>
+                            <span id="encounter-round" class="text-3xl font-black text-gold">1</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="window.encounterEngine.prevTurn()" class="fantasy-btn-alt px-4 py-2 text-xs rounded">Prev Turn</button>
+                            <button onclick="window.encounterEngine.nextTurn()" class="fantasy-btn px-6 py-2 text-xs rounded font-bold">Next Turn ➔</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-black/40 border border-gray-700 rounded-lg p-4 shadow-xl">
+                        <div class="flex justify-between items-center mb-4 border-b border-gray-700 pb-2">
+                            <h3 class="font-heading text-sm font-bold text-gold uppercase tracking-wider">
+                                Initiative Order
+                            </h3>
+                            <div class="flex gap-2">
+                                <a href="encounter-builder.html" onclick="event.preventDefault(); window.routeTo ? window.routeTo('encounter-builder.html') : (location.href='encounter-builder.html'+location.search)" class="text-[10px] bg-[#1a110b] text-gold px-3 py-1 rounded border border-gold hover:bg-[#2c1e16] font-heading uppercase tracking-widest">&#9876; Build Encounter</a>
+                                <button onclick="window.encounterEngine.rollAllInitiative()" class="text-[10px] bg-blood text-parchment px-3 py-1 rounded border border-gold hover:bg-red-800 font-heading uppercase">
+                                    🎲 Roll All
+                                </button>
+                                <button onclick="window.encounterEngine.endEncounter()" class="text-[10px] bg-blood text-parchment hover:bg-red-700 px-3 py-1 rounded border border-red-500 font-heading uppercase font-bold">
+                                    🛑 End Encounter
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="initiative-deck" class="space-y-3"></div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Controls & Add Combatants -->
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="bg-black/60 border border-gray-700 rounded-lg p-4 shadow-xl">
+                        <h4 class="font-heading text-xs text-gold uppercase tracking-widest mb-3">Encounter Settings</h4>
+                        <div class="grid grid-cols-2 gap-2 text-center font-heading mb-3">
+                            <div class="bg-black/40 p-2 rounded border border-gray-800">
+                                <span class="text-[9px] text-gray-400 uppercase block">Scene Type</span>
+                                <select id="encounter-type-select" onchange="window.encounterEngine.setType(this.value)" class="text-xs text-gold bg-transparent border-none text-center font-bold w-full">
+                                    <option value="combat">Combat</option>
+                                    <option value="social">Social</option>
+                                    <option value="exploration">Exploration</option>
+                                </select>
+                            </div>
+                            
+                            <div class="bg-black/40 p-2 rounded border border-gray-800">
+                                <span class="text-[9px] text-gray-400 uppercase block">Difficulty</span>
+                                <select id="encounter-difficulty-select" onchange="window.encounterEngine.setDifficulty(this.value)" class="text-xs text-yellow-500 bg-transparent border-none text-center font-bold w-full">
+                                    <option value="Easy">Easy</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Hard">Hard</option>
+                                    <option value="Deadly">Deadly</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- DM Stealth Challenge Settings -->
+                        <div class="bg-black/40 p-3 rounded border border-gray-800 space-y-2">
+                            <span class="text-[9px] text-gold font-heading uppercase block tracking-widest">Stealth Prompt Settings</span>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="text-[8px] text-gray-400 font-heading uppercase block">Req Successes</label>
+                                    <input type="number" id="dm-stealth-req" class="w-full bg-black/60 border border-gray-700 rounded p-1 text-xs text-parchment text-center" value="2">
+                                </div>
+                                <div>
+                                    <label class="text-[8px] text-gray-400 font-heading uppercase block">Stealth DC</label>
+                                    <input type="number" id="dm-stealth-dc" class="w-full bg-black/60 border border-gray-700 rounded p-1 text-xs text-parchment text-center" value="12">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-black/60 border border-gray-700 rounded-lg p-4 shadow-xl space-y-4">
+                        <h4 class="font-heading text-xs text-gold uppercase tracking-widest">Add Combatant / Foe</h4>
+                        <div>
+                            <label class="text-[10px] uppercase text-gray-400 font-heading block mb-1">Entity Name</label>
+                            <input type="text" id="foe-name" class="w-full bg-black/40 border border-gray-700 rounded p-2 text-xs text-parchment" placeholder="e.g., Goblin Warlord">
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div>
+                                <label class="text-[10px] uppercase text-gray-400 font-heading block mb-1">Max HP</label>
+                                <input type="number" id="foe-hp" class="w-full bg-black/40 border border-gray-700 rounded p-2 text-xs text-parchment" placeholder="22">
+                            </div>
+                            <div>
+                                <label class="text-[10px] uppercase text-gray-400 font-heading block mb-1">Armor (AC)</label>
+                                <input type="number" id="foe-ac" class="w-full bg-black/40 border border-gray-700 rounded p-2 text-xs text-parchment" placeholder="14">
+                            </div>
+                            <div>
+                                <label class="text-[10px] uppercase text-gray-400 font-heading block mb-1">DEX Mod</label>
+                                <input type="number" id="foe-dex" class="w-full bg-black/40 border border-gray-700 rounded p-2 text-xs text-parchment" placeholder="+2">
+                            </div>
+                        </div>
+                        <button onclick="
+                            const name = document.getElementById('foe-name').value;
+                            const hp = document.getElementById('foe-hp').value;
+                            const ac = document.getElementById('foe-ac').value;
+                            const dex = document.getElementById('foe-dex').value;
+                            window.encounterEngine.addCombatant(name, 'MONSTER', hp, ac, dex);
+                            document.getElementById('foe-name').value = '';
+                        " class="w-full fantasy-btn py-2 text-xs rounded uppercase font-bold shadow">
+                            + Add Foe
+                        </button>
+                        <div class="border-t border-gray-700 pt-3 space-y-2">
+                            <button onclick="window.encounterEngine.openPartySelectionModal()" class="w-full fantasy-btn-alt py-2 text-xs rounded uppercase font-bold shadow">
+                                + Select Active Party Members
+                            </button>
+                            <button onclick="
+                                const req = document.getElementById('dm-stealth-req').value;
+                                const dc = document.getElementById('dm-stealth-dc').value;
+                                window.encounterEngine.sendEncounterPromptToParty(req, dc);
+                            " class="w-full bg-purple-900 hover:bg-purple-800 text-parchment py-2 rounded text-xs font-bold font-heading uppercase tracking-widest border border-purple-500 shadow">
+                                📢 Prompt Party to Fight/Hide/Flee
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Inspector Drawer -->
+                    <div id="stat-block-inspector" class="bg-black/80 border border-gold/40 rounded-lg p-4 hidden shadow-2xl w-full">
+                        <div class="flex justify-between items-center border-b border-gold/30 pb-2 mb-2">
+                            <h4 id="inspector-name" class="font-heading text-base font-bold text-blood">Combatant Details</h4>
+                            <button onclick="document.getElementById('stat-block-inspector').classList.add('hidden')" class="text-gray-500 hover:text-white text-xs">✕</button>
+                        </div>
+                        <div id="inspector-content" class="text-xs font-serif space-y-2 text-gray-300 w-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- TRAUMA ASSIGNMENT MODAL -->
+    <div id="trauma-assignment-modal" class="modal-overlay hidden z-[700]">
+        <div class="modal-container max-w-xl">
+            <h2 class="modal-header">Assign Scar & Trauma</h2>
+            <div class="space-y-4 w-full">
+                <input id="trauma-what" type="text" class="w-full bg-[rgba(255,255,255,0.5)] border border-gold p-3 rounded font-serif text-ink" placeholder="What happened?">
+                <input id="trauma-why" type="text" class="w-full bg-[rgba(255,255,255,0.5)] border border-gold p-3 rounded font-serif text-ink" placeholder="Why did it happen / Cause">
+                <textarea id="trauma-how" class="w-full bg-[rgba(255,255,255,0.5)] border border-gold p-3 rounded font-serif h-20 text-ink" placeholder="How it triggers / Reaction"></textarea>
+                <textarea id="trauma-benefit" class="w-full bg-[rgba(255,255,255,0.5)] border border-gold p-3 rounded font-serif h-20 text-ink" placeholder="Situational benefit / Strength"></textarea>
+                <textarea id="trauma-complication" class="w-full bg-[rgba(255,255,255,0.5)] border border-gold p-3 rounded font-serif h-20 text-ink" placeholder="Complication / Narrative hook"></textarea>
+            </div>
+            <div class="modal-footer font-heading w-full">
+                <button onclick="document.getElementById('trauma-assignment-modal').classList.add('hidden')" class="px-6 py-2 text-555 font-bold uppercase text-xs underline">Cancel</button>
+                <button onclick="window.assignTraumaRecord()" class="fantasy-btn px-8 py-2 rounded font-bold uppercase text-xs">Record Trauma & Reset Stress</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DICE AWARD MODAL -->
+    <div id="dice-award-modal" class="modal-overlay hidden z-[700]">
+        <div class="modal-container max-w-sm">
+            <h2 class="modal-header">Award Dice Style</h2>
+            <p class="text-xs text-ink font-serif italic mb-5 text-center">Grant this style to the character's account.</p>
+            <select id="dice-style-award-select" class="w-full bg-[rgba(255,255,255,0.6)] border border-gold p-3 rounded text-sm font-bold text-ink font-heading">
+                <option value="frost">Frost</option>
+                <option value="verdant">Verdant</option>
+                <option value="void">Void</option>
+                <option value="gold">Gilded</option>
+            </select>
+            <div class="modal-footer font-heading w-full">
+                <button onclick="document.getElementById('dice-award-modal').classList.add('hidden')" class="px-6 py-2 text-555 font-bold uppercase text-xs underline">Cancel</button>
+                <button onclick="window.awardDiceStyle()" class="fantasy-btn px-8 py-2 rounded font-bold uppercase text-xs">Award</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACTIVE PARTY COMBAT SELECTION MODAL -->
+    <div id="party-select-modal" class="modal-overlay hidden z-[700]">
+        <div class="modal-container max-w-lg">
+            <h2 class="modal-header">Select Active Party Combatants</h2>
+            <p class="text-xs text-gray-400 font-serif italic mb-4 text-center">Choose which members of the active party enter this combat encounter.</p>
+            
+            <div id="party-select-list" class="space-y-2 max-h-60 overflow-y-auto mb-6 pr-2 w-full"></div>
+
+            <div class="modal-footer font-heading flex justify-between w-full">
+                <button onclick="document.getElementById('party-select-modal').classList.add('hidden')" class="px-4 py-2 text-gray-400 font-bold uppercase text-xs underline">Cancel</button>
+                <div class="flex gap-2">
+                    <button onclick="window.encounterEngine.forceSelectedPartyIntoCombat()" class="bg-blood text-parchment hover:bg-red-800 border border-gold px-4 py-2 rounded font-bold uppercase text-xs">Force Fight</button>
+                    <button onclick="window.encounterEngine.confirmPartySelection()" class="fantasy-btn px-6 py-2 rounded font-bold uppercase text-xs">Confirm Selection</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT MOVE MODAL (For DM Editing NPCs) -->
+    <div id="move-modal" class="modal-overlay hidden z-[700]">
+        <div class="modal-container max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b-2 border-gold mb-6 pb-2 w-full">
+                <h2 id="move-modal-title" class="text-xl font-heading font-bold uppercase tracking-wider text-blood">Edit Move</h2>
+                <button id="move-import-btn" onclick="window.toggleImportView()" class="bg-transparent border border-ink text-ink hover:bg-ink hover:text-parchment px-3 py-1 rounded text-[10px] font-bold uppercase transition-colors font-heading">Import</button>
+            </div>
+            
+            <div id="import-view" class="hidden space-y-4 mb-6 animate-in fade-in zoom-in duration-200 w-full">
+                <div class="bg-[rgba(255,255,255,0.4)] p-4 rounded border border-gold w-full">
+                    <p id="import-hint-text" class="text-[10px] font-bold text-ink uppercase mb-2 font-heading">Paste Text Below:</p>
+                    <textarea id="import-paste-area" class="w-full h-48 bg-transparent p-3 rounded border border-dashed border-gold font-mono text-xs leading-relaxed text-ink" placeholder="NAME: ...&#10;DICE/EFFECT ROLL: ...&#10;DESCRIPTION: ..."></textarea>
+                    <div class="flex gap-2 mt-4 font-heading w-full">
+                        <button onclick="window.executeMoveImport()" class="fantasy-btn px-6 py-2 rounded text-xs font-bold uppercase shadow-md">Parse & Fill</button>
+                        <button onclick="window.toggleImportView()" class="text-555 px-4 py-2 text-xs font-bold uppercase underline">Cancel</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="modal-standard-view" class="space-y-4 w-full">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+                    <div><label class="tiny-label">Name</label><input type="text" id="move-name-in" class="w-full bg-[rgba(255,255,255,0.5)] p-2 rounded font-bold uppercase font-heading text-blood"></div>
+                    <div><label class="tiny-label">Dice/Effect Roll (Optional)</label><input type="text" id="move-roll-in" class="w-full bg-[rgba(255,255,255,0.5)] p-2 rounded font-mono text-ink" placeholder="E.g. 2d6+4"></div>
+                </div>
+                <div id="script-extra-fields" class="hidden space-y-4 w-full">
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 w-full">
+                        <div><label class="tiny-label">Level</label><input type="text" id="script-lvl-in" class="w-full bg-transparent p-2 rounded font-bold border-b border-dashed border-gray-400 text-ink" readonly></div>
+                        <div><label class="tiny-label">School</label><input type="text" id="script-school-in" class="w-full bg-[rgba(255,255,255,0.5)] p-2 rounded font-bold text-ink" placeholder="E.g. Dominion"></div>
+                        <div><label class="tiny-label">Type</label><input type="text" id="script-type-in" class="w-full bg-[rgba(255,255,255,0.5)] p-2 rounded font-bold text-ink" placeholder="Standard"></div>
+                        <div><label class="tiny-label">Activation</label><input type="text" id="script-activation-in" class="w-full bg-[rgba(255,255,255,0.5)] p-2 rounded font-bold text-ink" placeholder="1 Action"></div>
+                        <div><label class="tiny-label">Range</label><input type="text" id="script-range-in" class="w-full bg-[rgba(255,255,255,0.5)] p-2 rounded font-bold text-ink" placeholder="30 Feet"></div>
+                        <div><label class="tiny-label">Components</label><input type="text" id="script-comp-in" class="w-full bg-[rgba(255,255,255,0.5)] p-2 rounded font-bold text-ink" placeholder="V, S, M"></div>
+                    </div>
+                    <div class="w-full"><label class="tiny-label">Duration</label><input type="text" id="script-duration-in" class="w-full bg-[rgba(255,255,255,0.5)] p-2 rounded font-bold text-ink" placeholder="Instantaneous"></div>
+                </div>
+                <div class="w-full">
+                    <label id="move-desc-label" class="tiny-label">Description</label>
+                    <textarea id="move-desc-in" class="w-full bg-[rgba(255,255,255,0.5)] border border-gold p-3 rounded text-sm h-32 leading-relaxed font-serif text-ink" placeholder="Detailed effects..."></textarea>
+                </div>
+                <div id="script-scaling-field" class="hidden w-full">
+                    <label class="tiny-label">Scaling</label>
+                    <textarea id="script-scaling-in" class="w-full bg-[rgba(255,255,255,0.5)] border border-gold p-3 rounded text-sm h-20 leading-relaxed font-serif text-ink" placeholder="Higher level initialization effects..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer font-heading w-full">
+                <button id="move-delete-btn" onclick="window.deleteMove()" class="hidden mr-auto text-blood font-black uppercase text-[10px] underline border-r border-blood pr-4">Delete</button>
+                <button onclick="document.getElementById('move-modal').classList.add('hidden')" class="px-4 py-2 text-555 font-bold uppercase text-xs underline">Cancel</button>
+                <button onclick="window.saveMove()" class="fantasy-btn px-8 py-2 rounded font-bold uppercase text-xs shadow-lg">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW MOVE VIEW MODAL (For easy reading of scripts/features) -->
+    <div id="move-view-modal" class="modal-overlay hidden z-[860]" onclick="if(event.target===this) this.classList.add('hidden')">
+        <div class="modal-container max-w-3xl max-h-[90vh] overflow-y-auto scrollbar-hide relative p-8 md:p-12 border-4 border-double border-gold/40 shadow-2xl" style="background-color: #f1e5c5; background-image: radial-gradient(circle at center, transparent 0%, rgba(200, 170, 120, 0.4) 100%);">
+            <button onclick="document.getElementById('move-view-modal').classList.add('hidden')" class="absolute top-4 right-4 text-2xl text-gray-500 hover:text-blood transition-colors bg-black/5 rounded-full w-10 h-10 flex items-center justify-center border border-gold/30"><i class="fa-solid fa-times"></i></button>
+            <div class="border-b-2 border-gold pb-4 mb-6 text-center">
+                <h2 id="view-move-title" class="font-heading text-3xl md:text-4xl font-black text-blood uppercase tracking-widest drop-shadow-sm mb-2">Move Name</h2>
+                <p id="view-move-meta" class="font-serif italic text-sm text-ink/80 font-bold">Level 1 — Evocation</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 p-4 bg-[rgba(139,90,43,0.05)] rounded border border-gold/30 text-sm font-serif shadow-inner" id="view-move-grid">
+                <div><b class="block text-blood font-heading uppercase text-[10px] mb-1">Activation</b><span id="view-move-time">1 Action</span></div>
+                <div><b class="block text-blood font-heading uppercase text-[10px] mb-1">Range / Area</b><span id="view-move-range">120 ft</span></div>
+                <div id="view-move-comp-container"><b class="block text-blood font-heading uppercase text-[10px] mb-1">Components</b><span id="view-move-comp">V, S</span></div>
+                <div><b class="block text-blood font-heading uppercase text-[10px] mb-1">Duration</b><span id="view-move-duration">Instantaneous</span></div>
+            </div>
+            <div id="view-move-desc" class="font-serif text-sm md:text-base text-ink leading-relaxed whitespace-pre-wrap mb-6"></div>
+            <div id="view-move-higher-container" class="hidden border-t border-dashed border-gold/50 pt-6 mb-6">
+                <h3 class="font-heading text-blood font-bold text-sm uppercase mb-2">At Higher Levels</h3>
+                <div id="view-move-higher" class="font-serif text-sm md:text-base text-ink leading-relaxed whitespace-pre-wrap"></div>
+            </div>
+            <!-- If DM wants to quickly edit from this view -->
+            <div class="mt-6 flex justify-end border-t border-gold/30 pt-4" id="view-move-edit-container">
+               <button id="view-move-edit-btn" class="fantasy-btn px-6 py-2 rounded text-xs font-bold uppercase tracking-widest shadow-md">Edit Record</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING DM NOTES BAR (LEFT) -->
+    <div id="dm-notes-bar" class="floating-notes font-heading minimized z-50">
+        <div id="dm-notes-expanded" class="hidden h-full flex flex-col w-full">
+            <div class="flex items-center justify-between mb-2 border-b border-[rgba(139,90,43,0.3)] pb-2 text-ink relative shrink-0">
+                <h3 class="font-heading font-bold text-blood uppercase tracking-wider">Campaign Notes</h3>
+                <button onclick="window.toggleDmNotes(true)" class="text-gray-500 hover:text-blood transition-colors w-8 h-8 flex items-center justify-center rounded-full" title="Minimize">
+                    <i class="fa-solid fa-minus"></i>
+                </button>
+            </div>
+            <textarea id="dm-global-notes" oninput="window.saveDmNotes()" class="text-[13px] h-[50vh] min-h-[300px] p-4 bg-[rgba(255,255,255,0.4)] border border-[rgba(139,90,43,0.3)] rounded font-serif w-full shadow-inner resize-y focus:outline-none focus:border-blood flex-grow leading-relaxed" placeholder="Campaign secrets, story beats, random encounters..."></textarea>
+        </div>
+        <div id="dm-notes-minimized">
+            <button onclick="window.toggleDmNotes(false)" class="w-14 h-14 flex items-center justify-center bg-parchment rounded-full border-2 border-gold text-ink hover:text-blood hover:border-blood shadow-[0_4px_15px_rgba(0,0,0,0.6)] transition-all transform hover:scale-105" title="Expand Notes">
+                <i class="fa-solid fa-book-journal-whills text-2xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- FLOATING DM ROLLER (RIGHT) -->
+    <div id="dm-roller-panel" class="floating-roller dm-roller-panel font-heading z-50">
+        <div id="dm-roller-expanded" class="w-full">
+            <div class="flex items-center justify-between mb-4 border-b border-[rgba(139,90,43,0.3)] pb-4 text-ink relative">
+                <h3 class="font-heading font-black text-blood uppercase tracking-widest text-lg">DM Roller</h3>
+                <button onclick="window.toggleDmRoller(true)" class="absolute -top-2 -right-2 text-gray-500 hover:text-blood transition-colors w-8 h-8 flex items-center justify-center rounded-full" title="Minimize">
+                    <i class="fa-solid fa-minus"></i>
+                </button>
+            </div>
+            
+            <div class="flex items-center justify-between mb-4 w-full">
+                <div class="roll-mode-group flex border-2 border-[rgba(139,90,43,0.4)] rounded-md overflow-hidden bg-[rgba(255,255,255,0.5)] w-full">
+                    <button onclick="window.setRollMode('normal')" class="mode-btn roll-mode active-norm px-3 py-1 text-[10px] font-black uppercase flex-1" id="mode-norm">NRM</button>
+                    <button onclick="window.setRollMode('adv')" class="mode-btn roll-mode px-3 py-1 text-[10px] font-black uppercase border-l border-[rgba(139,90,43,0.2)] flex-1" id="mode-adv">ADV</button>
+                    <button onclick="window.setRollMode('dis')" class="mode-btn roll-mode px-3 py-1 text-[10px] font-black uppercase border-l border-[rgba(139,90,43,0.2)] flex-1" id="mode-dis">DIS</button>
+                </div>
+            </div>
+            
+            <div class="flex items-center justify-between gap-4 mb-3 w-full">
+                <label class="text-[10px] font-black uppercase tracking-widest text-555 font-heading">Dice Count</label>
+                <input type="number" id="roll-count" value="1" min="1" class="w-16 h-8 text-center font-black bg-[rgba(255,255,255,0.7)] rounded border border-[rgba(139,90,43,0.4)] font-serif shadow-inner text-lg focus:outline-none focus:border-blood">
+            </div>
+
+            <div class="flex items-center justify-between gap-4 mb-5 border-b border-[rgba(139,90,43,0.2)] pb-4 w-full">
+                <label for="dice-style-select" class="text-[10px] font-black uppercase tracking-widest text-555 font-heading">Dice Style</label>
+                <select id="dice-style-select" class="dice-style-picker w-24 focus:outline-none" aria-label="Dice style"></select>
+            </div>
+
+            <div class="grid grid-cols-4 gap-3 mb-2 w-full">
+                <button onclick="window.rollDice(4)" class="dice-grid-btn w-full !h-12">D4</button>
+                <button onclick="window.rollDice(6)" class="dice-grid-btn w-full !h-12">D6</button>
+                <button onclick="window.rollDice(8)" class="dice-grid-btn w-full !h-12">D8</button>
+                <button onclick="window.rollDice(10)" class="dice-grid-btn w-full !h-12">D10</button>
+                <button onclick="window.rollDice(12)" class="dice-grid-btn w-full !h-12">D12</button>
+                <button onclick="window.rollDice(20)" class="dice-grid-btn w-full !h-12 col-span-2 !border-blood !text-blood hover:!bg-blood hover:!text-parchment">D20</button>
+                <button onclick="window.rollDice(100)" class="dice-grid-btn w-full !h-12">D%</button>
+            </div>
+        </div>
+        
+        <div id="dm-roller-minimized" class="hidden">
+            <button onclick="window.toggleDmRoller(false)" class="w-14 h-14 flex items-center justify-center bg-parchment rounded-full border-2 border-gold text-ink hover:text-blood hover:border-blood shadow-[0_4px_15px_rgba(0,0,0,0.6)] transition-all transform hover:scale-105" title="Expand Dice Roller">
+                <i class="fa-solid fa-dice-d20 text-2xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- DICE OVERLAY -->
+    <div id="dice-result-overlay" class="fixed inset-0 bg-black/90 flex items-center justify-center z-[600] hidden" onclick="this.classList.add('hidden')">
+        <div class="text-center text-white p-12">
+            <div id="dice-table" class="dice-table">
+                <div id="dice-visual" class="dice-visual dice-style-ember"></div>
+            </div>
+            <div id="roll-label" class="text-gold font-heading text-2xl mb-2 uppercase tracking-widest">ROLL</div>
+            <div id="roll-total" class="text-9xl font-black mb-4 font-serif">20</div>
+            <div id="roll-breakdown" class="text-gray-300 font-mono text-lg bg-black/40 border border-gray-600 px-6 py-2 rounded-full inline-block"></div>
+        </div>
+    </div>
+
+    <!-- WORLD EVENTS DASHBOARD MODAL -->
+    <div id="world-events-modal" class="we-overlay hidden">
+        <div class="we-frame" role="dialog" aria-modal="true" aria-label="World Events">
+            <div class="we-head">
+                <div><h2 class="we-title"><i class="fa-solid fa-scroll"></i> World Events</h2><p class="we-sub">Send discoveries and merchants to your party.</p></div>
+                <button class="we-x" aria-label="Close" onclick="document.getElementById('world-events-modal').classList.add('hidden')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="we-tabs" role="tablist">
+                <button class="we-tab active" data-we-tab="loot" role="tab" onclick="window.weTab('loot')"><i class="fa-solid fa-gem"></i> Loot Discovery</button>
+                <button class="we-tab" data-we-tab="shop" role="tab" onclick="window.weTab('shop')"><i class="fa-solid fa-store"></i> Merchant <span id="we-live-dot" class="we-dot hidden"></span></button>
+            </div>
+
+            <div class="we-pane" data-we-pane="loot">
+                <section class="we-card">
+                    <h3 class="we-h"><i class="fa-solid fa-eye"></i> The Find</h3>
+                    <div class="we-grid2">
+                        <label class="we-field">Perception DC
+                            <input id="loot-perception-dc" type="number" min="1" max="40" step="1" value="12">
+                        </label>
+                        <label class="we-field">Roll Mode
+                            <select id="loot-roll-mode">
+                                <option value="normal">Normal</option>
+                                <option value="adv">Advantage</option>
+                                <option value="dis">Disadvantage</option>
+                            </select>
+                        </label>
+                    </div>
+                </section>
+                <section class="we-card">
+                    <h3 class="we-h"><i class="fa-solid fa-box-open"></i> The Hoard <span class="we-count"><span id="staged-loot-count">0</span> staged</span></h3>
+                    <div class="we-stack">
+                        <button class="we-btn" onclick="window.randomizeLootFromGearArtifacts()"><i class="fa-solid fa-dice"></i> Randomize balanced gear loot</button>
+                        <button class="we-btn" onclick="window.openDbItemPicker('loot')"><i class="fa-solid fa-plus"></i> Add gear artifact to pool</button>
+                        <button class="we-btn event-btn-currency" onclick="window.openCurrencyCalcModal()"><i class="fa-solid fa-coins"></i> Found currency</button>
+                    </div>
+                </section>
+                <section class="we-card">
+                    <h3 class="we-h"><i class="fa-solid fa-users"></i> Who Finds It</h3>
+                    <button class="we-btn" onclick="window.openEventTargetModal('loot')"><i class="fa-solid fa-user-check"></i> Choose players for loot</button>
+                </section>
+                <div class="we-actions">
+                    <button onclick="window.generateAndSendMineLoot()" class="we-go"><i class="fa-solid fa-wand-sparkles"></i> Push Loot Discovery</button>
+                    <button onclick="window.closeLootEvent()" class="we-end">End Loot</button>
+                </div>
+                <section id="loot-discovery-monitor" class="we-card we-monitor hidden">
+                    <h3 class="we-h"><i class="fa-solid fa-satellite-dish"></i> Party Discovery Activity</h3>
+                    <div id="loot-discovery-player-results" class="we-feed"></div>
+                </section>
+            </div>
+
+            <div class="we-pane hidden" data-we-pane="shop">
+                <section class="we-card">
+                    <h3 class="we-h"><i class="fa-solid fa-hat-wizard"></i> The Merchant</h3>
+                    <input type="text" id="shop-npc-name" placeholder="Merchant name (e.g. Grom)" class="we-input" maxlength="40">
+                    <input type="text" id="shop-greeting" placeholder="Greeting (e.g. Finest steel this side of the Spine.)" class="we-input" maxlength="120">
+                    <div class="we-grid3">
+                        <label class="we-field">Haggle DC +
+                            <input id="merchant-persuasion-bonus" type="number" min="-5" max="20" step="1" value="0">
+                        </label>
+                        <label class="we-field">Theft DC +
+                            <input id="merchant-sleight-bonus" type="number" min="-5" max="20" step="1" value="0">
+                        </label>
+                        <label class="we-field">Buys at %
+                            <input id="merchant-buy-rate" type="number" min="10" max="90" step="5" value="50">
+                        </label>
+                    </div>
+                    <p class="we-hint">Players roll Persuasion to haggle and Sleight of Hand to steal. Higher bonuses make the merchant harder to fool. "Buys at" is the share of an item's value paid when players sell.</p>
+                </section>
+                <section class="we-card">
+                    <h3 class="we-h"><i class="fa-solid fa-boxes-stacked"></i> The Wares <span class="we-count">Public <span id="staged-shop-count">0</span> · Secret <span id="staged-secret-shop-count">0</span></span></h3>
+                    <button class="we-btn" onclick="window.openDbItemPicker('shop')"><i class="fa-solid fa-plus"></i> Add artifact to wares</button>
+                    <div class="we-row">
+                        <span class="we-lbl"><i class="fa-solid fa-tag"></i> Shop discount</span>
+                        <select id="dm-global-shop-discount-select" onchange="window.applyShopDiscount(this.value)" class="we-select">
+                            <option value="0">None</option>
+                            <option value="10">10% off</option>
+                            <option value="15">15% off</option>
+                            <option value="20">20% off</option>
+                            <option value="25">25% off</option>
+                            <option value="50">50% off</option>
+                        </select>
+                    </div>
+                </section>
+                <section class="we-card">
+                    <h3 class="we-h"><i class="fa-solid fa-users"></i> Who Can Shop</h3>
+                    <button class="we-btn" onclick="window.openEventTargetModal('shop')"><i class="fa-solid fa-user-check"></i> Choose players for shop</button>
+                </section>
+                <div class="we-actions">
+                    <button onclick="window.activateShopMode()" class="we-go"><i class="fa-solid fa-store"></i> Open Shop</button>
+                    <button onclick="window.closeShopMode()" class="we-end">Close Shop</button>
+                </div>
+
+                <!-- DM LIVE TRADE INSPECTOR -->
+                <section id="dm-live-trade-card" class="we-card we-live hidden">
+                    <h3 class="we-h"><i class="fa-solid fa-tower-broadcast"></i> Live at the Stall <span id="dm-trade-status" class="we-pill">Active</span></h3>
+                    <div class="we-who"><i class="fa-solid fa-user"></i> <span id="dm-trade-player-name">--</span></div>
+                    <div id="dm-trade-history" class="we-feed"></div>
+                    <div class="we-actions">
+                        <button onclick="window.dmForgivePlayer()" class="we-btn"><i class="fa-solid fa-handshake"></i> Forgive &amp; reset</button>
+                        <button onclick="window.dmBanPlayer()" class="we-end"><i class="fa-solid fa-gavel"></i> Throw out</button>
+                    </div>
+                    <span id="dm-trade-item-name" class="hidden"></span><span id="dm-trade-item-price" class="hidden"></span><span id="dm-trade-player-bytes" class="hidden"></span>
+                </section>
+                <section id="dm-secret-shop-panel" class="we-card hidden"><h3 class="we-h"><i class="fa-solid fa-key"></i> Secret Wares (DM only)</h3><div id="dm-secret-shop-list" class="we-feed"></div></section>
+                <section id="dm-secret-reveal-requests" class="we-card hidden"><h3 class="we-h"><i class="fa-solid fa-hand"></i> Rare Ware Requests</h3><div id="dm-secret-reveal-request-list" class="we-feed"></div></section>
+            </div>
+        </div>
+    </div>
+
+    <!-- DB ARTIFACT PICKER MODAL -->
+    <div id="db-item-picker-modal" class="modal-overlay hidden z-[800]">
+        <div class="modal-container max-w-md bg-black border-2 border-gold shadow-2xl">
+            <div class="flex justify-between items-center border-b border-gold pb-3 mb-4">
+                <h2 class="font-heading text-xl font-black text-gold uppercase">Select Artifact</h2>
+                <button onclick="document.getElementById('db-item-picker-modal').classList.add('hidden')" class="text-gray-400 hover:text-blood"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <input type="text" id="db-item-search" placeholder="Search artifacts..." class="w-full bg-black/50 border border-gray-600 rounded p-2 text-sm text-parchment mb-4 focus:border-gold outline-none" oninput="window.filterDbItems(this.value)">
+            <div id="db-item-list" class="space-y-2 max-h-60 overflow-y-auto pr-2 scrollbar-hide text-left"></div>
+            <input type="hidden" id="db-item-picker-target">
+        </div>
+    </div>
+
+    <!-- EVENT TARGET SELECTION MODAL -->
+    <div id="event-target-modal" class="modal-overlay hidden z-[750]">
+        <div class="modal-container max-w-sm bg-wood border-2 border-gold shadow-2xl">
+            <h2 id="event-target-title" class="font-heading text-xl font-black text-gold uppercase tracking-widest border-b border-gold pb-3 mb-4 text-center">Select Players</h2>
+            <p class="text-xs text-gray-400 font-serif italic mb-4 text-center">Choose who will see this event interface.</p>
+            
+            <div id="event-target-list" class="space-y-2 max-h-60 overflow-y-auto mb-6 pr-2 w-full text-left"></div>
+            
+            <div class="flex justify-between w-full pt-4 border-t border-gold font-heading">
+                <button onclick="document.getElementById('event-target-modal').classList.add('hidden')" class="px-4 py-2 text-gray-400 font-bold uppercase text-xs hover:text-white transition-colors">Cancel</button>
+                <button onclick="window.confirmEventTargets()" class="fantasy-btn px-6 py-2 rounded font-bold uppercase text-xs shadow">Confirm Selection</button>
+            </div>
+            <input type="hidden" id="current-event-type">
+        </div>
+    </div>
+
+    <!-- DM SHOP INTERFACE -->
+    <div id="player-shop-modal" class="modal-overlay hidden fixed inset-0 justify-center items-center z-[800]">
+        <div class="market-stall-frame max-w-lg w-full">
+            <div class="market-stall-awning" aria-hidden="true"></div>
+            <div class="p-5 sm:p-6">
+                <div class="flex items-center gap-4 border-b border-[#8b5a2b] pb-4 mb-4">
+                    <div class="w-14 h-14 bg-[#3a271b] border border-gold rounded flex items-center justify-center text-2xl text-gold"><i class="fa-solid fa-store"></i></div>
+                    <div>
+                        <h2 id="shop-npc-title" class="font-heading text-xl text-gold font-black uppercase">Merchant Name</h2>
+                        <p id="shop-npc-greeting" class="text-sm text-parchment/80 font-serif italic">"Greetings..."</p>
+                    </div>
+                </div>
+                <label for="dm-shop-character-select" class="block text-[10px] text-gold font-heading uppercase tracking-widest font-bold mb-1">Trade with</label>
+                <select id="dm-shop-character-select" class="w-full bg-black/50 border border-[#8b5a2b] rounded p-2 text-sm text-parchment mb-3 focus:border-gold focus:outline-none"></select>
+                <div class="market-stall-roll-settings grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                    <div class="market-stall-roll-control">
+                        <span class="block text-[9px] text-gold font-heading font-bold uppercase mb-1">Persuasion Roll</span>
+                        <div class="market-stall-roll-group" role="group" aria-label="Persuasion roll mode">
+                            <button type="button" class="market-stall-roll-option" data-shop-roll-skill="persuasion" data-shop-roll-mode="normal" aria-pressed="true" onclick="window.setShopRollMode('persuasion', 'normal')">Normal</button>
+                            <button type="button" class="market-stall-roll-option" data-shop-roll-skill="persuasion" data-shop-roll-mode="advantage" aria-pressed="false" onclick="window.setShopRollMode('persuasion', 'advantage')">Advantage</button>
+                            <button type="button" class="market-stall-roll-option" data-shop-roll-skill="persuasion" data-shop-roll-mode="disadvantage" aria-pressed="false" onclick="window.setShopRollMode('persuasion', 'disadvantage')">Disadvantage</button>
+                        </div>
+                    </div>
+                    <div class="market-stall-roll-control">
+                        <span class="block text-[9px] text-gold font-heading font-bold uppercase mb-1">Sleight of Hand Roll</span>
+                        <div class="market-stall-roll-group" role="group" aria-label="Sleight of Hand roll mode">
+                            <button type="button" class="market-stall-roll-option" data-shop-roll-skill="sleight" data-shop-roll-mode="normal" aria-pressed="true" onclick="window.setShopRollMode('sleight', 'normal')">Normal</button>
+                            <button type="button" class="market-stall-roll-option" data-shop-roll-skill="sleight" data-shop-roll-mode="advantage" aria-pressed="false" onclick="window.setShopRollMode('sleight', 'advantage')">Advantage</button>
+                            <button type="button" class="market-stall-roll-option" data-shop-roll-skill="sleight" data-shop-roll-mode="disadvantage" aria-pressed="false" onclick="window.setShopRollMode('sleight', 'disadvantage')">Disadvantage</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center mb-2 px-1">
+                    <span class="text-[10px] text-gold font-heading uppercase tracking-widest font-bold">Wares</span>
+                    <span class="text-[10px] text-gray-300 font-heading uppercase tracking-widest">Player Bytes: <span id="player-shop-gold-display" class="text-amber-300">0</span></span>
+                </div>
+                <div id="shop-items-container" class="market-stall-wares space-y-2 max-h-60 overflow-y-auto w-full p-2"></div>
+                <button onclick="document.getElementById('player-shop-modal').classList.add('hidden')" class="mt-4 w-full bg-transparent border border-[#8b5a2b] text-gray-300 py-2 text-xs font-bold uppercase rounded hover:bg-black/30">Close Shop View</button>
+        </div>
+    </div>
+
+    <!-- DM SHOP CURRENCY ACTIONS -->
+    <div id="shop-currency-action-modal" class="modal-overlay hidden z-[850]">
+        <div class="market-stall-frame max-w-sm w-full">
+            <div class="market-stall-awning" aria-hidden="true"></div>
+            <div class="p-6 text-center">
+                <h2 id="shop-action-item-name" class="font-heading text-xl font-bold text-gold uppercase tracking-wider mb-1">Item Name</h2>
+                <p id="shop-action-item-info" class="text-xs text-gray-300 font-serif italic mb-6">Price info...</p>
+                <div id="shop-under-options" class="space-y-3 hidden">
+                    <p class="text-[10px] text-blood font-bold uppercase tracking-widest font-heading mb-2">Insufficient Balance</p>
+                    <button id="shop-under-negotiate-label" onclick="window.attemptShopNegotiate()" class="market-stall-haggle w-full py-2.5 text-xs font-bold uppercase tracking-wider font-heading shadow">Negotiate lower price (Persuasion DC 12)</button>
+                    <button id="shop-under-sleight-label" onclick="window.attemptShopSteal()" class="market-stall-sleight w-full py-2.5 text-xs font-bold uppercase tracking-wider font-heading shadow">Underpay / sneak (Sleight of Hand DC 14)</button>
+                </div>
+                <div id="shop-over-options" class="space-y-3 hidden">
+                    <button onclick="window.executeStandardPurchase()" class="market-stall-buy w-full py-2.5 text-xs tracking-wider shadow">Pay listed price (return exact change)</button>
+                    <button id="shop-over-negotiate-label" onclick="window.attemptShopNegotiate()" class="market-stall-haggle w-full py-2.5 text-xs font-bold uppercase tracking-wider font-heading shadow">Negotiate lower price (Persuasion DC 12)</button>
+                    <button id="shop-over-sleight-label" onclick="window.attemptShopSteal()" class="market-stall-sleight w-full py-2.5 text-xs font-bold uppercase tracking-wider font-heading shadow">Shortchange merchant (Sleight of Hand DC 12)</button>
+                </div>
+                <div class="mt-6 pt-4 border-t border-[#8b5a2b]">
+                    <button onclick="document.getElementById('shop-currency-action-modal').classList.add('hidden')" class="text-xs text-gray-300 font-bold uppercase hover:text-white underline">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DM CURRENCY CALCULATION MODAL -->
+    <div id="dm-currency-calc-modal" class="modal-overlay hidden z-[850]">
+        <div class="modal-container max-w-sm bg-wood border-2 border-gold shadow-2xl p-6">
+            <h2 class="font-heading text-xl font-black text-gold uppercase tracking-widest border-b border-gold pb-3 mb-2 text-center">Found Currency</h2>
+            <p class="text-xs text-gray-400 font-serif italic mb-4 text-center">Add found currency directly to targeted characters.</p>
+
+            <button onclick="window.randomizeFoundCurrency()" class="event-btn-currency w-full py-2 rounded text-xs mb-4 shadow">
+                <i class="fa-solid fa-dice mr-1"></i> Randomize Balanced Currency from Loot
+            </button>
+            
+            <div class="grid grid-cols-2 gap-3 mb-6">
+                <div>
+                    <label class="text-[9px] font-bold text-amber-600 uppercase font-heading block mb-1">Scrap (Copper)</label>
+                    <input type="number" id="calc-found-scrap" class="w-full bg-black/60 border border-gray-700 rounded p-2 text-sm text-parchment text-center" placeholder="0">
+                </div>
+                <div>
+                    <label class="text-[9px] font-bold text-gray-300 uppercase font-heading block mb-1">Circuit (Silver)</label>
+                    <input type="number" id="calc-found-circuit" class="w-full bg-black/60 border border-gray-700 rounded p-2 text-sm text-parchment text-center" placeholder="0">
+                </div>
+                <div>
+                    <label class="text-[9px] font-bold text-yellow-500 uppercase font-heading block mb-1">Byte (Gold)</label>
+                    <input type="number" id="calc-found-byte" class="w-full bg-black/60 border border-gray-700 rounded p-2 text-sm text-parchment text-center" placeholder="0">
+                </div>
+                <div>
+                    <label class="text-[9px] font-bold text-blue-400 uppercase font-heading block mb-1">Volt (Platinum)</label>
+                    <input type="number" id="calc-found-volt" class="w-full bg-black/60 border border-gray-700 rounded p-2 text-sm text-parchment text-center" placeholder="0">
+                </div>
+            </div>
+            
+            <div class="flex justify-between w-full pt-4 border-t border-gold font-heading">
+                <button onclick="document.getElementById('dm-currency-calc-modal').classList.add('hidden')" class="px-4 py-2 text-gray-400 font-bold uppercase text-xs hover:text-white transition-colors">Cancel</button>
+                <button onclick="window.calculateAndGrantFoundCurrency()" class="event-btn-currency px-6 py-2 rounded font-bold uppercase text-xs shadow">Grant Currency</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/CStemplate.js"></script>
+    <script src="js/abilities&spells.js"></script>
+    <script type="module" src="js/mine-loot.js"></script>
+    <script type="module" src="js/merchant-shop.js"></script>
+    <script type="module" src="js/encounters.js"></script>
+    <script type="module" src="js/dm-screen.js"></script>
+    <script src="js/dice.js"></script>
+    <script src="js/navigation.js"></script>
+    <script type="module" src="js/calendar.js"></script>
+    
+    <script type="module" src="../../assets/terminology.js"></script>
+    <script type="module" src="../../assets/codex-pack.js"></script>
+    <script type="module" src="../../assets/system-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data: blob:; media-src * data: blob:; connect-src 'self' https://*.googleapis.com https://*.google.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://*.firebasestorage.app https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script src="../../assets/security.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bestiary</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script src="../../assets/tailwind-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+     <link rel="stylesheet" href="../../assets/theme.css">
+    <link rel="stylesheet" href="css/beasts.css">
+    <link rel="icon" type="image/x-icon" href="../../assets/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+    <meta name="theme-color" content="#1a110b">
+    <script src="/assets/pwa.js" defer></script>
+    <script src="../../assets/deeplink.js" defer></script>
+</head>
+<body class="min-h-screen">
+
+    <div id="toast" class="toast">Message</div>
+
+    <!-- DICE ROLLER NOTIFICATION TOAST -->
+    <div id="dice-toast" class="fixed top-6 right-6 bg-wood text-parchment border-2 border-gold p-4 rounded-lg shadow-2xl z-[1000] hidden transition-all flex items-center gap-4">
+        <i class="fa-solid fa-dice-d20 text-3xl text-gold animate-bounce"></i>
+        <div>
+            <div id="dice-label" class="text-xs uppercase font-heading text-gold font-bold">Roll</div>
+            <div id="dice-result" class="text-2xl font-bold font-serif">20</div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightbox-modal" class="fixed inset-0 bg-black/95 z-[900] hidden flex flex-col items-center justify-center p-4 transition-all duration-300">
+        <button onclick="window.closeLightbox()" class="absolute top-4 right-4 text-parchment text-3xl font-bold hover:text-gold z-[910] drop-shadow-md">✕</button>
+        <div id="lightbox-content" class="w-full h-full flex items-center justify-center"></div>
+    </div>
+
+    <!-- Initial Loading State -->
+    <div id="initial-loading" class="flex flex-col items-center justify-center h-screen fade-in w-full text-center">
+        <i class="fa-solid fa-compass fa-spin text-6xl text-gold mb-6"></i>
+        <h2 class="font-heading text-2xl text-parchment animate-pulse">Entering the Archives...</h2>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div id="dashboard-screen" class="min-h-screen dashboard-bg p-4 md:p-8 hidden-view">
+        <div class="max-w-6xl mx-auto">
+            <!-- HEADER & NAVIGATION -->
+            <header class="flex flex-col items-center md:items-start md:flex-row justify-between mb-8 border-b border-gray-700 pb-6 gap-6 relative">
+                <div class="absolute -bottom-1.5 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-gray-700 to-transparent opacity-50"></div>
+                
+                <div class="text-center md:text-left w-full md:w-auto">
+                    <h1 id="main-campaign-title" class="text-4xl md:text-5xl text-gold font-bold mb-1 font-heading tracking-tight leading-none drop-shadow-md">Chronicles</h1>
+                    <div class="flex flex-col md:flex-row items-center gap-3 mt-2">
+                        <p class="text-gray-500 text-xs uppercase tracking-[0.2em] font-bold font-heading">The Archives (Bestiary)</p>
+                        <div class="bg-black bg-opacity-60 border border-gray-700 px-3 py-1 rounded flex items-center gap-2 shadow-inner">
+                            <span class="w-1.5 h-1.5 rounded-full bg-gray-500"></span>
+                            <span id="user-display-name" class="text-[10px] font-black text-gray-400 uppercase tracking-widest font-heading">Guest</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center md:items-end gap-4 w-full md:w-auto mt-4 md:mt-0">
+                    <div class="flex items-center gap-4">
+                        <button onclick="window.location.href='../nexus.html'" class="fantasy-btn-alt px-4 py-1.5 text-xs rounded !border-gray-600 !text-gray-400 hover:!text-white">
+    <i class="fa-solid fa-arrow-left mr-2"></i>Nexus
+</button>
+                    </div>
+
+                    <nav id="main-nav" class="flex gap-4 md:gap-6 items-center w-full overflow-x-auto scrollbar-hide pb-2 px-2 md:px-0 md:pb-0 justify-start md:justify-end mt-2">
+                        <a href="#" onclick="window.routeTo('characters.html'); return false;" class="nav-link">Party</a>
+                        <a href="#" onclick="window.routeTo('npcs.html'); return false;" class="nav-link">NPCs</a>
+                        <a href="#" onclick="window.routeTo('beasts.html'); return false;" class="nav-link active">Bestiary</a>
+                        <a href="#" onclick="window.routeTo('backpack.html'); return false;" class="nav-link">Backpack</a>
+                        <a href="#" onclick="window.routeTo('handbook.html'); return false;" class="nav-link">Handbook</a>
+                        <a href="#" onclick="window.routeTo('graveyard.html'); return false;" class="nav-link">Graveyard</a>
+                    </nav>
+                </div>
+            </header>
+
+            <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+                <h2 class="text-xl md:text-2xl font-heading text-gray-500 uppercase font-bold tracking-widest drop-shadow">Creature Codex</h2>
+                <div id="dm-actions" class="flex flex-wrap gap-2 hidden">
+                    <button onclick="window.createBeast('public')" class="fantasy-btn-alt px-4 py-2 rounded text-[10px] font-bold uppercase shadow"><i class="fa-solid fa-globe mr-1"></i> PUBLIC ENTRY</button>
+                    <button onclick="window.createBeast('unpublished')" class="fantasy-btn-alt !border-gray-600 !text-gray-400 hover:!text-parchment px-4 py-2 rounded text-[10px] font-bold uppercase shadow"><i class="fa-solid fa-eye-slash mr-1"></i> DRAFT ENTRY</button>
+                </div>
+            </div>
+
+            <!-- SEARCH & FILTER TOOLBAR -->
+            <div class="bg-black/60 border border-gold/40 p-3 rounded-lg mb-8 flex flex-col md:flex-row gap-3 items-center shadow-lg">
+                <div class="relative flex-grow w-full">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
+                    <input type="text" id="search-input" oninput="window.renderDashboard()" class="w-full bg-wood/80 border border-gray-700 rounded text-xs text-parchment pl-8 pr-3 py-2 focus:outline-none focus:border-gold font-serif" placeholder="Search by beast name, traits, or language...">
+                </div>
+                <div class="flex gap-2 w-full md:w-auto font-heading text-xs">
+                    <select id="filter-cr" onchange="window.renderDashboard()" class="bg-wood/80 border border-gray-700 text-gray-300 rounded px-3 py-2 focus:outline-none focus:border-gold flex-1 md:flex-none">
+                        <option value="">All Levels/CR</option>
+                        <option value="1">Level/CR 1</option>
+                        <option value="2">Level/CR 2</option>
+                        <option value="3">Level/CR 3</option>
+                        <option value="4+">Level/CR 4+</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="view-content" class="space-y-12">
+                <div id="sec-public">
+                    <div class="category-header">IDENTIFIED CREATURES <span class="text-sm border border-gold rounded-full w-6 h-6 flex items-center justify-center" id="count-public">0</span></div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6" id="grid-public"></div>
+                </div>
+                <div id="sec-private">
+                    <div class="category-header !text-purple-400 !border-purple-900/50">PERSONAL TIES (PETS) <span class="text-sm border border-purple-500 rounded-full w-6 h-6 flex items-center justify-center" id="count-private">0</span></div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6" id="grid-private"></div>
+                </div>
+                <div id="sec-unpublished" class="hidden">
+                    <div class="category-header !text-gray-600 !border-gray-800">DRAFTS (DM ONLY) <span class="text-sm border border-gray-600 rounded-full w-6 h-6 flex items-center justify-center" id="count-unpublished">0</span></div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 opacity-60" id="grid-unpublished"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SHEET SCREEN -->
+    <div id="sheet-screen" class="hidden-view">
+        <nav class="sticky top-0 z-[60] bg-[#1a110b] p-2 shadow-2xl border-b border-gray-800 font-heading">
+            <div class="max-w-6xl mx-auto flex justify-between items-center text-gray-300 px-4">
+                <div class="flex items-center gap-3">
+                    <button onclick="window.closeSheet()" class="text-gold hover:text-white font-bold flex items-center gap-2 text-xs uppercase tracking-widest"><span>←</span> Codex</button>
+                    <div class="h-4 w-[1px] bg-gray-700 mx-1"></div>
+                    <button onclick="window.navigateSheet(-1)" class="text-gray-400 hover:text-gold text-xs font-bold" title="Previous Creature"><i class="fa-solid fa-chevron-left"></i> Prev</button>
+                    <button onclick="window.navigateSheet(1)" class="text-gray-400 hover:text-gold text-xs font-bold" title="Next Creature">Next <i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span id="vis-badge" class="bg-gray-800 text-gray-400 px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest border border-gray-600">Visibility</span>
+                    <div id="view-only-badge" class="hidden bg-blood border border-gold text-parchment px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest">View Only</div>
+                    <div id="dm-sheet-controls" class="hidden flex items-center gap-2">
+                        <button onclick="window.saveBeast(true)" class="fantasy-btn-alt px-4 py-1 rounded text-[10px] font-black uppercase tracking-widest">SYNC</button>
+                        <button onclick="window.triggerDelete()" class="bg-transparent border border-blood text-blood hover:bg-blood hover:text-parchment px-3 py-1 rounded text-[10px] font-black uppercase transition-colors">Manage</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="parchment-paper max-w-5xl">
+            <div class="p-6 md:p-10">
+                <div id="dm-oversight" class="dm-panel hidden-view mb-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start font-heading">
+                        <div class="space-y-3">
+                            <h4 class="text-[10px] font-black uppercase text-gold">Visibility Control</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="window.updateVisibility('public')" class="bg-transparent border border-gold text-gold hover:bg-gold hover:text-ink px-4 py-1.5 rounded text-[10px] font-bold uppercase transition-colors">PUBLIC</button>
+                                <button onclick="window.updateVisibility('unpublished')" class="bg-gray-800 border border-gray-600 text-gray-300 hover:bg-gray-700 px-4 py-1.5 rounded text-[10px] font-bold uppercase transition-colors">DRAFT</button>
+                                <button onclick="window.openPrivateLinkModal()" class="bg-purple-900 border border-purple-600 text-purple-200 hover:bg-purple-800 px-4 py-1.5 rounded text-[10px] font-bold uppercase transition-colors">PRIVATE TIE</button>
+                            </div>
+                        </div>
+                        <div class="space-y-3 text-right">
+                            <h4 class="text-[10px] font-black uppercase text-gold">Portrait Media URL</h4>
+                            <div class="flex justify-end gap-2">
+                                <input type="text" data-key="imageSrc" id="dm-media-url" class="text-xs bg-transparent border-b border-gray-500 text-parchment px-2 py-1 w-48 focus:outline-none focus:border-gold" placeholder="Paste URL..." onchange="window.saveBeast()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-block-container">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+                        <!-- Vitals -->
+                        <div class="md:col-span-8">
+                            <input type="text" data-key="name" class="beast-name-header" placeholder="BEAST NAME">
+                            <input type="text" data-key="summary" class="beast-meta" placeholder="Large Elemental, Neutral">
+                            
+                            <!-- INTERACTIVE HP TRACKER & COMBAT VITALS -->
+                            <div class="bg-[rgba(122,27,27,0.06)] border border-blood/30 p-3 rounded-lg mb-4 space-y-2">
+                                <div class="stat-line !border-none !margin-0"><b>Armor Class</b> <input type="number" data-key="ac" class="w-12 font-bold" placeholder="15"></div>
+                                <div class="flex items-center gap-3 text-sm">
+                                    <b class="text-blood font-heading text-xs uppercase tracking-wider">Hit Points</b>
+                                    <div class="flex items-center gap-1">
+                                        <button onclick="window.adjustHp(-1)" class="w-6 h-6 rounded bg-blood text-parchment font-bold hover:bg-red-800 text-xs flex items-center justify-center">-</button>
+                                        <input type="number" id="hpCurrent" class="w-12 text-center font-bold bg-white/40 border border-gold/40 rounded py-0.5" placeholder="0" onchange="window.saveHpTrack()">
+                                        <span class="text-gray-600 font-bold">/</span>
+                                        <input type="number" id="hpMax" class="w-12 text-center font-bold bg-white/40 border border-gold/40 rounded py-0.5" placeholder="0" onchange="window.saveHpTrack()">
+                                        <button onclick="window.adjustHp(1)" class="w-6 h-6 rounded bg-blood text-parchment font-bold hover:bg-red-800 text-xs flex items-center justify-center">+</button>
+                                    </div>
+                                    <input type="text" data-key="hpDisplay" class="flex-grow text-xs italic text-gray-700 bg-transparent border-none" placeholder="Formula e.g. (12d10 + 24)">
+                                </div>
+                                <div class="stat-line !border-none !margin-0"><b>Speed</b> <input type="text" data-key="speed" class="flex-grow font-bold" placeholder="10 ft., fly 90 ft."></div>
+                            </div>
+
+                            <table class="ability-table">
+                                <thead>
+                                    <tr id="ability-headers"></tr>
+                                </thead>
+                                <tbody id="ability-row"></tbody>
+                            </table>
+
+                            <div class="stat-line"><b>Senses</b> <input type="text" data-key="senses" class="flex-grow" placeholder="Darkvision 60 ft."></div>
+                            <div class="stat-line"><b>Languages</b> <input type="text" data-key="languages" class="flex-grow" placeholder="Bestiari Tongues"></div>
+                            <div class="stat-line"><b>Level / CR</b> <input type="text" data-key="cr" class="flex-grow" placeholder="1"></div>
+
+                            <!-- TRAITS WITH MARKDOWN PARSER -->
+                            <div class="section-header flex justify-between items-center">
+                                <span>Traits</span>
+                                <span class="text-[10px] text-gold/80 font-normal">Markdown Supported</span>
+                            </div>
+                            <textarea id="traits-editor" data-key="description" class="trait-text min-h-[120px]" placeholder="Traits..." oninput="window.renderMarkdown()"></textarea>
+                            <div id="traits-preview" class="markdown-body trait-text min-h-[60px] hidden border-b border-gold/30 pb-4"></div>
+
+                            <!-- ACTIONS WITH MARKDOWN PARSER -->
+                            <div class="section-header flex justify-between items-center">
+                                <span>Actions</span>
+                                <span class="text-[10px] text-gold/80 font-normal">Markdown Supported</span>
+                            </div>
+                            <textarea id="actions-editor" data-key="personality" class="trait-text min-h-[180px]" placeholder="Actions..." oninput="window.renderMarkdown()"></textarea>
+                            <div id="actions-preview" class="markdown-body trait-text min-h-[60px] hidden border-b border-gold/30 pb-4"></div>
+                        </div>
+
+                        <!-- Portrait & Skills -->
+                        <div class="md:col-span-4 space-y-8">
+                            <div class="space-y-4">
+                                <div id="portrait-frame-container" class="portrait-frame group">
+                                    <img id="portrait-preview" class="hidden w-full h-full object-cover cursor-zoom-in">
+                                    <video id="portrait-video" class="hidden w-full h-full object-cover cursor-zoom-in" autoplay loop muted playsinline></video>
+                                    
+                                    <div id="portrait-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-ink opacity-40 p-4 text-center">
+                                        <i class="fa-solid fa-dragon text-5xl mb-2"></i>
+                                        <span class="text-[10px] font-bold uppercase tracking-wider font-heading">Drop Image / Paste File</span>
+                                    </div>
+                                    <input type="file" id="portrait-file-input" class="hidden" accept="image/*" onchange="window.handleFileUpload(event)">
+                                </div>
+                            </div>
+
+                            <div id="skills-section" class="w-full">
+                                <div class="section-header !text-base flex justify-between items-center">
+                                    <span>Attacks & Bonuses</span>
+                                    <span class="text-[9px] text-blood lowercase font-serif italic">Click modifier to roll</span>
+                                </div>
+                                <div id="skills-list" class="space-y-2"></div>
+                                <div class="flex gap-2 mt-4" id="skill-add-ui">
+                                    <input type="text" id="skill-name-in" class="border-b border-[rgba(139,90,43,0.4)] bg-transparent text-xs italic flex-grow" placeholder="Skill name...">
+                                    <input type="text" id="skill-val-in" class="border-b border-[rgba(139,90,43,0.4)] bg-transparent text-xs w-12 text-center font-bold" placeholder="+0">
+                                    <button onclick="window.addSkillItem()" class="bg-transparent border border-ink text-ink hover:bg-ink hover:text-parchment px-2 py-1 rounded text-[9px] font-bold transition-colors font-heading uppercase">ADD</button>
+                                </div>
+                            </div>
+
+                            <div id="dm-secret-sec" class="hidden-view w-full">
+                                <div class="section-header !text-blood !border-blood !text-base">DM SECRET NOTES</div>
+                                <textarea data-key="dmNotes" class="w-full min-h-[250px] leading-relaxed text-sm bg-[rgba(122,27,27,0.05)] border border-blood p-4 rounded text-ink shadow-inner font-serif" placeholder="Secrets... (Players cannot see this)"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <div id="delete-modal" class="modal-overlay hidden">
+        <div class="modal-container">
+            <h2 class="font-heading text-xl font-bold text-blood uppercase mb-4 border-b border-blood pb-2">Erase Creature</h2>
+            <p class="text-xs text-ink font-serif mb-6 leading-relaxed">Warning: This action is permanent and cannot be undone.</p>
+            <div class="flex flex-col gap-3 font-heading">
+                <button onclick="window.executeDelete()" class="w-full py-3 bg-blood text-parchment border border-gold rounded text-xs font-bold shadow transition-colors">Confirm Delete</button>
+                <button onclick="document.getElementById('delete-modal').classList.add('hidden')" class="w-full py-3 bg-transparent text-ink border border-ink rounded text-xs font-bold hover:bg-gray-200">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="private-link-modal" class="modal-overlay hidden">
+        <div class="modal-container">
+            <h3 class="font-heading text-xl font-bold text-purple-700 uppercase mb-4 border-b border-purple-300 pb-2">Link Private Tie</h3>
+            <p class="text-xs text-ink font-serif mb-4">Enter the exact username of the player who should own and control this pet/beast.</p>
+            <input type="text" id="private-target-user" class="w-full bg-[rgba(255,255,255,0.5)] border border-purple-500 rounded p-3 mb-6 text-center uppercase text-sm font-bold text-ink tracking-widest" placeholder="USERNAME">
+            <div class="flex gap-2 font-heading">
+                <button onclick="document.getElementById('private-link-modal').classList.add('hidden')" class="flex-1 text-gray-600 font-bold uppercase text-xs border border-gray-400 rounded py-2 hover:bg-gray-200">Cancel</button>
+                <button onclick="window.confirmLinkPrivateBeast()" class="flex-1 bg-purple-700 text-white font-bold uppercase text-xs rounded py-2 hover:bg-purple-600 shadow">Assign Owner</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/beasts.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="../../assets/handbook-nav.js"></script>
+    <script src="../../assets/nav-groups.js"></script>
+    <script type="module" src="../../assets/terminology.js"></script>
+    <script type="module" src="../../assets/system-ui.js"></script>
+</body>
+</html>

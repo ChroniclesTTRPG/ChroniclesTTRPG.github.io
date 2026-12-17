@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data: blob:; media-src * data: blob:; connect-src 'self' https://*.googleapis.com https://*.google.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://*.firebasestorage.app https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script src="../../assets/security.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronicles - Backgrounds</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script src="../../assets/tailwind-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    
+    <!-- Restored Inline Tailwind Config -->
+    <link rel="stylesheet" href="../../assets/theme.css">
+    <link rel="stylesheet" href="css/backgrounds.css">
+    <link rel="stylesheet" href="../../assets/storybook.css">
+    <link rel="icon" type="image/x-icon" href="../../assets/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+    <meta name="theme-color" content="#1a110b">
+    <script src="/assets/pwa.js" defer></script>
+    <script src="../../assets/deeplink.js" defer></script>
+</head>
+</head>
+<body class="min-h-screen flex flex-col items-center">
+
+    <div id="toast" class="toast" role="alert" aria-live="assertive">Message</div>
+
+    <!-- Initial Loading State -->
+    <div id="initial-loading" class="flex flex-col items-center justify-center h-screen fade-in w-full text-center">
+        <i class="fa-solid fa-compass fa-spin text-6xl text-gold mb-6" aria-hidden="true"></i>
+        <h2 class="font-heading text-2xl text-parchment animate-pulse">Charting the Tomes...</h2>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div id="dashboard-screen" class="min-h-screen p-4 md:p-8 hidden w-full">
+        <div class="max-w-[1400px] mx-auto">
+            <!-- HEADER & NAVIGATION -->
+            <header class="flex flex-col items-center md:items-start md:flex-row justify-between mb-8 border-b border-gray-700 pb-6 gap-6 relative">
+                <div class="absolute -bottom-1.5 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-gray-700 to-transparent opacity-50"></div>
+                
+                <div class="text-center md:text-left w-full md:w-auto">
+                    <h1 id="main-campaign-title" class="text-4xl md:text-5xl text-gold font-bold mb-1 font-heading tracking-tight leading-none drop-shadow-md">Chronicles</h1>
+                    <div class="flex flex-col md:flex-row items-center gap-3 mt-2">
+                        <p class="text-gray-500 text-sm uppercase tracking-[0.2em] font-bold font-heading">Campaign Library</p>
+                        <div class="bg-black bg-opacity-60 border border-gray-700 px-3 py-1.5 rounded flex items-center gap-2 shadow-inner" title="Current User">
+                            <span class="w-2 h-2 rounded-full bg-gray-500 aria-hidden="true""></span>
+                            <span id="user-display-name" class="text-xs font-black text-gray-400 uppercase tracking-widest font-heading">Guest</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center md:items-end gap-4 w-full md:w-auto mt-4 md:mt-0">
+                    <div class="flex items-center gap-4">
+                        <button onclick="try { window.location.href='../nexus.html' } catch(e) { window.showToast('Redirects disabled in preview.') }" class="fantasy-btn-alt px-5 py-2 text-sm rounded !border-gray-600 !text-gray-400 hover:!text-white focus-visible-ring" aria-label="Return to Nexus">
+                            <i class="fa-solid fa-arrow-left mr-2" aria-hidden="true"></i>Nexus
+                        </button>
+                    </div>
+
+                    <nav id="main-nav" class="flex gap-4 md:gap-6 items-center w-full overflow-x-auto scrollbar-hide pb-2 px-2 md:px-0 md:pb-0 justify-start md:justify-end mt-2" aria-label="Main Navigation">
+                        <a href="#" onclick="window.routeTo('characters.html'); return false;" class="nav-link focus-visible-ring">Party</a>
+                        <a href="#" onclick="window.routeTo('npcs.html'); return false;" class="nav-link focus-visible-ring">NPCs</a>
+                        <a href="#" onclick="window.routeTo('beasts.html'); return false;" class="nav-link focus-visible-ring">Bestiary</a>
+                        <a href="#" onclick="window.routeTo('backpack.html'); return false;" class="nav-link focus-visible-ring">Backpack</a>
+                        <a href="#" onclick="window.routeTo('handbook.html'); return false;" class="nav-link active focus-visible-ring" aria-current="page">Handbook</a>
+                        <a href="#" onclick="window.routeTo('graveyard.html'); return false;" class="nav-link focus-visible-ring">Graveyard</a>
+                    </nav>
+                </div>
+            </header>
+
+            <!-- HANDBOOK SPLIT LAYOUT -->
+            <div class="flex flex-col lg:flex-row gap-8 items-start">
+                
+                <!-- LEFT SIDEBAR: Library Navigation -->
+                <div class="w-full lg:w-64 flex-shrink-0">
+                    <div class="bg-black/60 border border-gray-700 rounded-lg p-4 sticky top-4">
+                        <h2 class="text-gold font-heading font-bold text-lg mb-4 text-center border-b border-gray-700 pb-2">The Archives</h2>
+                        <nav id="library-nav" class="flex flex-col" aria-label="Library Navigation">
+                            <!-- Links generated dynamically by JS -->
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- RIGHT AREA: The Parchment Document -->
+                <div class="flex-grow w-full relative">
+                    <div class="flex justify-between items-end mb-6">
+                        <h2 id="page-title-display" class="text-3xl md:text-4xl font-heading font-bold text-gray-400 uppercase tracking-widest drop-shadow">Loading Origins...</h2>
+                        <div id="dm-top-controls" class="hidden flex gap-2">
+                            <button id="add-record-btn" onclick="window.addBackground()" class="fantasy-btn px-4 py-2.5 rounded text-xs focus-visible-ring" aria-label="Create New Entry">
+                                <i class="fa-solid fa-plus mr-1" aria-hidden="true"></i> New Entry
+                            </button>
+                            <button id="remove-record-btn" onclick="window.togglePurgeMode()" class="fantasy-btn-alt px-4 py-2.5 rounded text-xs focus-visible-ring">Purge Mode</button>
+                        </div>
+                    </div>
+                    
+                    <div class="parchment-paper p-6 md:p-12 min-h-[600px] mb-24 overflow-hidden" id="content-pane">
+                        
+                        <!-- VIEW: GRID -->
+                        <div id="view-grid" class="view-section view-active">
+                            <div class="border-b border-gold pb-4 mb-6">
+                                <h3 class="font-heading text-2xl font-bold uppercase text-blood tracking-tight">Origin Stacks</h3>
+                                <p class="font-serif italic text-sm text-ink mt-1">Histories and pasts of the known world</p>
+                            </div>
+                            <div id="background-grid" class="grid-container"></div>
+                        </div>
+
+                        <!-- VIEW: DETAILS (2-Page Flip) -->
+                        <div id="view-details" class="view-section view-hidden">
+                            <div class="flex flex-col sm:flex-row justify-between items-center sm:items-start mb-8 gap-4 border-b border-gold pb-4 relative z-[2000]">
+                                <button onclick="window.setView('grid')" class="text-xs font-heading font-black uppercase tracking-[0.2em] text-ink hover:text-blood transition-colors flex items-center gap-2 focus-visible-ring px-2 py-1 rounded" aria-label="Return to Directory">
+                                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Return to Directory
+                                </button>
+                                <button onclick="window.flipPage()" id="btn-flip" class="fantasy-btn-alt px-6 py-2.5 rounded text-xs flex items-center gap-2 focus-visible-ring">
+                                    <i class="fa-solid fa-scroll" aria-hidden="true"></i> <span>Traits & Details</span>
+                                </button>
+                            </div>
+                            
+                            <div id="dossier-book" class="dossier-stack min-h-[600px]">
+                                <!-- LEAF 0: Profile & Proficiencies -->
+                                <div id="leaf-0" class="dossier-leaf" style="z-index: 200;">
+                                    <div class="leaf-side leaf-front" id="content-intro"></div>
+                                    <div class="leaf-side leaf-back flex items-center justify-center"><div class="font-serif italic opacity-30 text-center w-full">Origin Profile Registry</div></div>
+                                </div>
+                                <!-- LEAF 1: Features & Characteristics -->
+                                <div id="leaf-1" class="dossier-leaf" style="z-index: 100;">
+                                    <div class="leaf-side leaf-front" id="content-features"></div>
+                                    <div class="leaf-side leaf-back flex items-center justify-center"><div class="font-serif italic opacity-30 text-center w-full">Characteristics Database</div></div>
+                                </div>
+                            </div>
+
+                            <div class="font-heading text-sm font-black text-ink opacity-60 mt-10 text-center tracking-[0.2em]" id="page-num" aria-live="polite">SEGMENT 01 / 02</div>
+                            
+                            <div id="dm-bottom-controls" class="hidden flex flex-col sm:flex-row justify-center md:justify-start gap-3 mt-12 pt-8 border-t border-gold">
+                                <button onclick="window.addTable()" class="fantasy-btn px-6 py-2.5 rounded font-black uppercase text-xs focus-visible-ring">+ Add Custom Table</button>
+                                <button onclick="window.triggerDel()" class="border border-blood text-blood hover:bg-blood hover:text-parchment px-6 py-2.5 rounded font-black uppercase text-xs transition-colors mt-4 sm:mt-0 sm:ml-auto focus-visible-ring">Expunge Record</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX FOR MEDIA -->
+    <div id="lightbox" class="fixed inset-0 z-[9999] bg-black/95 hidden flex-col items-center justify-center p-4 opacity-0 transition-opacity duration-300" onclick="window.closeLightbox()" role="dialog" aria-modal="true" aria-label="Image Viewer">
+        <button class="absolute top-6 right-8 text-gray-400 text-4xl hover:text-gold z-[10001] transition-colors drop-shadow-lg p-2 focus-visible-ring" aria-label="Close Image Viewer">&times;</button>
+        <div id="lightbox-content" class="relative max-w-[95vw] max-h-[95vh] w-full h-full flex items-center justify-center pointer-events-none"></div>
+    </div>
+
+    <!-- PURGE MODAL -->
+    <div id="del-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="parchment-paper p-8 max-w-sm w-full text-center border-2 border-blood shadow-2xl">
+            <h3 id="modal-title" class="font-heading font-black text-2xl text-blood uppercase tracking-widest mb-2">Purge Record</h3>
+            <p class="font-serif italic text-ink mb-6 text-base">By order of the archivist, this subject will be permanently shredded.</p>
+            <div class="flex flex-col gap-3 font-heading">
+                <button id="confirm-del-btn" class="w-full bg-blood text-parchment py-3 rounded border border-gold font-bold uppercase text-sm shadow transition-colors hover:bg-red-800 focus-visible-ring">Confirm Shred</button>
+                <button onclick="document.getElementById('del-modal').classList.add('hidden')" class="w-full bg-transparent text-ink border border-ink py-3 rounded font-bold uppercase text-sm transition-colors hover:bg-ink hover:text-parchment focus-visible-ring">Abort Procedure</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/backgrounds.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="../../assets/handbook-nav.js"></script>
+    <script src="../../assets/nav-groups.js"></script>
+    <script type="module" src="../../assets/storybook.js"></script>
+    <script type="module" src="../../assets/terminology.js"></script>
+    <script type="module" src="../../assets/system-ui.js"></script>
+</body>
+</html>

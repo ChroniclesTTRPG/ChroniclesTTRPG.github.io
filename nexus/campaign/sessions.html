@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com;">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronicles - The Table</title>
+    <script src="../../assets/security.js"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script src="../../assets/tailwind-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link rel="stylesheet" href="../../assets/theme.css">
+    <link rel="stylesheet" href="../../assets/hovercards.css">
+    <link rel="stylesheet" href="css/sessions.css">
+    <script src="/assets/pwa.js" defer></script>
+</head>
+<body>
+    <div id="toast" class="toast">Message</div>
+    <main class="ws">
+        <a class="ws-back" id="back" href="story.html">&larr; Table of Contents</a>
+        <h1><i class="fa-solid fa-calendar-check"></i> The Table</h1>
+        <p class="ws-lead">When the party gathers, and the letters, maps and clues the storyteller hands across.</p>
+
+        <h2>Sessions</h2>
+        <form id="s-form" class="ws-form" hidden>
+            <input id="s-title" placeholder="Session title (e.g. Session 7: The Drowned Bell)" maxlength="120" required>
+            <input id="s-when" type="datetime-local" required>
+            <input id="s-where" placeholder="Where? (a place, or a video link)" maxlength="200">
+            <textarea id="s-notes" placeholder="Notes for the party (optional)" rows="2" maxlength="1000"></textarea>
+            <button class="ws-btn" type="submit">Schedule session</button>
+        </form>
+        <p id="s-empty" class="ws-note"></p>
+        <div id="s-list"></div>
+        <details id="s-past-box" hidden><summary>Past sessions</summary><div id="s-past"></div></details>
+
+        <h2>Handouts</h2>
+        <form id="h-form" class="ws-form" hidden>
+            <input id="h-title" placeholder="Handout title (e.g. A letter from the Baron)" maxlength="120" required>
+            <textarea id="h-body" placeholder="What it says" rows="4" maxlength="5000"></textarea>
+            <input id="h-img" type="url" placeholder="Picture link (https://..., optional)">
+            <label class="ws-check"><input id="h-show" type="checkbox"> Reveal to players now</label>
+            <button class="ws-btn" type="submit">Add handout</button>
+        </form>
+        <p id="h-empty" class="ws-note"></p>
+        <div id="h-list" data-hovercards></div>
+    </main>
+    <script type="module" src="js/sessions.js"></script>
+    <script type="module" src="../../assets/hovercards.js"></script>
+</body>
+</html>

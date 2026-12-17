@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdnjs.cloudflare.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com;">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronicles - Search</title>
+    <script src="../../assets/security.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/theme.css">
+    <link rel="stylesheet" href="css/search.css">
+    <script src="/assets/pwa.js" defer></script>
+</head>
+<body>
+    <main class="srch">
+        <a class="srch-back" id="back" href="story.html">&larr; Table of Contents</a>
+        <h1>Search the Realm</h1>
+        <input id="q" type="search" placeholder="Search spells, items, creatures, peoples, callings, lore..." autocomplete="off" autofocus>
+        <div id="filters" class="srch-filters"></div>
+        <p id="status" class="srch-status">Gathering the archives...</p>
+        <ul id="results" class="srch-results"></ul>
+    </main>
+    <script type="module" src="js/search.js"></script>
+</body>
+</html>

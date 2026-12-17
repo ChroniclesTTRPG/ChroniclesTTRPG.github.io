@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data: blob:; media-src * data: blob:; connect-src 'self' https://*.googleapis.com https://*.google.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://*.firebasestorage.app https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script src="../../assets/security.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronicles - Archive</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script src="../../assets/tailwind-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    
+    <link rel="stylesheet" href="../../assets/theme.css">
+    <link rel="stylesheet" href="css/archive.css">
+    <link rel="stylesheet" href="css/sessionlogs.css">
+    <link rel="stylesheet" href="css/calendar.css">
+    <link rel="icon" type="image/x-icon" href="../../assets/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+    <meta name="theme-color" content="#1a110b">
+    <script src="/assets/pwa.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col items-center">
+
+    <div id="toast" class="toast">Message</div>
+
+    <!-- Initial Loading State -->
+    <div id="initial-loading" class="flex flex-col items-center justify-center h-screen fade-in w-full text-center">
+        <i class="fa-solid fa-compass fa-spin text-6xl text-gold mb-6"></i>
+        <h2 class="font-heading text-2xl text-parchment animate-pulse">Charting the Tomes...</h2>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div id="dashboard-screen" class="min-h-screen p-4 md:p-8 hidden w-full">
+        <div class="max-w-[1400px] mx-auto">
+            <!-- HEADER & NAVIGATION -->
+            <header class="flex flex-col items-center md:items-start md:flex-row justify-between mb-8 border-b border-gray-700 pb-6 gap-6 relative">
+                <div class="absolute -bottom-1.5 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-gray-700 to-transparent opacity-50"></div>
+                
+                <div class="text-center md:text-left w-full md:w-auto">
+                    <h1 id="main-campaign-title" class="text-4xl md:text-5xl text-gold font-bold mb-1 font-heading tracking-tight leading-none drop-shadow-md">Chronicles</h1>
+                    <div class="flex flex-col md:flex-row items-center gap-3 mt-2">
+                        <p class="text-gray-500 text-xs uppercase tracking-[0.2em] font-bold font-heading">Campaign Library</p>
+                        <div class="bg-black bg-opacity-60 border border-gray-700 px-3 py-1 rounded flex items-center gap-2 shadow-inner">
+                            <span class="w-1.5 h-1.5 rounded-full bg-gray-500"></span>
+                            <span id="user-display-name" class="text-[10px] font-black text-gray-400 uppercase tracking-widest font-heading">Guest</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ADD TO archive.html (Inside #dashboard-screen, near the top right of the bookshelf area or right panel) -->
+
+<!-- TOP RIGHT CONTROLS (Info Guide + DM Shelf Settings) -->
+<div class="fixed top-4 right-4 z-50 flex items-center gap-2">
+    <!-- DM BOOKSHELF SETTINGS BUTTON (Visible only to DMs/Admins) -->
+    <button id="dm-bookshelf-controls" 
+            onclick="window.openBookConfigModal()" 
+            class="hidden fantasy-btn-alt px-3 py-1.5 text-xs rounded-lg shadow-lg flex items-center gap-1.5 h-10 border border-gold text-gold hover:bg-gold hover:text-black transition-all">
+        <i class="fa-solid fa-gear"></i>
+        <span>Manage Bookshelf</span>
+    </button>
+
+    <!-- INFO BUTTON -->
+    <button onclick="document.getElementById('archive-info-modal').classList.remove('hidden')" 
+            class="bg-[#1a110b] border border-gold text-gold hover:bg-gold hover:text-black w-10 h-10 rounded-full flex items-center justify-center shadow-lg transition-all"
+            title="Archive Info & Guide">
+        <i class="fa-solid fa-circle-info text-lg"></i>
+    </button>
+</div>
+
+
+                <div class="flex flex-col items-center md:items-end gap-4 w-full md:w-auto mt-4 md:mt-0">
+                    <div class="flex items-center gap-4">
+                        <button onclick="try { window.location.href='../nexus.html' } catch(e) { window.showToast('Redirects disabled in preview.') }" class="fantasy-btn-alt px-4 py-1.5 text-xs rounded !border-gray-600 !text-gray-400 hover:!text-white"><i class="fa-solid fa-arrow-left mr-2"></i>Nexus</button>
+                    </div>
+
+                    <nav id="main-nav" class="flex gap-4 md:gap-6 items-center w-full overflow-x-auto scrollbar-hide pb-2 px-2 md:pb-0 justify-start md:justify-end mt-2">
+                        <a href="#" onclick="window.routeTo('characters.html'); return false;" class="nav-link">Party</a>
+                        <a href="#" onclick="window.routeTo('npcs.html'); return false;" class="nav-link">NPCs</a>
+                        <a href="#" onclick="window.routeTo('beasts.html'); return false;" class="nav-link">Bestiary</a>
+                        <a href="#" onclick="window.routeTo('backpack.html'); return false;" class="nav-link">Backpack</a>
+                        <a href="#" onclick="window.routeTo('handbook.html'); return false;" class="nav-link active">Handbook</a>
+                        <a href="#" onclick="window.routeTo('graveyard.html'); return false;" class="nav-link">Graveyard</a>
+                    </nav>
+                </div>
+            </header>
+
+            <!-- SPLIT LAYOUT -->
+            <div class="flex flex-col lg:flex-row gap-8 items-start">
+                
+                <!-- LEFT SIDEBAR: Library Navigation -->
+                <div class="w-full lg:w-64 flex-shrink-0">
+                    <div class="bg-black/60 border border-gray-700 rounded-lg p-4 sticky top-4">
+                        <div class="flex justify-between items-center mb-4 border-b border-gray-700 pb-2">
+                            <h2 class="text-gold font-heading font-bold text-lg">The Archives</h2>
+                            <div id="create-actions-dm" class="hidden">
+                                <button onclick="window.openNewLogModal()" class="fantasy-btn-alt px-2 py-1 text-[10px] font-bold uppercase rounded" title="Scribe Session Log"><i class="fa-solid fa-pen-nib"></i></button>
+                            </div>
+                        </div>
+                        <nav id="library-nav" class="flex flex-col">
+                            <!-- Sidebar Links dynamically rendered -->
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- RIGHT AREA: Visual Bookshelf -->
+                <div class="flex-grow w-full relative">
+                    <div id="page-title-display" class="text-3xl md:text-4xl font-heading font-bold text-gray-400 uppercase tracking-widest mb-6 drop-shadow">The Great Library</div>
+                    
+                    <div class="bookshelf-container p-6 md:p-12 min-h-[600px] mb-24 flex flex-col justify-end relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none z-0"></div>
+
+                        <!-- Top Shelf -->
+                        <!-- Inside archive.html -> Top Shelf (#dashboard-screen) -->
+<div class="wooden-shelf flex items-end justify-center px-4 relative z-10 gap-1 md:gap-2">
+    <div class="flex flex-col items-center -mr-2 z-10">
+        <div class="knickknack text-4xl mb-1" title="Heavy Hourglass"><i class="fa-solid fa-hourglass-half"></i></div>
+        <div class="tome-stacked bg-tome-stacked-slate h-[20px]"></div>
+        <div class="tome-stacked bg-tome-stacked-brown h-[25px]"></div>
+    </div>
+    
+    <!-- How to Play Tome -->
+    <div class="tome tome-blue z-30" onclick="window.routeTo('howtoplay.html')">
+        <span class="tome-title">Players Handbook</span>
+    </div>
+
+   <!-- Interactive DM's Guide Tome -->
+<div id="tome-dmsguide" class="tome tome-olive z-20 hidden" onclick="window.routeTo('Dmsguide.html')" title="Only DMs and Admins can see this book" style="transform: rotate(12deg) translateY(5px);">
+    <span class="tome-title">DM Handbook</span>
+</div>
+
+<!-- Rest of top shelf items... -->
+                          <!-- Wall calendar icon -->
+<button type="button" class="shelf-calendar z-40 text-center group" onclick="window.openCalendarModal(false)" title="World Calendar" aria-label="Open the world calendar">
+    <span class="shelf-calendar-head"></span>
+    <i class="fa-solid fa-calendar-days"></i>
+    <span class="shelf-calendar-label">Calendar</span>
+</button>
+                            
+                           <div class="tome-static bg-tome-slate w-[35px] h-[160px] -ml-1 z-20"></div>
+<div class="tome-static bg-tome-olive w-[30px] h-[140px] -ml-3 z-10" style="transform: rotate(12deg) translateY(5px);"></div>
+                            <div class="flask flask-green text-3xl mb-1 -ml-2 -mr-1 z-40" title="Alchemical Reagent"><i class="fa-solid fa-flask"></i></div>
+                            <div class="knickknack knickknack-copper text-3xl mb-1 -mr-2 z-30" title="Brass Calipers"><i class="fa-solid fa-compass-drafting"></i></div>
+                            
+                            <div class="tome tome-blue z-20" onclick="window.routeTo('worldlore.html')">
+                                <span class="tome-title">World Lore</span>
+                            </div>
+                            
+                            <div class="knickknack knickknack-silver text-3xl mb-1 -ml-1 z-30" title="Optical Lenses"><i class="fa-solid fa-microscope"></i></div>
+                            <div class="scroll-tube z-10 ml-1" style="transform: rotate(8deg);"></div>
+                        </div>
+
+                        <!-- Bottom Shelf -->
+                        <div class="wooden-shelf flex items-end justify-center px-4 mt-16 relative z-10 gap-1 md:gap-2">
+                            <div class="shelf-paper-stack-container z-30" onclick="window.routeTo('sessionlogs.html')">
+                                <div class="stack-label">Session Logs</div>
+                                <div class="paper-stack-base" id="bookshelf-paper-stack">
+                                    <!-- Dynamic Session Papers render here -->
+                                </div>
+                            </div>
+
+                            <div class="tome-static bg-tome-brown w-[30px] h-[150px] -mr-2 z-20" style="transform: rotate(-10deg) translateY(5px);"></div>
+                            
+                            <div id="tome-athenaeum" class="tome tome-green z-40" onclick="window.routeTo('library.html')">
+    <span class="tome-title" id="tome-athenaeum-title">Archive Library</span>
+</div>
+                            <div class="knickknack knickknack-silver text-4xl -ml-2 -mr-1 z-50" title="Counterweights"><i class="fa-solid fa-scale-balanced"></i></div>
+                            <div class="tome-static bg-tome-slate w-[40px] h-[175px] -mr-2 z-20"></div>
+                            <div class="knickknack knickknack-copper text-2xl -mr-1 z-30 mb-1" title="Clockwork Mechanism"><i class="fa-solid fa-cogs"></i></div>
+                            
+                            <div id="tome-repository" class="tome tome-purple z-40" onclick="window.routeTo('archlibrary.html')">
+    <span class="tome-title" id="tome-repository-title">Arch Library</span>
+</div>
+
+                            <div class="flex flex-col items-center -ml-2 z-20">
+                                <div class="flask flask-purple text-2xl mb-1" title="Volatile Mixture"><i class="fa-solid fa-vial"></i></div>
+                                <div class="tome-stacked bg-tome-stacked-olive h-[22px]"></div>
+                                <div class="tome-stacked bg-tome-stacked-slate h-[28px]"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SHEET SCREEN -->
+    <div id="sheet-screen" class="hidden-view w-full">
+        <nav class="sticky top-0 z-[60] bg-[#1a110b] p-2 shadow-2xl border-b border-gray-800 font-heading w-full">
+            <div class="max-w-4xl mx-auto flex justify-between items-center text-gray-300 px-4">
+                <button onclick="window.closeSheet()" class="text-gold hover:text-white font-bold flex items-center gap-2 text-xs uppercase tracking-widest"><span>←</span> Return to Archives</button>
+                <div class="flex items-center gap-4">
+                    <span id="sheet-visibility-badge" class="bg-gray-800 text-gray-400 px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest border border-gray-600">Visibility</span>
+                    <div class="flex items-center gap-2" id="sheet-controls-dm">
+                        <button onclick="window.saveLog(true)" class="fantasy-btn-alt px-4 py-1 rounded text-[10px] font-black uppercase tracking-widest">SYNC</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div id="sheet-container" class="parchment-paper p-10 md:p-16 max-w-4xl">
+            <div id="dm-oversight-panel" class="dm-panel hidden-view mb-10 !bg-[#1d1a15] !border-gold !shadow-none !rounded-none !border-2 relative z-20">
+                <div class="flex justify-between items-center font-heading">
+                    <div class="space-y-3">
+                        <h4 class="text-[10px] font-black uppercase text-gold">Visibility Control</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="window.updateLogVisibility('public')" class="bg-transparent border border-gold text-gold hover:bg-gold hover:text-ink px-4 py-1.5 rounded text-[10px] font-bold uppercase transition-colors">PUBLIC (Players can read)</button>
+                            <button onclick="window.updateLogVisibility('unpublished')" class="bg-gray-800 border border-gray-600 text-gray-300 hover:bg-gray-700 px-4 py-1.5 rounded text-[10px] font-bold uppercase transition-colors">DRAFT (DM Only)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="flex flex-col sm:flex-row justify-between items-center sm:items-end border-b-[3px] border-[#7a1b1b] pb-4 mb-6 gap-4 relative z-10">
+                    <h1 class="font-heading text-3xl md:text-4xl font-black text-[#7a1b1b] uppercase tracking-wider">Campaign Chronicles</h1>
+                    <button onclick="window.openNewLogModal()" class="dm-only-view bg-[#8b4513] hover:bg-[#70380f] text-white px-6 py-2.5 rounded-full font-bold uppercase text-[10px] tracking-widest shadow-md transition-colors whitespace-nowrap hidden">+ New Session</button>
+                </div>
+
+                <div class="flex justify-between items-center border-b border-[#e0d7c6] pb-2 mb-8 relative z-10">
+                    <div class="flex items-center gap-3">
+                        <h2 class="font-heading text-4xl md:text-5xl font-black text-[#7a1b1b] uppercase">Session #</h2>
+                        <input type="number" data-key="sessionNum" class="text-4xl md:text-5xl font-black text-[#7a1b1b] font-heading w-24 bg-transparent outline-none border-b-2 border-transparent focus:border-[#c5a059] transition-colors pb-1" placeholder="0">
+                    </div>
+                    <button onclick="window.triggerDeleteModal()" class="dm-only-view border border-[#7a1b1b] text-[#7a1b1b] hover:bg-[#7a1b1b] hover:text-white px-4 py-1.5 rounded text-[10px] font-bold uppercase transition-colors hidden">Delete</button>
+                </div>
+
+                <div class="space-y-3 mb-12 font-serif text-[15px] text-[#2c1e16] relative z-10 font-bold">
+                    <div class="flex items-center gap-2">
+                        <strong class="text-black w-24">Date:</strong> 
+                        <input type="text" data-key="date" id="log-date-input" class="bg-transparent border-b border-dashed border-[#c5a059]/50 focus:border-[#c5a059] outline-none flex-grow font-normal" placeholder="1st of Luminar, 327 SD">
+                        <button onclick="window.openCalendarModal(true)" class="dm-only-view text-gold hover:text-blood transition-colors"><i class="fa-solid fa-calendar"></i></button>
+                    </div>
+                    <div class="flex items-center gap-2"><strong class="text-black w-24">Location:</strong> <input type="text" data-key="location" class="bg-transparent border-b border-dashed border-[#c5a059]/50 focus:border-[#c5a059] outline-none flex-grow font-normal" placeholder="..."></div>
+                    <div class="flex items-start gap-2"><strong class="text-black w-24 mt-1">Summary:</strong> 
+                        <textarea data-key="summary" class="bg-transparent border-b border-dashed border-[#c5a059]/50 focus:border-[#c5a059] outline-none flex-grow resize-y min-h-[40px] pt-1 leading-relaxed font-normal" placeholder="..."></textarea>
+                    </div>
+                </div>
+
+                <h3 class="font-heading text-xl font-black text-[#7a1b1b] mb-6 uppercase tracking-widest relative z-10">Scenes & Beats</h3>
+
+                <div class="space-y-8 font-serif text-[15px] text-[#2c1e16] relative z-10">
+                    <div>
+                        <strong class="text-black block mb-2"><span class="beat-number">1.</span> Opening:</strong>
+                        <textarea data-key="sceneOpening" class="w-full bg-transparent border-b border-dashed border-[#c5a059]/50 focus:border-[#c5a059] outline-none resize-y min-h-[60px] leading-relaxed text-[15px]" placeholder="..."></textarea>
+                    </div>
+                    <div>
+                        <strong class="text-black block mb-2"><span class="beat-number">2.</span> Key Goals:</strong>
+                        <textarea data-key="sceneGoals" class="w-full bg-transparent border-b border-dashed border-[#c5a059]/50 focus:border-[#c5a059] outline-none resize-y min-h-[60px] leading-relaxed text-[15px]" placeholder="..."></textarea>
+                    </div>
+                    <div>
+                        <strong class="text-black block mb-2"><span class="beat-number">3.</span> Challenges:</strong>
+                        <textarea data-key="sceneChallenges" class="w-full bg-transparent border-b border-dashed border-[#c5a059]/50 focus:border-[#c5a059] outline-none resize-y min-h-[60px] leading-relaxed text-[15px]" placeholder="..."></textarea>
+                    </div>
+                    <div>
+                        <strong class="text-black block mb-2"><span class="beat-number">4.</span> Secrets:</strong>
+                        <textarea data-key="sceneSecrets" class="w-full bg-transparent border-b border-dashed border-[#c5a059]/50 focus:border-[#c5a059] outline-none resize-y min-h-[60px] leading-relaxed text-[15px]" placeholder="..."></textarea>
+                    </div>
+                    <div>
+                        <strong class="text-black block mb-2"><span class="beat-number">5.</span> Closing:</strong>
+                        <textarea data-key="sceneClosing" class="w-full bg-transparent border-b border-dashed border-[#c5a059]/50 focus:border-[#c5a059] outline-none resize-y min-h-[60px] leading-relaxed text-[15px]" placeholder="..."></textarea>
+                    </div>
+                </div>
+
+                <div id="dm-intel-overlay" class="dm-overlay-box hidden-view relative z-10">
+                    <h4 class="dm-overlay-title">DM Intel Overlay</h4>
+                    <div class="space-y-6">
+                        <div>
+                            <span class="dm-overlay-label">Goals</span>
+                            <textarea data-key="dmGoals" class="dm-overlay-input min-h-[60px]" placeholder="..."></textarea>
+                        </div>
+                        <div>
+                            <span class="dm-overlay-label">Notes</span>
+                            <textarea data-key="dmNotes" class="dm-overlay-input min-h-[100px]" placeholder="..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CREATE LOG MODAL -->
+    <div id="create-modal" class="modal-overlay hidden z-[1000]">
+        <div class="modal-container">
+            <h3 class="font-heading text-xl font-bold text-blood uppercase mb-6 border-b border-gold pb-2">Scribe New Session</h3>
+            <div class="space-y-4 text-left font-serif mb-8">
+                <div>
+                    <label class="text-[10px] font-bold uppercase text-ink tracking-widest font-heading mb-1 block">Session Number</label>
+                    <input type="number" id="new-log-num" class="w-full bg-[rgba(255,255,255,0.5)] border border-gold rounded p-2 text-ink outline-none focus:border-blood" placeholder="1">
+                </div>
+            </div>
+            <div class="flex gap-2 font-heading">
+                <button onclick="document.getElementById('create-modal').classList.add('hidden')" class="flex-1 text-gray-600 font-bold uppercase text-xs border border-gray-400 rounded py-2 hover:bg-gray-200">Cancel</button>
+                <button onclick="window.executeCreateLog()" class="flex-1 fantasy-btn text-white font-bold uppercase text-xs rounded py-2 shadow">Create Log</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DELETE MODAL -->
+    <div id="delete-modal" class="modal-overlay hidden z-[160]">
+        <div class="modal-container border-2 !border-blood !shadow-[0_0_60px_rgba(127,29,29,0.3)]">
+            <h3 class="text-xl font-heading text-blood font-bold mb-4 uppercase">Erase Session Log</h3>
+            <p class="text-[12px] text-ink mb-8 font-serif leading-relaxed">This action will burn these pages from the archives permanently.</p>
+            <div class="flex flex-col gap-3 font-heading">
+                <button onclick="window.executePermDelete()" class="w-full bg-blood hover:bg-red-800 text-parchment py-3 rounded font-black uppercase text-xs shadow-lg transition-colors">Confirm Erasure</button>
+                <button onclick="document.getElementById('delete-modal').classList.add('hidden')" class="w-full bg-transparent border border-ink text-ink hover:bg-ink hover:text-parchment py-2.5 rounded font-black uppercase text-xs transition-colors">Abort Procedure</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ARCHIVE INFO MODAL -->
+<div id="archive-info-modal" class="modal-overlay hidden z-[200000]">
+    <div class="modal-container max-w-lg w-full bg-[#1a110b] border-2 border-gold p-6 rounded shadow-2xl relative text-parchment">
+        <button onclick="document.getElementById('archive-info-modal').classList.add('hidden')" class="absolute top-3 right-3 text-gray-400 hover:text-white">
+            <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+        <h3 class="font-heading text-xl text-gold font-bold mb-4 border-b border-gray-700 pb-2">
+            <i class="fa-solid fa-book-bookmark mr-2"></i>Welcome to the Archives
+        </h3>
+        <div class="space-y-4 font-serif text-sm leading-relaxed text-gray-300">
+            <p>
+                This hall serves as the central hub for players and DMs/Admins alike to reference game rules and explore the world lore.
+            </p>
+            <ul class="list-disc pl-5 space-y-2 text-xs">
+                <li><strong class="text-gold">Players Handbook:</strong> Revisit core mechanics, player rules, and campaign guides.</li>
+                <li><strong class="text-gold">World Lore:</strong> Historical records and world-building notes crafted by the DM/Admin.</li>
+                <li><strong class="text-gold">The two renamable books (Archive Library &amp; Arch Library):</strong> Interactive world archives managed by the DM. Players can open these to review, check out lore, and study world materials, while DMs use them to publish custom campaign lore.</li>
+                <li><strong class="text-gold">Session Logs:</strong> A chronicled stack of all played sessions and adventure records.</li>
+            </ul>
+        </div>
+        <div class="mt-6 flex justify-end">
+            <button onclick="document.getElementById('archive-info-modal').classList.add('hidden')" class="fantasy-btn-alt px-4 py-1.5 text-xs rounded">
+                Close Guide
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- DM BOOK CONFIGURATION MODAL -->
+<div id="book-config-modal" class="modal-overlay hidden z-[200000]">
+    <div class="modal-container max-w-md w-full bg-[#1a110b] border-2 border-gold p-6 rounded shadow-2xl text-parchment font-serif">
+        <h3 class="font-heading text-lg text-gold font-bold mb-4 border-b border-gray-700 pb-2">
+            Manage Campaign Tomes
+        </h3>
+        
+        <div class="space-y-6 text-xs">
+            <!-- Book 1 (Athenaeum / Handbook) -->
+            <div class="p-3 border border-gray-800 rounded bg-black/40">
+                <div class="flex items-center justify-between mb-2">
+                    <label class="font-heading text-gold font-bold">Book 1 (Archive Library)</label>
+                    <label class="flex items-center cursor-pointer">
+                        <input type="checkbox" id="book1-active" class="sr-only peer">
+                        <div class="w-9 h-5 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-800"></div>
+                        <span class="ml-2 text-[10px] text-gray-400">On Shelf</span>
+                    </label>
+                </div>
+                <input type="text" id="book1-title" placeholder="Book Title (Default: Archive Library)" class="w-full bg-black/60 border border-gray-700 rounded p-2 text-parchment outline-none focus:border-gold">
+            </div>
+
+            <!-- Book 2 (Repository / Arch Library) -->
+            <div class="p-3 border border-gray-800 rounded bg-black/40">
+                <div class="flex items-center justify-between mb-2">
+                    <label class="font-heading text-gold font-bold">Book 2 (Arch Library)</label>
+                    <label class="flex items-center cursor-pointer">
+                        <input type="checkbox" id="book2-active" class="sr-only peer">
+                        <div class="w-9 h-5 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-green-800"></div>
+                        <span class="ml-2 text-[10px] text-gray-400">On Shelf</span>
+                    </label>
+                </div>
+                <input type="text" id="book2-title" placeholder="Book Title (Default: Arch Library)" class="w-full bg-black/60 border border-gray-700 rounded p-2 text-parchment outline-none focus:border-gold">
+            </div>
+        </div>
+
+        <div class="mt-6 flex gap-2">
+            <button onclick="document.getElementById('book-config-modal').classList.add('hidden')" class="flex-1 bg-gray-800 border border-gray-600 text-gray-300 py-2 rounded text-xs">Cancel</button>
+            <button onclick="window.saveBookConfig()" class="flex-1 fantasy-btn py-2 text-xs rounded">Save Shelf</button>
+        </div>
+    </div>
+</div>
+
+    <script type="module" src="js/archive.js"></script>
+    <script type="module" src="js/calendar.js"></script>
+    <script src="../../assets/handbook-nav.js"></script>
+    <script src="../../assets/nav-groups.js"></script>
+    <script type="module" src="../../assets/terminology.js"></script>
+    <script type="module" src="../../assets/system-ui.js"></script>
+</body>
+</html>

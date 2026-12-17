@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data: blob:; media-src * data: blob:; connect-src 'self' https://*.googleapis.com https://*.google.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://*.firebasestorage.app https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script src="../../assets/security.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronicles - Custodian's Athenaeum</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script src="../../assets/tailwind-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Homemade+Apple&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    
+   <link rel="stylesheet" href="../../assets/theme.css">
+    <link rel="stylesheet" href="css/library.css">
+    <link rel="stylesheet" href="css/wings.css">
+    <link rel="stylesheet" href="css/bookcase.css">
+    <link rel="icon" type="image/x-icon" href="../../assets/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+    <meta name="theme-color" content="#1a110b">
+    <script src="/assets/pwa.js" defer></script>
+</head>
+<body data-wing="custodians">
+
+    <div id="intro-animation" class="fixed inset-0 z-[300000] flex items-center justify-center bg-transparent door-container transition-opacity duration-1000">
+        <!-- Soft Warm Sunlight Behind Doors -->
+        <div id="intro-glow" class="absolute inset-0 glow-overlay z-0 pointer-events-none"></div>
+
+        <!-- Left Oak Door -->
+        <div id="door-left" class="door door-left absolute top-0 left-0 w-1/2 h-full bg-[#3a2618] border-r-2 border-[#1f130b] flex justify-end items-center z-10 shadow-[10px_0_30px_rgba(0,0,0,0.8)] bg-[url('data:image/svg+xml,%3Csvg width=\'100\' height=\'100\' viewBox=\'0 0 100 100\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noise\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.04\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100\' height=\'100\' filter=\'url(%23noise)\' opacity=\'0.15\'/%3E%3C/svg%3E')]">
+            <div class="w-16 h-full border-r border-[#5c4028] bg-gradient-to-r from-transparent to-[#291a10] absolute right-0"></div>
+            <div class="w-24 h-64 border-2 border-[var(--brass-dark)] border-r-0 rounded-l-full mr-1 flex items-center justify-end p-3 bg-[#2b1c11] shadow-[inset_0_0_20px_rgba(0,0,0,0.6)]">
+            </div>
+        </div>
+
+        <!-- Right Oak Door -->
+        <div id="door-right" class="door door-right absolute top-0 right-0 w-1/2 h-full bg-[#3a2618] border-l-2 border-[#1f130b] flex justify-start items-center z-10 shadow-[-10px_0_30px_rgba(0,0,0,0.8)] bg-[url('data:image/svg+xml,%3Csvg width=\'100\' height=\'100\' viewBox=\'0 0 100 100\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noise\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.04\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100\' height=\'100\' filter=\'url(%23noise)\' opacity=\'0.15\'/%3E%3C/svg%3E')]">
+            <div class="w-16 h-full border-l border-[#5c4028] bg-gradient-to-l from-transparent to-[#291a10] absolute left-0"></div>
+            <div class="w-24 h-64 border-2 border-[var(--brass-dark)] border-l-0 rounded-r-full ml-1 flex items-center justify-start p-3 bg-[#2b1c11] shadow-[inset_0_0_20px_rgba(0,0,0,0.6)]">
+            </div>
+        </div>
+
+        <!-- Center Lock/Emblem & Button -->
+        <div id="door-center-console" class="absolute z-20 flex flex-col items-center pointer-events-auto">
+            <div id="door-emblem" class="w-36 h-36 bg-[var(--wood-bg)] rounded-full border-4 border-[var(--brass-dark)] flex items-center justify-center shadow-[0_0_30px_rgba(0,0,0,0.8),inset_0_0_20px_rgba(189,162,126,0.1)] mb-8 transition-all duration-1000 relative overflow-hidden">
+                <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'100\' height=\'100\' viewBox=\'0 0 100 100\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noise\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.05\' numOctaves=\'2\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100\' height=\'100\' filter=\'url(%23noise)\' opacity=\'0.1\'/%3E%3C/svg%3E')]"></div>
+                <i class="fa-solid fa-leaf text-[var(--accent)] text-5xl drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] z-10"></i>
+            </div>
+            <div id="auth-loading-text" class="text-[var(--parchment)] font-heading uppercase text-xs tracking-[0.2em] animate-pulse font-bold bg-[#1a110b]/80 px-5 py-2 rounded border border-[var(--brass-dark)]">Brushing away the dust...</div>
+            <button id="open-doors-btn" class="arch-btn !text-lg !py-3 !px-8 shadow-[0_0_20px_rgba(123,142,120,0.4)] animate-pulse hidden" onclick="window.playDoorAnimation()">Enter the Archives</button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Notification</div>
+
+    <div id="access-terminal" class="hidden">
+        <div class="w-full max-w-2xl bg-[var(--parchment)] rounded-md shadow-[0_0_50px_rgba(0,0,0,0.6)] border border-[var(--brass-dark)] flex overflow-hidden min-h-[400px]">
+            <div class="w-12 bg-[var(--leather-dark)] border-r border-[var(--brass-dark)] shadow-[inset_-3px_0_10px_rgba(0,0,0,0.4)] flex-shrink-0"></div> <!-- Book Spine -->
+            <div class="flex-1 p-8 md:p-12 flex flex-col relative bg-[url('data:image/svg+xml,%3Csvg width=\'100\' height=\'100\' viewBox=\'0 0 100 100\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noise\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.05\' numOctaves=\'2\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100\' height=\'100\' filter=\'url(%23noise)\' opacity=\'0.04\'/%3E%3C/svg%3E')]">
+                <h2 class="text-3xl font-heading font-bold text-[var(--ink)] text-center mb-1 uppercase tracking-wider">The Great Ledger</h2>
+                <p class="text-[11px] font-serif italic text-[var(--ink)]/70 text-center mb-8">Sign your name to peruse the historical records.</p>
+                
+                <div class="flex-grow flex flex-col justify-center max-w-md mx-auto w-full gap-6 mb-6">
+                    <div>
+                        <label class="text-[10px] font-heading font-bold uppercase text-[var(--accent-dark)] tracking-widest mb-2 block text-center">Visitor Identity</label>
+                        <select id="guestbook-char-select" class="w-full bg-[var(--parchment-dark)]/30 border border-[var(--brass-dark)] p-3 rounded font-serif text-sm focus:outline-none focus:border-[var(--accent)] text-center shadow-inner cursor-pointer text-[var(--ink)]" onchange="window.onGuestbookCharSelect(this.value)">
+                            <option value="">-- Choose Character --</option>
+                        </select>
+                    </div>
+
+                    <div class="mt-2">
+                        <input type="text" id="guestbook-signature" class="w-full bg-transparent border-none border-b border-[var(--brass-dark)] font-signature text-3xl p-4 text-center text-[var(--ink)] focus:outline-none focus:border-[var(--accent)] transition-colors placeholder:opacity-30 placeholder:font-serif placeholder:text-sm" placeholder="Sign in ink...">
+                    </div>
+
+                    <button onclick="window.submitGuestbookSignature()" class="arch-btn w-full shadow !py-3">Inscribe & Enter</button>
+                </div>
+
+                <div class="mt-auto pt-6 border-t border-[var(--brass-dark)]/30 text-center">
+                    <button onclick="window.bypassTerminal()" class="text-[10px] font-bold uppercase text-[var(--ink)]/60 hover:text-[var(--accent)] transition-colors tracking-widest">Browse as Unregistered Guest</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header class="topbar flex items-center justify-between px-6 py-4">
+        <div class="flex items-center gap-4">
+            <i class="fa-solid fa-scroll text-[var(--brass)] text-2xl drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]"></i>
+            <div>
+                <h1 id="main-campaign-title" class="font-heading font-bold text-xl text-[var(--parchment)] uppercase tracking-wider m-0 leading-none">Chronicles</h1>
+                <p id="sidebar-subtitle" class="text-[9px] uppercase font-bold tracking-[2px] text-[var(--brass)]/80 font-heading m-0 mt-1">Custodian's Athenaeum</p>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-6">
+            <div id="user-display-container" class="text-right hidden sm:block">
+                <div id="user-identity" class="font-heading text-xs font-bold uppercase text-[var(--parchment)] mb-0.5">Authenticating...</div>
+                <div id="user-identity-sub" class="font-serif italic text-[10px] text-[var(--brass)]/70 hidden"></div>
+            </div>
+            
+            <button id="sync-btn" onclick="window.forceSync()" class="arch-btn arch-btn-secondary !text-[10px] !py-1.5 !px-3 !bg-transparent !border-[var(--brass-dark)] hover:!bg-[var(--leather)]" title="Synchronize Archive">
+                <i class="fa-solid fa-arrows-rotate sync-icon transition-all duration-500 ease-in-out"></i>
+            </button>
+
+            <button onclick="window.routeTo('handbook.html')" class="text-[var(--brass)]/60 hover:text-[var(--parchment)] transition-colors text-lg" title="Exit Library">
+                <i class="fa-solid fa-door-open"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        
+        <div id="library-view" class="w-full animation-fadeIn">
+            <div class="flex justify-between items-end mb-8 border-b border-[var(--brass-dark)]/30 pb-4">
+                <div>
+                    <h2 class="font-heading text-3xl font-bold text-[var(--parchment)] uppercase tracking-wider drop-shadow-md">The Grand Stacks</h2>
+                    <div class="text-[10px] font-heading font-bold text-[var(--brass)]/70 uppercase tracking-widest mt-1"><span id="book-count">0</span> Records Found</div>
+                </div>
+                <div id="library-actions-container">
+                    <!-- Request Lore button populated here -->
+                </div>
+            </div>
+            
+            <div id="library-shelves-container" class="space-y-16">
+                <!-- Shelves dynamically generated here -->
+            </div>
+        </div>
+
+        <div id="desk-view" class="desk-view">
+            <div class="w-full max-w-4xl flex justify-between items-center mb-6 px-4">
+                <button onclick="window.closeBook()" class="arch-btn arch-btn-secondary !text-[10px] !bg-transparent border border-[var(--brass-dark)] hover:bg-[var(--leather-dark)]"><i class="fa-solid fa-arrow-left mr-2"></i> Return to Shelves</button>
+                <div class="text-[10px] font-heading font-bold text-[var(--brass)]/60 uppercase tracking-widest">Reading Desk</div>
+            </div>
+
+            <div class="book-cover-wrap">
+                <div class="book-spine-fold"></div>
+                <div class="desk-pages">
+                    <div class="desk-header group">
+                        <div id="desk-book-title-container" class="relative inline-block w-full">
+                            <!-- Title & Edit Button Injected Here -->
+                        </div>
+                        <div id="desk-book-meta" class="desk-meta">Type • Access Level</div>
+                    </div>
+                    
+                    <div id="desk-content-container">
+                        <!-- Pages/Blocks dynamically generated here -->
+                    </div>
+
+                    <div class="mt-24 text-center select-none pointer-events-none">
+                        <div class="w-8 h-8 mx-auto bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTY3ZDVjIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEyIDJ2MjBNMiAxMmgyMCIvPjwvc3ZnPg==')] bg-no-repeat bg-center opacity-30"></div>
+                        <p class="uppercase tracking-widest text-[9px] font-bold font-heading text-[var(--ink)]/40 mt-3">End of Record</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="dm-global-controls" class="hidden">
+        <div class="text-[10px] font-bold uppercase text-center text-[var(--brass)] mb-3 tracking-widest border-b border-[var(--brass-dark)]/40 pb-2 font-heading w-full" id="dm-toolbar-title">Archivist Tools</div>
+        
+        <!-- Library View Tools (Add Books) -->
+        <div id="toolbar-library" class="flex flex-wrap justify-center gap-3 w-full">
+            <button class="arch-btn" onclick="window.addVolume('book')"><i class="fa-solid fa-book mr-1.5"></i> Tome</button>
+            <button class="arch-btn" onclick="window.addVolume('journal')"><i class="fa-solid fa-book-journal-whills mr-1.5"></i> Journal</button>
+            <button class="arch-btn" onclick="window.addVolume('textbook')"><i class="fa-solid fa-book-open mr-1.5"></i> Text Book</button>
+            <button class="arch-btn" onclick="window.addVolume('newspaper')"><i class="fa-solid fa-newspaper mr-1.5"></i> Chronicle</button>
+            <button class="arch-btn" onclick="window.addVolume('manuscript')"><i class="fa-solid fa-scroll mr-1.5"></i> Manuscript</button>
+            <button class="arch-btn" onclick="window.addVolume('parchment')"><i class="fa-solid fa-file-lines mr-1.5"></i> Parchment</button>
+            <button class="arch-btn" onclick="window.addVolume('song')"><i class="fa-solid fa-music mr-1.5"></i> Song</button>
+        </div>
+
+        <!-- Desk View Tools (Add Content to Book) -->
+        <div id="toolbar-desk" class="hidden flex flex-wrap justify-center gap-3 w-full">
+            <button class="arch-btn" onclick="window.addBlock('inner-subheading')"><i class="fa-solid fa-heading mr-1.5"></i> Section Title</button>
+            <button class="arch-btn" onclick="window.addBlock('text')"><i class="fa-solid fa-paragraph mr-1.5"></i> Text Block</button>
+            <button class="arch-btn" onclick="window.addBlock('textbook')"><i class="fa-solid fa-book-open mr-1.5"></i> Scholar Note</button>
+            <button class="arch-btn" onclick="window.addBlock('note')"><i class="fa-solid fa-comment-dots mr-1.5"></i> Marginalia</button>
+            <button class="arch-btn" onclick="window.addBlock('columns')"><i class="fa-solid fa-table-columns mr-1.5"></i> Two Columns</button>
+            <button class="arch-btn" onclick="window.addBlock('table')"><i class="fa-solid fa-table mr-1.5"></i> Table</button>
+            <button class="arch-btn" onclick="window.addBlock('image')"><i class="fa-solid fa-image mr-1.5"></i> Picture</button>
+            <button class="arch-btn" onclick="window.addBlock('divider')"><i class="fa-solid fa-minus mr-1.5"></i> Divider</button>
+        </div>
+    </div>
+
+    <!-- DOSSIER / BIND USER MODAL -->
+    <div id="uid-link-modal" class="modal-overlay hidden">
+        <div class="modal-container !p-0 overflow-hidden !bg-[var(--parchment)]">
+            <div class="bg-[var(--leather-dark)] text-[var(--parchment)] p-4 flex justify-between items-center border-b border-[var(--brass-dark)]">
+                <span class="font-heading uppercase text-xs font-bold tracking-wider">Bind Volume to Scholar</span>
+                <button onclick="window.closeModal('uid-link-modal')" class="text-[var(--brass)] hover:text-white text-lg leading-none">&times;</button>
+            </div>
+            <div class="p-5 text-left">
+                <input type="text" id="user-search" class="w-full bg-[var(--parchment-dark)] border border-[var(--brass-dark)] p-2.5 mb-4 rounded font-serif text-sm focus:outline-none focus:border-[var(--accent)] shadow-inner text-[var(--ink)] placeholder-[var(--ink)]/40" placeholder="Search character name..." oninput="window.filterDMUsers(this.value)">
+                
+                <div id="user-results" class="max-h-60 overflow-y-auto border border-[var(--brass-dark)]/30 rounded bg-[var(--parchment)] mb-1 shadow-inner">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div id="del-modal" class="modal-overlay hidden">
+        <div class="modal-container border border-[var(--ink)]">
+            <h3 class="text-xl font-heading font-bold text-[var(--ink)] uppercase mb-2">Purge Record</h3>
+            <p id="del-modal-text" class="text-sm text-[var(--ink)]/80 mb-6 italic font-serif">This text will be lost to the ages.</p>
+            <div class="flex flex-col gap-2 font-heading">
+                <button id="confirm-del-btn" class="w-full bg-[#8c3535] text-white py-2.5 rounded font-bold uppercase text-xs shadow hover:bg-[#6e2929] transition-colors">Confirm Deletion</button>
+                <button onclick="window.closeModal('del-modal')" class="w-full bg-transparent text-[var(--ink)] border border-[var(--brass-dark)] py-2.5 rounded font-bold uppercase text-xs transition-colors hover:bg-[var(--parchment-dark)]">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- REQUEST LORE MODAL -->
+    <div id="request-modal" class="modal-overlay hidden">
+        <div class="modal-container !p-0 overflow-hidden">
+            <div class="bg-[var(--leather-dark)] text-[var(--parchment)] p-4 flex justify-between items-center border-b border-[var(--brass-dark)]">
+                <span class="font-heading uppercase text-xs font-bold tracking-wider"><i class="fa-solid fa-hand-holding-hand mr-2"></i> Request Lore</span>
+                <button onclick="window.closeModal('request-modal')" class="text-[var(--brass)] hover:text-white text-lg leading-none">&times;</button>
+            </div>
+            <div class="p-5 text-left">
+                <p class="text-xs text-[var(--ink)]/70 mb-4 font-serif italic">Inquire with the Archivist for specific texts, lost journals, or hidden knowledge your character seeks.</p>
+                <textarea id="request-text" class="w-full h-28 bg-[var(--parchment-dark)]/50 border border-[var(--brass-dark)] p-3 rounded font-serif text-sm focus:outline-none focus:border-[var(--accent)] shadow-inner text-[var(--ink)] resize-none" placeholder="e.g. Do you have any records regarding the ancient badger druids?"></textarea>
+                <button onclick="window.submitRequest()" class="arch-btn w-full mt-4 !py-2.5 shadow">Submit Inquiry</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW REQUESTS MODAL (DM ONLY) -->
+    <div id="view-requests-modal" class="modal-overlay hidden">
+        <div class="modal-container !max-w-2xl !p-0 overflow-hidden">
+            <div class="bg-[var(--leather-dark)] text-[var(--parchment)] p-4 flex justify-between items-center border-b border-[var(--brass-dark)]">
+                <span class="font-heading uppercase text-xs font-bold tracking-wider"><i class="fa-solid fa-inbox mr-2"></i> Pending Inquiries</span>
+                <button onclick="window.closeModal('view-requests-modal')" class="text-[var(--brass)] hover:text-white text-lg leading-none">&times;</button>
+            </div>
+            <div class="p-5 text-left bg-[var(--parchment-dark)]/20">
+                <div id="requests-list" class="space-y-4 max-h-[60vh] overflow-y-auto pr-2">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/library.js"></script>
+    <script type="module" src="../../assets/wing.js"></script>
+    <script src="js/navigation.js"></script>
+    <script type="module" src="../../assets/terminology.js"></script>
+    <script type="module" src="../../assets/system-ui.js"></script>
+</body>
+</html>

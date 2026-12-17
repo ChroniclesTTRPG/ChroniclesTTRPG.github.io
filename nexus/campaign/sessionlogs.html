@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data: blob:; media-src * data: blob:; connect-src 'self' https://*.googleapis.com https://*.google.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://*.firebasestorage.app https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script src="../../assets/security.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronicles - Session Logs</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script src="../../assets/tailwind-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+    <link rel="stylesheet" href="../../assets/theme.css">
+    <link rel="stylesheet" href="css/sessionlogs.css">
+    <link rel="icon" type="image/x-icon" href="../../assets/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+    <meta name="theme-color" content="#1a110b">
+    <script src="/assets/pwa.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col items-center">
+
+    <div id="toast" class="toast">Message</div>
+
+    <!-- Initial Loading State -->
+    <div id="initial-loading" class="flex flex-col items-center justify-center h-screen fade-in w-full text-center">
+        <i class="fa-solid fa-compass fa-spin text-6xl text-gold mb-6"></i>
+        <h2 class="font-heading text-2xl text-parchment animate-pulse">Reading the Journals...</h2>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div id="dashboard-screen" class="min-h-screen dashboard-bg p-4 md:p-8 hidden-view w-full">
+        <div class="max-w-6xl mx-auto">
+            <!-- HEADER & NAVIGATION -->
+            <header class="flex flex-col md:flex-row justify-between mb-8 border-b border-gray-700 pb-6 gap-6 relative items-center md:items-start">
+                <div class="absolute -bottom-1.5 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-gray-700 to-transparent opacity-50"></div>
+                
+                <div class="text-center md:text-left w-full md:w-auto">
+                    <h1 id="main-campaign-title" class="text-4xl md:text-5xl text-gold font-bold mb-1 font-heading tracking-tight leading-none drop-shadow-md">Chronicles</h1>
+                    <div class="flex flex-col md:flex-row items-center gap-3 mt-2 justify-center md:justify-start">
+                        <p class="text-gray-500 text-xs uppercase tracking-[0.2em] font-bold font-heading">History & Timekeeping</p>
+                        <div class="bg-black bg-opacity-60 border border-gray-700 px-3 py-1 rounded flex items-center gap-2 shadow-inner">
+                            <span class="w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_5px_#22c55e]"></span>
+                            <span id="user-display-name" class="text-[10px] font-black text-gray-400 uppercase tracking-widest font-heading">Guest</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center md:items-end gap-4 w-full md:w-auto mt-4 md:mt-0">
+                    <div class="flex items-center gap-3">
+                        <button onclick="window.routeTo('archive.html')" class="fantasy-btn-alt px-4 py-1.5 text-xs rounded !border-gold !text-gold hover:!text-white">
+                            <i class="fa-solid fa-book-bookmark mr-2"></i>Return to Archive
+                        </button>
+                        <button onclick="try { window.location.href='../nexus.html' } catch(e) { window.showToast('Redirects disabled in preview.') }" class="fantasy-btn-alt px-4 py-1.5 text-xs rounded !border-gray-600 !text-gray-400 hover:!text-white">
+                            <i class="fa-solid fa-arrow-left mr-2"></i>Nexus
+                        </button>
+                    </div>
+
+                    <nav id="main-nav" class="flex gap-4 md:gap-6 items-center w-full overflow-x-auto scrollbar-hide pb-2 px-2 md:px-0 md:pb-0 justify-start md:justify-end mt-2">
+                        <a href="#" onclick="window.routeTo('characters.html'); return false;" class="nav-link">Party</a>
+                        <a href="#" onclick="window.routeTo('npcs.html'); return false;" class="nav-link">NPCs</a>
+                        <a href="#" onclick="window.routeTo('beasts.html'); return false;" class="nav-link">Bestiary</a>
+                        <a href="#" onclick="window.routeTo('backpack.html'); return false;" class="nav-link">Backpack</a>
+                        <a href="#" onclick="window.routeTo('handbook.html'); return false;" class="nav-link">Handbook</a>
+                        <a href="#" onclick="window.routeTo('graveyard.html'); return false;" class="nav-link">Graveyard</a>
+                    </nav>
+                </div>
+            </header>
+
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-6">
+                <h2 class="chronicle-title"><i class="fa-solid fa-book-journal-whills"></i> Campaign Chronicles <small>The journal of every session played</small></h2>
+                <div id="create-actions-dm" class="flex flex-wrap gap-2 hidden w-full md:w-auto">
+                    <button onclick="window.openNewLogModal()" class="w-full md:w-auto fantasy-btn-alt px-4 py-2.5 rounded text-[10px] font-bold uppercase shadow text-center"><i class="fa-solid fa-pen-nib mr-1"></i> Scribe New Log</button>
+                </div>
+            </div>
+
+            <!-- LOGS GRID -->
+            <div id="logs-sections">
+                <div class="chronicle-timeline" id="grid-logs">
+                    <!-- Logs populated here -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SHEET SCREEN (Reading the Log) -->
+    <div id="sheet-screen" class="hidden-view w-full">
+        <nav class="sticky top-0 z-[60] bg-[#1a110b] p-2 shadow-2xl border-b border-gray-800 font-heading w-full">
+            <div class="max-w-4xl mx-auto flex justify-between items-center text-gray-300 px-4">
+                <button onclick="window.routeTo('archive.html')" class="text-gold hover:text-white font-bold flex items-center gap-2 text-xs uppercase tracking-widest"><span>←</span> Return to Archives</button>
+                <div class="flex items-center gap-4">
+                    <span id="sheet-visibility-badge" class="bg-gray-800 text-gray-400 px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest border border-gray-600">Visibility</span>
+                    <div class="flex items-center gap-2" id="sheet-controls-dm">
+                        <button onclick="window.saveLog(true)" class="fantasy-btn-alt px-4 py-1 rounded text-[10px] font-black uppercase tracking-widest">SYNC</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div id="sheet-container" class="parchment-paper p-10 md:p-16 max-w-4xl">
+            <div id="dm-oversight-panel" class="dm-panel hidden-view mb-10 !bg-[#1d1a15] !border-gold !shadow-none !rounded-none !border-2 relative z-20">
+                <div class="flex justify-between items-center font-heading">
+                    <div class="space-y-3">
+                        <h4 class="text-[10px] font-black uppercase text-gold">Visibility Control</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="window.updateLogVisibility('public')" class="bg-transparent border border-gold text-gold hover:bg-gold hover:text-ink px-4 py-1.5 rounded text-[10px] font-bold uppercase transition-colors">PUBLIC (Players can read)</button>
+                            <button onclick="window.updateLogVisibility('unpublished')" class="bg-gray-800 border border-gray-600 text-gray-300 hover:bg-gray-700 px-4 py-1.5 rounded text-[10px] font-bold uppercase transition-colors">DRAFT (DM Only)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <!-- Header -->
+                <div class="flex flex-col sm:flex-row justify-between items-center sm:items-end border-b-[3px] border-[#7a1b1b] pb-4 mb-6 gap-4 relative z-10">
+                    <h1 class="font-heading text-3xl md:text-4xl font-black text-[#7a1b1b] uppercase tracking-wider">Campaign Chronicles</h1>
+                    <button onclick="window.openNewLogModal()" class="dm-only-view bg-[#8b4513] hover:bg-[#70380f] text-white px-6 py-2.5 rounded-full font-bold uppercase text-[10px] tracking-widest shadow-md transition-colors whitespace-nowrap hidden">+ New Session</button>
+                </div>
+
+                <!-- Session # -->
+                <div class="flex justify-between items-center border-b border-[#e0d7c6] pb-2 mb-8 relative z-10">
+                    <div class="flex items-center gap-3">
+                        <h2 class="font-heading text-4xl md:text-5xl font-black text-[#7a1b1b] uppercase">Session #</h2>
+                        <input type="number" data-key="sessionNum" class="text-4xl md:text-5xl font-black text-[#7a1b1b] font-heading w-24 bg-transparent outline-none border-b-2 border-transparent focus:border-[#c5a059] transition-colors pb-1" placeholder="0">
+                    </div>
+                    <button onclick="window.triggerDeleteModal()" class="dm-only-view border border-[#7a1b1b] text-[#7a1b1b] hover:bg-[#7a1b1b] hover:text-white px-4 py-1.5 rounded text-[10px] font-bold uppercase transition-colors hidden">Delete</button>
+                </div>
+
+                <!-- Meta Fields -->
+                <div class="space-y-3 mb-12 font-serif text-[15px] text-[#2c1e16] relative z-10 font-bold">
+                    <div class="flex items-center gap-2">
+                        <strong class="text-black w-24">Date:</strong> 
+                        <input type="text" data-key="date" id="log-date-input" class="bg-transparent border-b border-dashed border-[#c5a059]/50 focus:border-[#c5a059] outline-none flex-grow font-normal" placeholder="1st of Luminar, 327 SD">
+                        <button onclick="window.openCalendarModal(true)" class="dm-only-view text-gold hover:text-blood transition-colors"><i class="fa-solid fa-calendar"></i></button>
+                    </div>
+                    <div class="flex items-center gap-2"><strong class="text-black w-24">Location:</strong> <input type="text" data-key="location" class="bg-transparent border-b border-dashed border-[#c5a059]/50 focus:border-[#c5a059] outline-none flex-grow font-normal" placeholder="..."></div>
+                    <div class="flex items-start gap-2"><strong class="text-black w-24 mt-1">Summary:</strong> 
+                        <textarea data-key="summary" class="bg-transparent border-b border-dashed border-[#c5a059]/50 focus:border-[#c5a059] outline-none flex-grow resize-y min-h-[40px] pt-1 leading-relaxed font-normal" placeholder="..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Scenes & Beats -->
+                <h3 class="font-heading text-xl font-black text-[#7a1b1b] mb-6 uppercase tracking-widest relative z-10">Scenes & Beats</h3>
+
+                <div class="space-y-8 font-serif text-[15px] text-[#2c1e16] relative z-10">
+                    <div>
+                        <strong class="text-black block mb-2"><span class="beat-number">1.</span> Opening:</strong>
+                        <textarea data-key="sceneOpening" class="w-full bg-transparent border-b border-dashed border-[#c5a059]/50 focus:border-[#c5a059] outline-none resize-y min-h-[60px] leading-relaxed text-[15px]" placeholder="..."></textarea>
+                    </div>
+                    <div>
+                        <strong class="text-black block mb-2"><span class="beat-number">2.</span> Key Goals:</strong>
+                        <textarea data-key="sceneGoals" class="w-full bg-transparent border-b border-dashed border-[#c5a059]/50 focus:border-[#c5a059] outline-none resize-y min-h-[60px] leading-relaxed text-[15px]" placeholder="..."></textarea>
+                    </div>
+                    <div>
+                        <strong class="text-black block mb-2"><span class="beat-number">3.</span> Challenges:</strong>
+                        <textarea data-key="sceneChallenges" class="w-full bg-transparent border-b border-dashed border-[#c5a059]/50 focus:border-[#c5a059] outline-none resize-y min-h-[60px] leading-relaxed text-[15px]" placeholder="..."></textarea>
+                    </div>
+                    <div>
+                        <strong class="text-black block mb-2"><span class="beat-number">4.</span> Secrets:</strong>
+                        <textarea data-key="sceneSecrets" class="w-full bg-transparent border-b border-dashed border-[#c5a059]/50 focus:border-[#c5a059] outline-none resize-y min-h-[60px] leading-relaxed text-[15px]" placeholder="..."></textarea>
+                    </div>
+                    <div>
+                        <strong class="text-black block mb-2"><span class="beat-number">5.</span> Closing:</strong>
+                        <textarea data-key="sceneClosing" class="w-full bg-transparent border-b border-dashed border-[#c5a059]/50 focus:border-[#c5a059] outline-none resize-y min-h-[60px] leading-relaxed text-[15px]" placeholder="..."></textarea>
+                    </div>
+                </div>
+
+                <!-- DM Intel Overlay -->
+                <div id="dm-intel-overlay" class="dm-overlay-box hidden-view relative z-10">
+                    <h4 class="dm-overlay-title">DM Intel Overlay</h4>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <span class="dm-overlay-label">Goals</span>
+                            <textarea data-key="dmGoals" class="dm-overlay-input min-h-[60px]" placeholder="..."></textarea>
+                        </div>
+                        <div>
+                            <span class="dm-overlay-label">Notes</span>
+                            <textarea data-key="dmNotes" class="dm-overlay-input min-h-[100px]" placeholder="..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- CREATE LOG MODAL -->
+    <div id="create-modal" class="modal-overlay hidden z-[1000]">
+        <div class="modal-container">
+            <h3 class="font-heading text-xl font-bold text-blood uppercase mb-6 border-b border-gold pb-2">Scribe New Session</h3>
+            <div class="space-y-4 text-left font-serif mb-8">
+                <div>
+                    <label class="text-[10px] font-bold uppercase text-ink tracking-widest font-heading mb-1 block">Session Number</label>
+                    <input type="number" id="new-log-num" class="w-full bg-[rgba(255,255,255,0.5)] border border-gold rounded p-2 text-ink outline-none focus:border-blood" placeholder="1">
+                </div>
+            </div>
+            <div class="flex gap-2 font-heading">
+                <button onclick="document.getElementById('create-modal').classList.add('hidden')" class="flex-1 text-gray-600 font-bold uppercase text-xs border border-gray-400 rounded py-2 hover:bg-gray-200">Cancel</button>
+                <button onclick="window.executeCreateLog()" class="flex-1 fantasy-btn text-white font-bold uppercase text-xs rounded py-2 shadow">Create Log</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DELETE MODAL -->
+    <div id="delete-modal" class="modal-overlay hidden z-[160]">
+        <div class="modal-container border-2 !border-blood !shadow-[0_0_60px_rgba(127,29,29,0.3)]">
+            <h3 class="text-xl font-heading text-blood font-bold mb-4 uppercase">Erase Session Log</h3>
+            <p class="text-[12px] text-ink mb-8 font-serif leading-relaxed">This action will burn these pages from the archives permanently.</p>
+            <div class="flex flex-col gap-3 font-heading">
+                <button onclick="window.executePermDelete()" class="w-full bg-blood hover:bg-red-800 text-parchment py-3 rounded font-black uppercase text-xs shadow-lg transition-colors">Confirm Erasure</button>
+                <button onclick="document.getElementById('delete-modal').classList.add('hidden')" class="w-full bg-transparent border border-ink text-ink hover:bg-ink hover:text-parchment py-2.5 rounded font-black uppercase text-xs transition-colors">Abort Procedure</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shared Calendar Component Include -->
+    <script src="js/sessionlogs.js" type="module"></script>
+    <script src="js/navigation.js"></script>
+    <script src="../../assets/handbook-nav.js"></script>
+    <script src="../../assets/nav-groups.js"></script>
+    <script type="module" src="../../assets/terminology.js"></script>
+    <script type="module" src="../../assets/system-ui.js"></script>
+</body>
+</html>

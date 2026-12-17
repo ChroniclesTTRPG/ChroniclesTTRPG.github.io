@@ -1,0 +1,224 @@
+<!-- FANTASY CALENDAR MODAL -->
+<div id="aeon-cal-modal" class="aeon-cal-modal hidden">
+    <div class="aeon-cal-container shadow-[0_0_80px_rgba(0,0,0,0.9)]">
+        
+        <div class="border-b border-gold/40 pb-2 mb-6 flex justify-between items-end">
+            <h2 class="text-2xl md:text-3xl font-heading font-black text-blood tracking-widest inline-block border-b-2 border-blood pb-1 relative top-[11px] uppercase">World Calendar</h2>
+            <button onclick="window.closeCalendarModal()" class="text-ink hover:text-blood text-2xl font-black mb-2 transition-colors">✕</button>
+        </div>
+
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 gap-4 border-b border-[rgba(139,90,43,0.3)] pb-6">
+            <div>
+                <div class="text-3xl md:text-4xl font-heading font-black mb-1"><span id="cal-month-display" class="text-blood tracking-wider uppercase">Month</span> <span id="cal-year-display" class="text-ink font-bold">1</span></div>
+                <div class="text-ink text-sm md:text-base font-bold font-serif opacity-80 italic">Year <span id="cal-sub-year">1</span></div>
+            </div>
+            <div class="flex items-center gap-3 md:gap-5 text-[#8b5a2b] text-sm tracking-widest uppercase font-black bg-[rgba(255,255,255,0.4)] p-2 rounded border border-[rgba(139,90,43,0.3)] font-heading shadow-inner">
+                <button onclick="window.changeCalMonth(-1)" class="aeon-btn-icon"><i class="fa-solid fa-chevron-left"></i></button>
+                <button onclick="window.goToCurrentDate()" class="hover:text-blood transition-colors">TODAY</button>
+                <button onclick="window.changeCalMonth(1)" class="aeon-btn-icon"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <div id="cal-days-header" class="aeon-grid">
+            <!-- Days of week populated by JS -->
+        </div>
+        
+        <div id="cal-days-grid" class="aeon-grid mb-6">
+            <!-- Days populated by JS -->
+        </div>
+
+        <div class="flex justify-between items-center text-[10px] text-[#8b5a2b] uppercase tracking-widest font-heading font-bold pt-4 mt-2 border-t border-[rgba(139,90,43,0.3)]">
+            <div id="cal-moons-legend" class="flex gap-3 md:gap-4 flex-wrap">
+                <!-- Moons populated by JS -->
+            </div>
+            <div class="flex gap-3 items-center">
+                <button onclick="window.openCalSettings()" class="hover:text-[#7a1b1b] transition-colors" id="cal-dm-gear"><i class="fa-solid fa-gear mr-1"></i> Forge</button>
+                <button onclick="document.getElementById('cal-lore-modal').classList.remove('hidden')" class="hover:text-[#7a1b1b] transition-colors"><i class="fa-solid fa-book mr-1"></i> Lore</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- CALENDAR DM CONTROLS MODAL (WORLD FORGE) -->
+<div id="cal-settings-modal" class="modal-overlay hidden z-[4000]">
+    <div class="modal-container !max-w-2xl max-h-[90vh] overflow-y-auto scrollbar-hide text-left">
+        <h3 class="font-heading text-xl font-black text-blood uppercase mb-4 border-b border-gold pb-2 sticky top-0 bg-[#f1e5c5] z-10 pt-2">Calendar Forge</h3>
+        
+        <div class="space-y-6">
+            <!-- Quick Set Today -->
+            <div class="bg-[rgba(197,160,89,0.1)] p-4 rounded border border-gold/50">
+                <label class="block text-[10px] font-black text-ink uppercase tracking-widest mb-2 font-heading">Time Control</label>
+                <div class="flex gap-2 font-heading items-center mb-4">
+                    <button onclick="window.changeCalYear(-1)" class="bg-[#1a110b] px-4 py-2 rounded text-gold border border-gold font-bold hover:bg-[#2c1e16] transition-colors">-</button>
+                    <input type="number" id="manual-year-input" class="bg-[rgba(255,255,255,0.5)] border border-gold text-ink font-bold text-center w-full rounded outline-none" readonly>
+                    <button onclick="window.changeCalYear(1)" class="bg-[#1a110b] px-4 py-2 rounded text-gold border border-gold font-bold hover:bg-[#2c1e16] transition-colors">+</button>
+                </div>
+                <button onclick="window.setAsCurrentDate()" class="w-full bg-[rgba(197,160,89,0.2)] hover:bg-[rgba(197,160,89,0.4)] text-ink border border-gold py-2 rounded font-heading font-black uppercase text-xs tracking-wider transition-colors shadow">Set Visible Month & Year as "Current Time"</button>
+            </div>
+
+            <!-- World Structure Configuration -->
+            <div class="border-t border-[rgba(139,90,43,0.3)] pt-4">
+                <h4 class="font-heading font-black text-sm text-ink uppercase mb-3">World Structure Configuration</h4>
+                
+                <div class="mb-4">
+                    <label class="block text-[10px] font-black text-ink uppercase tracking-widest mb-1 font-heading">Months (Comma separated)</label>
+                    <textarea id="forge-months" class="w-full bg-[rgba(255,255,255,0.5)] border border-gold rounded p-2 text-ink text-sm outline-none focus:border-blood font-serif min-h-[60px]" placeholder="Luminar, Terralis, Hydrath..."></textarea>
+                    <p class="text-[10px] text-ink/70 italic mt-1">Note: All months are assumed to have 30 days in this engine.</p>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-[10px] font-black text-ink uppercase tracking-widest mb-1 font-heading">Days of the Week (Comma separated)</label>
+                    <input type="text" id="forge-days" class="w-full bg-[rgba(255,255,255,0.5)] border border-gold rounded p-2 text-ink text-sm outline-none focus:border-blood font-serif" placeholder="Miresen, Veysen, Thalsen...">
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-[10px] font-black text-ink uppercase tracking-widest mb-1 font-heading">Moons (JSON Format)</label>
+                    <textarea id="forge-moons" class="w-full bg-[rgba(255,255,255,0.5)] border border-gold rounded p-2 text-ink text-sm outline-none focus:border-blood font-serif min-h-[80px]" placeholder='[{"name":"Selura", "icon":"🌕", "cycle":30}, ...]'></textarea>
+                    <p class="text-[10px] text-ink/70 italic mt-1">Specify full moon intervals. E.g., cycle 15 means it's full on the 15th and 30th.</p>
+                </div>
+
+                <div class="flex items-center gap-2 mb-4">
+                    <input type="checkbox" id="forge-use-default-holidays" class="accent-blood">
+                    <label for="forge-use-default-holidays" class="text-xs font-bold text-ink uppercase font-heading tracking-wider cursor-pointer">Use Default Aeonfall Holidays</label>
+                </div>
+                
+                <div>
+                    <label class="block text-[10px] font-black text-ink uppercase tracking-widest mb-1 font-heading">Custom Calendar Lore (HTML allowed)</label>
+                    <textarea id="forge-lore" class="w-full bg-[rgba(255,255,255,0.5)] border border-gold rounded p-2 text-ink text-sm outline-none focus:border-blood font-serif min-h-[120px]" placeholder="Lore about your calendar system..."></textarea>
+                </div>
+            </div>
+
+            <!-- Danger Zone (Mass Delete) -->
+            <div class="border-t border-blood/30 pt-4 mt-6">
+                <h4 class="font-heading font-black text-sm text-blood uppercase mb-3"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Danger Zone</h4>
+                <button onclick="window.clearAllCalendarEvents()" class="w-full bg-transparent border border-blood text-blood hover:bg-blood hover:text-white py-2 rounded font-heading font-black uppercase text-xs tracking-wider transition-colors shadow">Erase All Calendar Events</button>
+                <p class="text-[9px] text-blood/80 italic mt-2 text-center font-bold">This will permanently delete all custom events from the timeline.</p>
+            </div>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-[rgba(139,90,43,0.3)] flex justify-between font-heading">
+            <button onclick="document.getElementById('cal-settings-modal').classList.add('hidden')" class="flex-1 text-gray-600 font-bold uppercase text-xs border border-gray-400 rounded py-2 hover:bg-gray-200 transition-colors bg-white/50 mr-2">Cancel</button>
+            <button onclick="window.saveWorldForge()" class="flex-1 fantasy-btn text-white font-bold uppercase text-xs rounded py-2 transition-colors shadow ml-2">Save Forge Settings</button>
+        </div>
+    </div>
+</div>
+
+<!-- DAY DETAILS MODAL -->
+<div id="day-details-modal" class="modal-overlay hidden z-[3500]">
+    <div class="modal-container !max-w-md">
+        <div class="border-b border-gold pb-2 mb-4 flex justify-between items-end">
+            <h3 id="day-details-title" class="font-heading text-xl font-black text-blood uppercase tracking-widest text-left">Day Details</h3>
+            <button onclick="document.getElementById('day-details-modal').classList.add('hidden')" class="text-ink hover:text-blood text-xl font-black transition-colors leading-none">✕</button>
+        </div>
+        
+        <div id="day-details-content" class="text-left font-serif space-y-4 mb-6 min-h-[100px] max-h-[60vh] overflow-y-auto scrollbar-hide">
+            <!-- Holidays and Events populated here -->
+        </div>
+
+        <div class="flex justify-center gap-3 font-heading border-t border-[rgba(139,90,43,0.3)] pt-4">
+            <button onclick="document.getElementById('day-details-modal').classList.add('hidden')" class="flex-1 text-gray-600 font-bold uppercase text-xs border border-gray-400 rounded py-2 hover:bg-gray-200 transition-colors bg-white/50">Close</button>
+            <button id="day-details-dm-btn" onclick="window.openEventManager()" class="hidden flex-1 fantasy-btn text-white font-bold uppercase text-xs rounded py-2 transition-colors shadow">+ Scribe New Event</button>
+        </div>
+    </div>
+</div>
+
+<!-- EVENT MANAGER MODAL -->
+<div id="event-modal" class="modal-overlay hidden z-[4000]">
+    <div class="modal-container !max-w-md">
+        <h3 id="event-manager-title" class="font-heading text-xl font-black text-blood uppercase mb-2 border-b border-gold pb-2">Log Calendar Event</h3>
+        <p id="event-date-display" class="text-[10px] text-ink font-black uppercase tracking-widest mb-4 font-heading italic"></p>
+        
+        <div class="space-y-4 text-left font-serif mb-6 bg-[rgba(197,160,89,0.1)] p-4 rounded border border-gold/50">
+            <div>
+                <input type="text" id="new-event-title" class="w-full bg-[rgba(255,255,255,0.8)] border border-gold rounded p-2 text-ink outline-none focus:border-blood text-sm font-bold" placeholder="Event Title (e.g. Festival, Battle)">
+            </div>
+            <div>
+                <select id="new-event-type" class="w-full bg-[rgba(255,255,255,0.8)] border border-gold rounded p-2 text-ink outline-none focus:border-blood text-xs font-black uppercase font-heading cursor-pointer">
+                    <option value="none">General Event</option>
+                    <option value="belief">Belief/Cultural Holiday</option>
+                    <option value="secular">Secular Holiday</option>
+                    <option value="historical">Historical Milestone</option>
+                </select>
+            </div>
+            <div>
+                <textarea id="new-event-desc" class="w-full bg-[rgba(255,255,255,0.8)] border border-gold rounded p-2 text-ink outline-none focus:border-blood min-h-[80px] resize-y text-sm italic" placeholder="Detailed description..."></textarea>
+            </div>
+            
+            <div class="border-t border-gold/30 pt-3">
+                <label class="block text-[10px] font-black text-ink uppercase tracking-widest mb-1 font-heading">Visibility Control</label>
+                <select id="new-event-vis" class="w-full bg-[rgba(255,255,255,0.8)] border border-gold rounded p-2 text-ink outline-none focus:border-blood text-xs font-black uppercase font-heading cursor-pointer mb-2" onchange="document.getElementById('personal-tie-wrapper').style.display = this.value === 'personal' ? 'block' : 'none'">
+                    <option value="public">Public Knowledge</option>
+                    <option value="secret">DM Secret</option>
+                    <option value="personal">Personal Tie (Specific Player)</option>
+                </select>
+                <div id="personal-tie-wrapper" style="display:none;">
+                    <input type="text" id="new-event-personal-tie" class="w-full bg-[rgba(255,255,255,0.8)] border border-purple-400 rounded p-2 text-ink outline-none focus:border-purple-600 text-xs font-bold" placeholder="Player Username(s)...">
+                    <p class="text-[9px] text-ink/70 italic mt-1 leading-tight">Only players with matching usernames and the DM will see this event.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="existing-events-list" class="mb-6 space-y-2 max-h-32 overflow-y-auto scrollbar-hide text-left border-t border-[rgba(139,90,43,0.3)] pt-4"></div>
+        
+        <div class="flex justify-between gap-3 font-heading">
+            <button onclick="document.getElementById('event-modal').classList.add('hidden'); document.getElementById('event-modal').dataset.eventId = ''; window.selectCalDay(selectedDay);" class="flex-1 text-gray-600 font-bold uppercase text-xs border border-gray-400 rounded py-2 hover:bg-gray-200 transition-colors bg-white/50">Back</button>
+            <button onclick="window.saveCalendarEvent()" class="flex-1 fantasy-btn text-white font-bold uppercase text-xs rounded py-2 transition-colors shadow" id="save-event-btn">Save Event</button>
+        </div>
+    </div>
+</div>
+
+<!-- EVENT EXPANDED MODAL (Torn Paper View) -->
+<div id="event-expanded-modal" class="modal-overlay hidden z-[4500]">
+    <div class="torn-edge max-w-2xl w-full relative">
+        <button onclick="window.closeEventExpanded()" class="absolute top-8 right-8 text-[#7a1b1b] hover:text-red-500 text-2xl font-black z-10 transition-colors bg-white/50 w-8 h-8 rounded-full flex items-center justify-center shadow">✕</button>
+        
+        <div class="torn-edge-inner p-8 md:p-12 relative text-[#2c1e16] text-left min-h-[400px] flex flex-col">
+            <div class="flex justify-between items-start mb-2 border-b-2 border-[rgba(139,90,43,0.3)] pb-2 shrink-0">
+                <div class="flex items-center gap-3 w-full pr-8">
+                    <h2 id="expanded-event-title" class="font-heading text-3xl md:text-4xl font-black text-[#2c1e16]">Event Title</h2>
+                    <button id="expanded-edit-btn" class="text-gold hover:text-blood transition-colors hidden text-xl" title="Edit Log"><i class="fa-solid fa-pen"></i></button>
+                    <button id="expanded-delete-btn" class="text-ink hover:text-blood transition-colors hidden text-xl ml-1" title="Erase Log"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            </div>
+            
+            <div id="expanded-event-type" class="text-[10px] font-black text-blood/80 uppercase tracking-[0.2em] font-heading mb-6 shrink-0">Type</div>
+            
+            <div id="expanded-event-desc" class="font-serif text-sm md:text-base leading-relaxed whitespace-pre-wrap mb-8 flex-grow">
+                Description goes here...
+            </div>
+
+            <!-- Comments Section -->
+            <div class="mt-auto border-t border-[rgba(139,90,43,0.3)] pt-6 shrink-0">
+                <h3 class="font-heading text-lg font-black text-ink uppercase tracking-widest mb-4">Addendums & Notes:</h3>
+                
+                <div id="expanded-comments-list" class="space-y-3 mb-4 max-h-[150px] overflow-y-auto scrollbar-hide">
+                    <!-- Comments populated via JS -->
+                    <div class="text-xs italic text-ink/60">No notes inscribed yet...</div>
+                </div>
+                
+                <div class="flex gap-2">
+                    <input type="text" id="new-comment-input" class="w-full bg-[rgba(255,255,255,0.4)] border border-gold rounded p-2 text-ink outline-none focus:border-blood text-xs font-serif" placeholder="Inscribe a note...">
+                    <button onclick="window.submitEventComment()" class="bg-blood hover:bg-red-800 text-parchment px-4 rounded font-heading font-bold text-[10px] uppercase tracking-widest transition-colors shadow">Post</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- CALENDAR LORE MODAL -->
+<div id="cal-lore-modal" class="modal-overlay hidden z-[5000]">
+    <div class="modal-container !max-w-2xl flex flex-col max-h-[85vh] !p-0 overflow-hidden text-left">
+        <div class="flex justify-between items-center border-b-[3px] border-blood p-6 pb-4 shrink-0 bg-[#f4eee1]">
+            <h3 class="font-heading font-black text-2xl text-blood tracking-widest uppercase">Lore of the Calendar</h3>
+            <button onclick="document.getElementById('cal-lore-modal').classList.add('hidden')" class="text-ink hover:text-blood text-2xl font-black transition-colors leading-none">✕</button>
+        </div>
+        
+        <div id="lore-content-container" class="flex-grow overflow-y-auto p-6 space-y-6 font-serif text-sm leading-relaxed scrollbar-hide text-ink bg-transparent">
+            <!-- Lore populated dynamically -->
+        </div>
+    </div>
+</div>
+<script type="module" src="../../assets/terminology.js"></script>
+<script type="module" src="../../assets/system-ui.js"></script>

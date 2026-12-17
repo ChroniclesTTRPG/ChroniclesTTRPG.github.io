@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data: blob:; media-src * data: blob:; connect-src 'self' https://*.googleapis.com https://*.google.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://*.firebasestorage.app https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script src="../../assets/security.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronicles - Vocations & Paths</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script src="../../assets/tailwind-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link rel="stylesheet" href="../../assets/theme.css">
+    <link rel="stylesheet" href="css/class.css">
+    <link rel="stylesheet" href="../../assets/storybook.css">
+    
+        <link rel="icon" type="image/x-icon" href="../../assets/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+    <meta name="theme-color" content="#1a110b">
+    <script src="/assets/pwa.js" defer></script>
+    <script src="../../assets/deeplink.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col items-center">
+
+    <div id="toast" class="toast">Message</div>
+
+    <div id="initial-loading" class="flex flex-col items-center justify-center h-screen fade-in w-full text-center">
+        <i class="fa-solid fa-compass fa-spin text-6xl text-gold mb-6"></i>
+        <h2 class="font-heading text-2xl text-parchment animate-pulse">Charting the Tomes...</h2>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div id="dashboard-screen" class="min-h-screen p-4 md:p-8 hidden w-full">
+        <div class="max-w-[1400px] mx-auto">
+            <header class="flex flex-col items-center md:items-start md:flex-row justify-between mb-8 border-b border-gray-700 pb-6 gap-6 relative">
+                <div class="absolute -bottom-1.5 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-gray-700 to-transparent opacity-50"></div>
+                
+                <div class="text-center md:text-left w-full md:w-auto">
+                    <h1 id="main-campaign-title" class="text-4xl md:text-5xl text-gold font-bold mb-1 font-heading tracking-tight leading-none drop-shadow-md">Chronicles</h1>
+                    <div class="flex flex-col md:flex-row items-center gap-3 mt-2">
+                        <p class="text-gray-500 text-xs uppercase tracking-[0.2em] font-bold font-heading">Campaign Library</p>
+                        <div class="bg-black bg-opacity-60 border border-gray-700 px-3 py-1 rounded flex items-center gap-2 shadow-inner">
+                            <span class="w-1.5 h-1.5 rounded-full bg-gray-500"></span>
+                            <span id="user-display-name" class="text-[10px] font-black text-gray-400 uppercase tracking-widest font-heading">Guest</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center md:items-end gap-4 w-full md:w-auto mt-4 md:mt-0">
+                    <div class="flex items-center gap-4">
+                        <button onclick="try { window.location.href='../nexus.html' } catch(e) { window.showToast('Redirects disabled in preview.') }" class="fantasy-btn-alt px-4 py-1.5 text-xs rounded !border-gray-600 !text-gray-400 hover:!text-white"><i class="fa-solid fa-arrow-left mr-2"></i>Nexus</button>
+                    </div>
+
+                    <nav id="main-nav" class="flex gap-4 md:gap-6 items-center w-full overflow-x-auto scrollbar-hide pb-2 px-2 md:px-0 md:pb-0 justify-start md:justify-end mt-2">
+                        <a href="#" onclick="window.routeTo('characters.html'); return false;" class="nav-link">Party</a>
+                        <a href="#" onclick="window.routeTo('npcs.html'); return false;" class="nav-link">NPCs</a>
+                        <a href="#" onclick="window.routeTo('beasts.html'); return false;" class="nav-link">Bestiary</a>
+                        <a href="#" onclick="window.routeTo('backpack.html'); return false;" class="nav-link">Backpack</a>
+                        <a href="#" onclick="window.routeTo('handbook.html'); return false;" class="nav-link active">Handbook</a>
+                        <a href="#" onclick="window.routeTo('script_codex.html'); return false;" class="nav-link">Records Codex</a>
+                        <a href="#" onclick="window.routeTo('graveyard.html'); return false;" class="nav-link">Graveyard</a>
+                    </nav>
+                </div>
+            </header>
+
+            <!-- Adjusted layout flexbox to give content pane more width -->
+            <div class="flex flex-col lg:flex-row gap-6 md:gap-10 items-start relative w-full">
+                
+                <!-- SIDEBAR - slightly wider -->
+                <div class="w-full lg:w-72 flex-shrink-0 flex flex-col gap-4 sticky top-4 z-[900]">
+                    <!-- Main Library Navigation -->
+                    <div id="library-nav-wrapper" class="bg-black/60 border border-gray-700 rounded-lg p-4 transition-all">
+                        <h2 class="text-gold font-heading font-bold text-lg mb-4 text-center border-b border-gray-700 pb-2">The Archives</h2>
+                        <nav id="library-nav" class="flex flex-col"></nav>
+                    </div>
+
+                    <!-- Vocation TOC Sidebar -->
+                    <div id="vocation-toc-wrapper" class="hidden bg-[#150f0a] border border-gold/30 rounded shadow-[0_4px_20px_rgba(0,0,0,0.8)] overflow-hidden">
+                        <div class="p-5 border-b border-gold/20 pb-4 bg-gradient-to-b from-[#1a110b] to-[#150f0a]">
+                            <div id="toc-source" class="font-heading text-gold tracking-[0.2em] uppercase text-[10px] font-bold mb-2">Source</div>
+                            <div id="toc-name" class="font-heading text-[#e8e0cd] tracking-widest uppercase text-xl line-clamp-1">VOCATION</div>
+                        </div>
+                        <nav id="vocation-toc-links" class="flex flex-col py-2 max-h-[60vh] overflow-y-auto custom-scrollbar"></nav>
+                    </div>
+                </div>
+
+                <!-- RIGHT AREA - added flex-col to grow properly -->
+                <div class="flex-grow w-full relative min-w-0 flex flex-col">
+                    
+                    <div class="flex justify-between items-end mb-6" id="header-controls">
+                        <h2 id="page-title-display" class="text-3xl md:text-4xl font-heading font-bold text-gray-400 uppercase tracking-widest drop-shadow">Loading Vocations...</h2>
+                        <div id="dm-top-controls" class="hidden flex gap-2">
+                            <button id="add-record-btn" onclick="window.addNewVocation()" class="fantasy-btn px-4 py-2 rounded text-[10px]"><i class="fa-solid fa-plus mr-1"></i> New Entry</button>
+                            <button id="remove-record-btn" onclick="window.togglePurgeMode()" class="fantasy-btn-alt px-4 py-2 rounded text-[10px]">Purge Mode</button>
+                        </div>
+                    </div>
+                    
+                    <!-- MASTER CONTENT PANE - Wider max-width and styling -->
+                    <div class="parchment-paper p-6 md:p-14 min-h-[700px] mb-24 overflow-hidden relative shadow-2xl w-full max-w-[1100px] mx-auto" id="content-pane">
+                        
+                        <!-- VIEW: GRID -->
+                        <div id="view-grid" class="view-section view-active">
+                            <div class="border-b border-gold pb-4 mb-6">
+                                <h3 class="font-heading text-2xl font-bold uppercase text-blood tracking-tight">Vocation Stacks</h3>
+                                <p class="font-serif italic text-xs text-ink mt-1">Dossiers of the known paths</p>
+                            </div>
+                            <div id="vocation-grid" class="grid-container"></div>
+                        </div>
+
+                        <!-- VIEW: DETAILS (Removed relative class) -->
+                        <div id="view-details" class="view-section view-hidden">
+                            <div class="flex flex-col sm:flex-row justify-between items-center sm:items-start mb-6 gap-4 relative z-[2000]">
+                                <button onclick="window.setView('grid')" class="text-[11px] font-heading font-black uppercase tracking-[0.2em] text-ink hover:text-blood transition-colors flex items-center gap-2">
+                                    <i class="fa-solid fa-arrow-left"></i> Return to Directory
+                                </button>
+                                <div id="dm-bottom-controls" class="hidden flex gap-2">
+                                    <button onclick="window.triggerDel()" class="border border-blood text-blood hover:bg-blood hover:text-parchment px-3 py-1.5 rounded font-black uppercase text-[9px] transition-colors">Expunge</button>
+                                </div>
+                            </div>
+                            
+                            <div id="vocation-header-area" class="mb-8 border-b-2 border-gold/40 pb-8"></div>
+                            
+                            <div class="vocation-tab-nav">
+                                <button onclick="window.switchDetailTab('description')" id="tab-btn-description" class="vocation-tab-btn active"><i class="fa-solid fa-scroll"></i> Description</button>
+                                <button onclick="window.switchDetailTab('traits')" id="tab-btn-traits" class="vocation-tab-btn"><i class="fa-solid fa-shield-halved"></i> Traits</button>
+                                <button onclick="window.switchDetailTab('features')" id="tab-btn-features" class="vocation-tab-btn text-gold/70 hover:!text-gold"><i class="fa-solid fa-arrow-up-right-from-square"></i> Features</button>
+                            </div>
+                            
+                            <div id="tab-content-description" class="tab-section active">
+                                <div id="content-intro" class="mb-8 scroll-mt-6"></div>
+                                <div id="additional-lore"></div>
+                                <div id="subclasses-container"></div>
+                                <div id="lineages-container"></div>
+                            </div>
+                            
+                            <div id="tab-content-traits" class="tab-section"></div>
+                        </div>
+
+                        <!-- VIEW: SUBCLASSES DEEP DIVE (Removed relative class) -->
+                        <div id="view-subclasses" class="view-section view-hidden -mx-6 md:-mx-12 -my-6 md:-my-12">
+                            <!-- TOP HERO BANNER (Bleeds to edges) -->
+                            <div id="hero-banner-container" class="w-full relative bg-ink"></div>
+
+                            <!-- Sticky In-Page Navigation -->
+                            <nav id="in-page-nav" class="sticky-ribbon custom-scrollbar hidden"></nav>
+
+                            <div class="p-8 md:p-12 lg:p-16 relative">
+                                <div class="mb-8 relative z-[2000]">
+                                    <button onclick="window.setView('details', window.activeVocId)" class="text-[11px] font-heading font-black uppercase tracking-[0.2em] text-ink hover:text-blood transition-colors flex items-center gap-2">
+                                        <i class="fa-solid fa-arrow-left"></i> Return to Vocation Details
+                                    </button>
+                                </div>
+
+                                <div class="mb-12 relative group/hero" id="hero-text-section"></div>
+                                <div class="book-divider"><i class="fa-solid fa-gem book-divider-icon"></i></div>
+
+                                <!-- DECISION TABLE -->
+                                <div class="mb-16 scroll-mt-24 transition-all duration-300 relative" id="decision-section">
+                                    <div id="dm-decision-toggle-container" class="absolute -top-8 right-0 hidden z-20"></div>
+                                    <div class="text-center mb-8">
+                                        <h2 class="font-heading text-3xl font-black text-ink mb-2 dm-editable" contenteditable="false" id="decision-title" oninput="window.dbUp(window.activeVocId, 'decisionTitle', this.innerText)">Which Subclass is Right for You?</h2>
+                                        <div class="font-serif text-sm text-ink opacity-80 dm-editable max-w-2xl mx-auto" contenteditable="false" id="guide-intro" oninput="window.dbUp(window.activeVocId, 'subclassGuideDecisionIntro', this.innerText)"></div>
+                                    </div>
+                                    <div class="overflow-x-auto mb-10">
+                                        <table class="w-full text-left border-collapse font-serif text-[13px] border-y-2 border-gold">
+                                            <thead>
+                                                <tr>
+                                                    <th class="py-3 px-4 text-blood font-heading text-[10px] tracking-widest border-b border-gold bg-gold/10">If you want...</th>
+                                                    <th class="py-3 px-4 text-blood font-heading text-[10px] tracking-widest border-b border-gold bg-gold/10">Pick</th>
+                                                    <th class="py-3 px-4 border-b border-gold bg-gold/10 w-16 text-center">
+                                                        <button id="btn-add-decision" onclick="window.addDecisionRow()" class="hidden text-blood hover:text-red-700 transition-colors"><i class="fa-solid fa-plus"></i></button>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="decision-table-body"></tbody>
+                                        </table>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="decision-cards-container"></div>
+                                </div>
+
+                                <div class="book-divider" id="compare-divider-1"><i class="fa-solid fa-gem book-divider-icon"></i><i class="fa-solid fa-gem book-divider-icon"></i></div>
+
+                                <!-- SUBCLASS ITERATIONS -->
+                                <div id="subclasses-deep-dives" class="mb-10"></div>
+                                
+                                <div id="dm-add-subclass-container" class="hidden flex justify-center mb-16">
+                                    <button onclick="window.addSubclassBlock()" class="fantasy-btn px-6 py-2 rounded text-[11px] shadow-lg flex items-center gap-2"><i class="fa-solid fa-plus"></i> Create New Path Archive</button>
+                                </div>
+
+                                <div class="book-divider" id="compare-divider-2"><i class="fa-solid fa-gem book-divider-icon"></i></div>
+
+                                <!-- COMPARE TABLE -->
+                                <div class="mb-8 scroll-mt-24 transition-all duration-300 relative" id="compare-section">
+                                    <div id="dm-compare-toggle-container" class="absolute -top-8 right-0 hidden z-20"></div>
+                                    <div class="text-center mb-8">
+                                        <h2 class="font-heading text-2xl font-black text-ink mb-2 dm-editable" contenteditable="false" id="compare-title" oninput="window.dbUp(window.activeVocId, 'compareTitle', this.innerText)">Compare All Subclasses</h2>
+                                        <p class="font-serif text-sm text-ink/70 italic dm-editable" contenteditable="false" id="compare-desc" oninput="window.dbUp(window.activeVocId, 'compareDesc', this.innerText)">Same chassis, different mechanics.</p>
+                                    </div>
+                                    <div class="overflow-x-auto custom-scrollbar pb-4 bg-white/10 rounded">
+                                        <table class="compare-table min-w-[800px]" id="compare-table"></table>
+                                    </div>
+                                    <div id="dm-compare-controls" class="hidden flex justify-center mt-4 pt-4 gap-4">
+                                        <button onclick="window.addCompareRow()" class="fantasy-btn-alt px-4 py-1.5 rounded text-[10px]">+ Add Trait Row</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <div id="lightbox" class="fixed inset-0 z-[9999] bg-black/95 hidden flex-col items-center justify-center p-4 opacity-0 transition-opacity duration-300" onclick="window.closeLightbox()">
+        <button class="absolute top-6 right-8 text-gray-400 text-4xl hover:text-gold z-[10001] transition-colors drop-shadow-lg">&times;</button>
+        <div id="lightbox-content" class="relative max-w-[95vw] max-h-[95vh] w-full h-full flex items-center justify-center pointer-events-none"></div>
+    </div>
+
+    <div id="del-modal" class="modal-overlay hidden">
+        <div class="parchment-paper p-8 max-w-sm w-full text-center border-2 border-blood shadow-2xl">
+            <h3 class="font-heading font-black text-2xl text-blood uppercase tracking-widest mb-2">Purge Record</h3>
+            <p class="font-serif italic text-ink mb-6 text-sm">By order of the archivist, this subject will be permanently shredded.</p>
+            <div class="flex flex-col gap-3 font-heading">
+                <button id="confirm-del-btn" class="w-full bg-blood text-parchment py-3 rounded border border-gold font-bold uppercase text-xs shadow transition-colors hover:bg-red-800">Confirm Shred</button>
+                <button onclick="document.getElementById('del-modal').classList.add('hidden')" class="w-full bg-transparent text-ink border border-ink py-3 rounded font-bold uppercase text-xs transition-colors hover:bg-ink hover:text-parchment">Abort Procedure</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="campaign-settings-modal" class="modal-overlay hidden z-[970]">
+        <!-- Campaign settings code exactly as it was in sub-vocations -->
+        <div class="modal-container bg-[#f1e5c5] border-2 border-[#c5a059] rounded w-full max-w-2xl max-h-[90vh] overflow-y-auto scrollbar-hide p-8 relative text-[#2c1e16]">
+            <h2 class="font-heading text-2xl font-black text-blood uppercase tracking-widest mb-2 border-b-2 border-gold pb-2 text-center">Campaign Terminology</h2>
+            <div class="space-y-6 mt-4">
+                <div>
+                    <h3 class="font-heading text-sm font-bold text-ink uppercase mb-3 border-b border-gray-300 pb-1">Core Classifications</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><label class="tiny-label text-ink">Vocations / Classes</label><input type="text" id="term-nav_vocations" class="form-input !bg-black/30 !text-ink !border-gold focus:!border-blood" placeholder="Vocations"></div>
+                        <div><label class="tiny-label text-ink">Sub-Vocations</label><input type="text" id="term-nav_subvocations" class="form-input !bg-black/30 !text-ink !border-gold focus:!border-blood" placeholder="Paths"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-end gap-4 font-heading mt-8 pt-4 border-t border-gold">
+                <button onclick="window.closeCampaignSettings()" class="text-xs font-bold text-gray-600 uppercase tracking-widest hover:text-ink px-4">Cancel</button>
+                <button onclick="window.saveCampaignSettings()" class="fantasy-btn px-6 py-2 rounded text-xs shadow-lg">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/class.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="../../assets/handbook-nav.js"></script>
+    <script src="../../assets/nav-groups.js"></script>
+    <script type="module" src="../../assets/storybook.js"></script>
+    <script type="module" src="../../assets/terminology.js"></script>
+    <script type="module" src="../../assets/system-ui.js"></script>
+</body>
+</html>

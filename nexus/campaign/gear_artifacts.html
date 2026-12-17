@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data: blob:; media-src * data: blob:; connect-src 'self' https://*.googleapis.com https://*.google.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://*.firebasestorage.app https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script src="../../assets/security.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronicles - Gear & Artifacts</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script src="../../assets/tailwind-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link rel="stylesheet" href="../../assets/theme.css">
+    <link rel="stylesheet" href="css/gears.css">
+    <link rel="icon" type="image/x-icon" href="../../assets/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+    <meta name="theme-color" content="#1a110b">
+    <script src="/assets/pwa.js" defer></script>
+    <script src="../../assets/deeplink.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col items-center antialiased selection:bg-gold selection:text-ink">
+
+    <div id="toast" class="toast">Message</div>
+
+    <!-- Initial Loading State -->
+    <div id="initial-loading" class="flex flex-col items-center justify-center h-screen fade-in w-full text-center">
+        <i class="fa-solid fa-compass fa-spin text-6xl text-gold mb-6 opacity-80"></i>
+        <h2 class="font-heading text-2xl text-parchment animate-pulse tracking-widest">Unlocking the Vaults...</h2>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div id="dashboard-screen" class="min-h-screen p-4 md:p-8 hidden w-full relative z-10">
+        <div class="max-w-[1400px] mx-auto">
+            
+            <!-- HEADER & NAVIGATION -->
+            <header class="flex flex-col items-center md:items-start md:flex-row justify-between mb-8 border-b border-gray-700 pb-6 gap-6 relative">
+                <div class="absolute -bottom-1.5 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-gray-700 to-transparent opacity-50"></div>
+                
+                <div class="text-center md:text-left w-full md:w-auto">
+                    <h1 id="main-campaign-title" class="text-4xl md:text-5xl text-gold font-bold mb-1 font-heading tracking-tight leading-none drop-shadow-md">Chronicles</h1>
+                    <div class="flex flex-col md:flex-row items-center gap-3 mt-2">
+                        <p class="text-gold/80 text-xs uppercase tracking-[0.2em] font-bold font-heading drop-shadow">Gear & Artifacts</p>
+                        <div class="bg-black/60 border border-gray-700 px-3 py-1 rounded flex items-center gap-2 shadow-inner">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]"></span>
+                            <span id="user-display-name" class="text-[10px] font-black text-gray-400 uppercase tracking-widest font-heading">Guest</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center md:items-end gap-4 w-full md:w-auto mt-4 md:mt-0">
+                    <div class="flex items-center gap-4">
+                        <button onclick="try { window.location.href='../nexus.html' } catch(e) { window.showToast('Redirects disabled in preview.') }" class="fantasy-btn-alt px-4 py-1.5 text-xs rounded !border-gray-600 !text-gray-400 hover:!text-white"><i class="fa-solid fa-arrow-left mr-2"></i>Nexus</button>
+                    </div>
+
+                    <nav id="main-nav" class="flex gap-4 md:gap-6 items-center w-full pb-2 px-2 md:px-0 md:pb-0 justify-start md:justify-end mt-2 relative z-50">
+    <a href="#" onclick="window.routeTo('characters.html'); return false;" class="nav-link">Party</a>
+    <a href="#" onclick="window.routeTo('npcs.html'); return false;" class="nav-link">NPCs</a>
+    <a href="#" onclick="window.routeTo('beasts.html'); return false;" class="nav-link">Bestiary</a>
+    <a href="#" onclick="window.routeTo('backpack.html'); return false;" class="nav-link">Backpack</a>
+    
+    <!-- HANDBOOK WITH DROPDOWN MENU -->
+    <div class="nav-dropdown-container relative" id="handbook-dropdown-container">
+    <button type="button" onclick="window.toggleHandbookMenu(event)" class="nav-link flex items-center gap-1.5 py-1 outline-none">
+        Handbook <i class="fa-solid fa-chevron-down text-[9px] opacity-70"></i>
+    </button>
+    <div id="handbook-dropdown-menu" class="nav-dropdown-menu">
+        <a href="#" onclick="window.routeTo('handbook.html'); return false;" class="dropdown-item">
+            <i class="fa-solid fa-book w-5 text-gold"></i> <span id="nav-term-handbook">Introduction</span>
+        </a>
+        <a href="#" onclick="window.routeTo('gear_artifacts.html'); return false;" class="dropdown-item">
+            <i class="fa-solid fa-shield-halved w-5 text-gold"></i> <span id="nav-term-artifacts">Artifacts</span>
+        </a>
+        <a href="#" onclick="window.routeTo('archive.html'); return false;" class="dropdown-item">
+            <i class="fa-solid fa-vault w-5 text-gold"></i> <span id="nav-term-archive">Library</span>
+        </a>
+        <a href="#" onclick="window.routeTo('lineages.html'); return false;" class="dropdown-item">
+            <i class="fa-solid fa-dna w-5 text-gold"></i> <span id="nav-term-lineages">Lineages</span>
+        </a>
+        <a href="#" onclick="window.routeTo('backgrounds.html'); return false;" class="dropdown-item">
+            <i class="fa-solid fa-scroll w-5 text-gold"></i> <span id="nav-term-backgrounds">Backgrounds</span>
+        </a>
+        <a href="#" onclick="window.routeTo('vocations.html'); return false;" class="dropdown-item">
+            <i class="fa-solid fa-user-ninja w-5 text-gold"></i> <span id="nav-term-vocations">Vocations</span>
+        </a>
+        <a href="#" onclick="window.routeTo('landmarks.html'); return false;" class="dropdown-item">
+            <i class="fa-solid fa-map-location-dot w-5 text-gold"></i> <span id="nav-term-landmarks">Landmarks</span>
+        </a>
+        <a href="#" onclick="window.routeTo('script_codex.html'); return false;" class="dropdown-item border-t border-gold/20 pt-2 mt-1">
+            <i class="fa-solid fa-wand-magic-sparkles w-5 text-gold"></i> <span id="nav-term-script_codex">Script Codex</span>
+        </a>
+    </div>
+</div>
+    
+    <a href="#" onclick="window.routeTo('graveyard.html'); return false;" class="nav-link">Graveyard</a>
+</nav>
+                </div>
+            </header>
+
+            <!-- TABS & ACTIONS ROW -->
+            <div class="bg-black/60 border border-gray-700 rounded-lg p-4 mb-8 shadow-2xl relative z-10 flex flex-col gap-6">
+                
+                <div class="flex flex-col lg:flex-row justify-between items-center gap-6">
+                    <!-- Main Visibility Filters -->
+                    <!-- Inside <div class="flex flex-col lg:flex-row justify-between items-center gap-6"> -->
+<div class="flex items-center gap-3 bg-black/50 p-1.5 rounded-lg border border-gray-700 shadow-inner">
+    <button onclick="window.setFilter('public')" class="filter-tab active flex items-center justify-center w-40" id="tab-public">
+        <i class="fa-solid fa-book-open mr-2 text-blue-400/80"></i> Public Codex
+    </button>
+    <button onclick="window.setFilter('private')" class="filter-tab flex items-center justify-center w-40" id="tab-private">
+        <i class="fa-solid fa-lock mr-2 text-purple-400/80"></i> Personal Cache
+    </button>
+    <!-- CURRENCY INFO BUTTON -->
+    <button onclick="window.toggleCurrencyModal()" class="w-9 h-9 rounded-lg bg-black/60 border border-gold/40 hover:border-gold text-gold hover:text-white flex items-center justify-center transition-all shadow-md group" title="Aeonfall Currency Guide">
+        <i class="fa-solid fa-circle-info text-base group-hover:scale-110 transition-transform"></i>
+    </button>
+</div>
+
+                    <div class="flex-grow flex justify-center">
+                        <h2 id="view-title" class="font-heading text-2xl md:text-3xl font-black text-gold uppercase tracking-[0.2em] drop-shadow-lg text-center hidden lg:block">Public Codex</h2>
+                    </div>
+
+                    <div class="flex items-center">
+                        <button id="add-item-btn" onclick="window.openItemModal()" class="hidden fantasy-btn px-6 py-2 rounded text-xs shadow-xl"><i class="fa-solid fa-hammer mr-2"></i> Forge Artifact</button>
+                    </div>
+                </div>
+
+                <!-- TYPE CATEGORY FILTERS -->
+                <div class="flex flex-wrap gap-2 justify-center border-t border-gray-700/60 pt-4" id="type-tabs-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- MASONRY GRID -->
+            <div id="items-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch pb-12">
+                <!-- Cards populate here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW ITEM MODAL -->
+    <div id="item-view-modal" class="modal-overlay hidden" onclick="if(event.target===this) window.closeItemViewModal()">
+        <div class="parchment-paper w-full max-w-3xl max-h-[90vh] overflow-y-auto scrollbar-hide relative p-8 md:p-12 border-2 border-gold shadow-2xl z-[200001] rounded-sm">
+            <button onclick="window.closeItemViewModal()" class="absolute top-4 right-4 text-2xl text-ink/50 hover:text-blood transition-colors bg-black/5 hover:bg-black/10 rounded-full w-10 h-10 flex items-center justify-center border border-gold/30 z-50"><i class="fa-solid fa-times"></i></button>
+            
+            <div class="border-b-2 border-gold/50 pb-4 mb-6 text-center mt-4">
+                <h2 id="view-item-name" class="font-heading text-3xl md:text-5xl font-black text-ink uppercase tracking-widest drop-shadow-sm mb-3">Item Name</h2>
+                <div class="flex items-center justify-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] font-heading">
+                    <span id="view-item-type" class="text-ink/80 bg-black/5 border border-ink/10 px-3 py-1 rounded shadow-inner">Type</span>
+                    <span class="text-gold/60">•</span>
+                    <span id="view-item-rarity" class="font-black drop-shadow-sm px-2 py-1">Rarity</span>
+                </div>
+            </div>
+
+            <div class="flex justify-center mb-8 w-full" id="view-item-image-container">
+                <!-- Image -->
+            </div>
+
+            <div class="flex justify-center gap-8 mb-8 p-4 bg-gradient-to-r from-transparent via-[rgba(139,90,43,0.1)] to-transparent border-y border-gold/30 text-sm font-serif">
+                <div class="text-center"><b class="block text-blood font-heading uppercase text-[10px] mb-1 tracking-widest">Weight</b><span id="view-item-weight" class="text-ink font-bold text-lg">--</span></div>
+                <div class="w-px bg-gold/30"></div>
+                <div class="text-center"><b class="block text-blood font-heading uppercase text-[10px] mb-1 tracking-widest">Base Value</b><span id="view-item-value" class="text-blood font-black tracking-wider text-lg">--</span></div>
+            </div>
+
+            <div id="view-item-properties-container" class="hidden mb-8 bg-gradient-to-r from-[rgba(139,37,37,0.05)] to-transparent p-4 rounded-r border-l-4 border-blood">
+                <b class="block text-blood font-heading uppercase text-[10px] mb-2 tracking-widest">Properties</b>
+                <p id="view-item-properties" class="italic text-blood/90 font-bold font-serif text-sm"></p>
+            </div>
+
+            <div id="view-item-desc" class="font-serif text-sm md:text-base text-ink/90 leading-relaxed whitespace-pre-wrap mb-6 first-letter:text-5xl first-letter:font-heading first-letter:font-black first-letter:text-blood first-letter:float-left first-letter:mr-3 first-letter:mt-1">
+                Description goes here...
+            </div>
+
+            <div id="view-item-codex-container" class="hidden mt-8 border-t border-gold/30 pt-6">
+                 <button onclick="window.routeTo('script_codex.html')" class="w-full bg-ink hover:bg-black text-parchment border border-gold py-3.5 rounded text-xs font-black uppercase tracking-widest transition-all hover:shadow-[0_0_15px_rgba(197,160,89,0.4)]"><i class="fa-solid fa-scroll mr-2"></i> Consult Script Codex</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FORGE / EDIT ITEM MODAL -->
+    <div id="item-modal" class="modal-overlay hidden z-[950]">
+        <div class="parchment-paper p-6 md:p-8 w-full max-w-2xl overflow-y-auto max-h-[90vh] scrollbar-hide border-2 border-gold rounded-sm">
+            <h3 id="item-modal-title" class="font-heading text-2xl font-black text-blood uppercase mb-6 border-b border-blood/30 pb-3 text-center tracking-widest">Forge Artifact</h3>
+            
+            <input type="hidden" id="item-id">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+                <div>
+                    <label class="block text-[10px] font-bold text-ink/70 uppercase tracking-widest font-heading mb-1.5">Name</label>
+                    <input type="text" id="item-name" class="w-full bg-white/40 border border-gold/60 rounded p-2.5 text-ink text-sm outline-none focus:border-blood focus:bg-white/60 focus:ring-1 focus:ring-blood transition-all font-bold shadow-inner" placeholder="E.g. Blade of Aeons">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-ink/70 uppercase tracking-widest font-heading mb-1.5">Category / Type</label>
+                    <select id="item-type" class="w-full bg-white/40 border border-gold/60 rounded p-2.5 text-ink text-sm outline-none focus:border-blood font-bold shadow-inner cursor-pointer">
+                        <option value="Weapon">Weapon</option>
+                        <option value="Armor">Armor</option>
+                        <option value="Material Component">Material Component</option>
+                        <option value="Adventuring Gear">Adventuring Gear</option>
+                        <option value="Transportation">Transportation</option>
+                        <option value="Artifact">Artifact</option>
+                        <option value="Consumable">Recipe & Consumable</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-ink/70 uppercase tracking-widest font-heading mb-1.5">Rarity</label>
+                    <select id="item-rarity" class="w-full bg-white/40 border border-gold/60 rounded p-2.5 text-ink text-sm outline-none focus:border-blood font-bold shadow-inner cursor-pointer">
+                        <option value="Common" class="text-gray-600">Common</option>
+                        <option value="Uncommon" class="text-green-600">Uncommon</option>
+                        <option value="Rare" class="text-blue-600">Rare</option>
+                        <option value="Epic" class="text-purple-600">Epic</option>
+                        <option value="Legendary" class="text-orange-500">Legendary</option>
+                        <option value="Mythic" class="text-red-600">Mythic</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-ink/70 uppercase tracking-widest font-heading mb-1.5">Weight</label>
+                    <input type="text" id="item-weight" class="w-full bg-white/40 border border-gold/60 rounded p-2.5 text-ink text-sm outline-none focus:border-blood shadow-inner focus:bg-white/60" placeholder="E.g. 3 lbs">
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-[rgba(139,90,43,0.1)] to-[rgba(139,90,43,0.02)] p-5 rounded border border-gold/40 mb-5 shadow-inner">
+                <label class="block text-[10px] font-bold text-ink/70 uppercase tracking-widest font-heading mb-3 text-center">Base Value (Pricing)</label>
+                <div class="grid grid-cols-4 gap-3">
+                    <div class="text-center"><input type="number" id="price-vt" class="w-full text-center bg-white/50 border border-gold/50 rounded p-2 font-bold text-ink focus:border-blood outline-none shadow-inner" placeholder="0"><label class="text-[9px] font-bold font-heading text-blood uppercase mt-1 block tracking-wider">Volt</label></div>
+                    <div class="text-center"><input type="number" id="price-byt" class="w-full text-center bg-white/50 border border-gold/50 rounded p-2 font-bold text-ink focus:border-blood outline-none shadow-inner" placeholder="0"><label class="text-[9px] font-bold font-heading text-blood uppercase mt-1 block tracking-wider">Byte</label></div>
+                    <div class="text-center"><input type="number" id="price-cr" class="w-full text-center bg-white/50 border border-gold/50 rounded p-2 font-bold text-ink focus:border-blood outline-none shadow-inner" placeholder="0"><label class="text-[9px] font-bold font-heading text-blood uppercase mt-1 block tracking-wider">Circuit</label></div>
+                    <div class="text-center"><input type="number" id="price-sc" class="w-full text-center bg-white/50 border border-gold/50 rounded p-2 font-bold text-ink focus:border-blood outline-none shadow-inner" placeholder="0"><label class="text-[9px] font-bold font-heading text-blood uppercase mt-1 block tracking-wider">Scrap</label></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5 bg-[rgba(139,90,43,0.05)] p-4 rounded border border-gold/30">
+                <div>
+                    <label class="block text-[10px] font-bold text-ink/70 uppercase tracking-widest font-heading mb-1.5">Visibility</label>
+                    <select id="item-visibility" class="w-full bg-white/40 border border-gold/60 rounded p-2.5 text-ink text-sm outline-none focus:border-blood shadow-inner">
+                        <option value="public">Public Codex</option>
+                        <option value="private">Private (Linked to Player)</option>
+                    </select>
+                </div>
+                <div id="private-link-container" class="hidden">
+                    <label class="block text-[10px] font-bold text-purple-800 uppercase tracking-widest font-heading mb-1.5">Link to Player Username</label>
+                    <input type="text" id="item-linked-user" class="w-full bg-purple-50 border border-purple-300 rounded p-2.5 text-ink text-sm outline-none focus:border-purple-600 shadow-inner" placeholder="Exact username...">
+                </div>
+            </div>
+
+            <div class="mb-5">
+                <label class="block text-[10px] font-bold text-ink/70 uppercase tracking-widest font-heading mb-1.5">Asset URL (Image Link)</label>
+                <input type="text" id="item-artUrl" class="w-full bg-white/40 border border-gold/60 rounded p-2.5 text-ink text-xs outline-none focus:border-blood italic font-serif shadow-inner focus:bg-white/60" placeholder="https://i.postimg.cc/... (Optional)">
+            </div>
+
+            <div class="mb-5">
+                <label class="block text-[10px] font-bold text-ink/70 uppercase tracking-widest font-heading mb-1.5">Properties (Mechanics)</label>
+                <textarea id="item-properties" class="w-full bg-white/40 border border-gold/60 rounded p-2.5 text-ink text-sm outline-none focus:border-blood min-h-[60px] font-serif italic shadow-inner focus:bg-white/60" placeholder="Finesse, Light, Requires Attunement..."></textarea>
+            </div>
+
+            <div class="mb-8">
+                <label class="block text-[10px] font-bold text-ink/70 uppercase tracking-widest font-heading mb-1.5">Lore / Description</label>
+                <textarea id="item-desc" class="w-full bg-white/40 border border-gold/60 rounded p-2.5 text-ink text-sm outline-none focus:border-blood min-h-[120px] font-serif leading-relaxed shadow-inner focus:bg-white/60" placeholder="History and physical description..."></textarea>
+            </div>
+
+            <div class="flex gap-4 font-heading">
+                <button onclick="document.getElementById('item-modal').classList.add('hidden')" class="flex-1 text-ink/60 font-bold uppercase text-[10px] tracking-widest border border-ink/30 rounded py-3.5 hover:bg-black/5 hover:text-ink transition-colors">Cancel</button>
+                <button onclick="window.saveItem()" class="flex-1 bg-blood text-parchment font-bold uppercase text-[10px] tracking-widest rounded py-3.5 hover:bg-red-800 shadow-lg transition-colors border border-blood/80">Forge Artifact</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PURGE MODAL -->
+    <div id="del-modal" class="modal-overlay hidden z-[1000]">
+        <div class="parchment-paper p-8 max-w-sm w-full text-center border-2 !border-blood shadow-2xl rounded-sm">
+            <h3 class="font-heading font-black text-2xl text-blood uppercase tracking-widest mb-3">Disenchant Item</h3>
+            <p class="font-serif italic text-ink/80 mb-8 text-sm leading-relaxed">This artifact will be permanently destroyed and removed from all records.</p>
+            <div class="flex flex-col gap-3 font-heading">
+                <button id="confirm-del-btn" onclick="window.executeDelete()" class="w-full bg-blood text-parchment py-3 rounded border border-gold font-bold uppercase text-xs tracking-widest shadow-lg transition-colors hover:bg-red-800">Confirm Erasure</button>
+                <button onclick="document.getElementById('del-modal').classList.add('hidden')" class="w-full bg-transparent text-ink/70 border border-ink/30 py-3 rounded font-bold uppercase text-xs tracking-widest transition-colors hover:bg-ink hover:text-parchment">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX FOR MEDIA -->
+<div id="lightbox" class="fixed inset-0 z-[300000] bg-black/95 hidden flex-col items-center justify-center p-4 opacity-0 transition-opacity duration-300 backdrop-blur-sm" onclick="window.closeLightbox()">
+    <button class="absolute top-6 right-8 text-white/50 text-4xl hover:text-gold z-[300001] transition-colors drop-shadow-lg">&times;</button>
+    <div id="lightbox-content" class="relative max-w-[95vw] max-h-[95vh] w-full h-full flex items-center justify-center pointer-events-none"></div>
+</div>
+
+    <!-- CURRENCY INFORMATION MODAL -->
+<div id="currency-modal" class="modal-overlay hidden z-[200000]" onclick="if(event.target===this) window.toggleCurrencyModal()">
+    <div class="parchment-paper w-full max-w-2xl max-h-[90vh] overflow-y-auto scrollbar-hide relative p-6 md:p-8 border-2 border-gold shadow-2xl rounded-sm">
+        <button onclick="window.toggleCurrencyModal()" class="absolute top-4 right-4 text-2xl text-ink/50 hover:text-blood transition-colors bg-black/5 hover:bg-black/10 rounded-full w-10 h-10 flex items-center justify-center border border-gold/30 z-50">
+            <i class="fa-solid fa-times"></i>
+        </button>
+
+        <div class="border-b-2 border-gold/50 pb-3 mb-6 text-center">
+            <h2 class="font-heading text-2xl md:text-3xl font-black text-ink uppercase tracking-widest drop-shadow-sm">Aeonfall Currency</h2>
+            <p class="text-xs font-serif italic text-ink/70 mt-1">Surviving traditions of an ancient civilization</p>
+        </div>
+
+        <!-- Exchange Rate Conversion Summary -->
+        <div class="bg-black/5 border border-gold/30 rounded p-4 mb-6 font-heading text-xs font-bold text-center flex flex-wrap justify-around gap-2 text-ink">
+            <div><span class="text-amber-800">10 SCRAP</span> = 1 CIRCUIT</div>
+            <div class="text-gold/60">•</div>
+            <div><span class="text-gray-500">10 CIRCUIT</span> = 1 BYTE</div>
+            <div class="text-gold/60">•</div>
+            <div><span class="text-amber-500">10 BYTE</span> = 1 VOLT</div>
+            <div class="text-gold/60">•</div>
+            <div><span class="text-cyan-700">1 VOLT</span> = 1,000 SCRAP</div>
+        </div>
+
+        <!-- Denominations Grid -->
+        <div class="space-y-4 font-serif text-sm">
+            <!-- SCRAP -->
+            <div class="p-3.5 bg-amber-900/10 border-l-4 border-amber-800 rounded-r flex flex-col md:flex-row justify-between gap-2">
+                <div>
+                    <div class="font-heading font-black text-amber-900 text-sm tracking-wider uppercase">SCRAP <span class="text-[10px] font-normal text-ink/70">(Copper • 1 SC)</span></div>
+                    <p class="text-xs text-ink/80 italic mt-0.5">“Endure. Adapt. Continue.”</p>
+                </div>
+                <div class="text-xs text-ink/70 md:text-right max-w-xs">
+                    Ordinary travelers, scavengers, and daily survival in struggling settlements.
+                </div>
+            </div>
+
+            <!-- CIRCUIT -->
+            <div class="p-3.5 bg-slate-400/10 border-l-4 border-slate-500 rounded-r flex flex-col md:flex-row justify-between gap-2">
+                <div>
+                    <div class="font-heading font-black text-slate-700 text-sm tracking-wider uppercase">CIRCUIT <span class="text-[10px] font-normal text-ink/70">(Silver • 10 SC)</span></div>
+                    <p class="text-xs text-ink/80 italic mt-0.5">“Order Sustains the Whole.”</p>
+                </div>
+                <div class="text-xs text-ink/70 md:text-right max-w-xs">
+                    Trade between established communities, skilled labor, and cooperative work.
+                </div>
+            </div>
+
+            <!-- BYTE -->
+            <div class="p-3.5 bg-amber-500/10 border-l-4 border-amber-500 rounded-r flex flex-col md:flex-row justify-between gap-2">
+                <div>
+                    <div class="font-heading font-black text-amber-700 text-sm tracking-wider uppercase">BYTE <span class="text-[10px] font-normal text-ink/70">(Gold • 100 SC)</span></div>
+                    <p class="text-xs text-ink/80 italic mt-0.5">“From Effort, Worth.”</p>
+                </div>
+                <div class="text-xs text-ink/70 md:text-right max-w-xs">
+                    Wealth accumulated through craftsmanship, high-tier trading, and notable achievement.
+                </div>
+            </div>
+
+            <!-- VOLT -->
+            <div class="p-3.5 bg-cyan-600/10 border-l-4 border-cyan-600 rounded-r flex flex-col md:flex-row justify-between gap-2">
+                <div>
+                    <div class="font-heading font-black text-cyan-800 text-sm tracking-wider uppercase">VOLT <span class="text-[10px] font-normal text-ink/70">(Platinum • 1,000 SC)</span></div>
+                    <p class="text-xs text-ink/80 italic mt-0.5">“Failure Was Data.”</p>
+                </div>
+                <div class="text-xs text-ink/70 md:text-right max-w-xs">
+                    Research, high-end experimentation, ancient relics, and civilizational advancement.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script type="module" src="js/gears.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="../../assets/handbook-nav.js"></script>
+    <script src="../../assets/nav-groups.js"></script>
+    <script type="module" src="../../assets/terminology.js"></script>
+    <script type="module" src="../../assets/system-ui.js"></script>
+</body>
+</html>

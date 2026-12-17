@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data: blob:; media-src * data: blob:; connect-src 'self' https://*.googleapis.com https://*.google.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://*.firebasestorage.app https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script src="../../assets/security.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaign Map Room | Chronicles</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script src="../../assets/tailwind-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+    <link rel="stylesheet" href="../../assets/theme.css">
+    <link rel="stylesheet" href="css/maps.css">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="icon" type="image/x-icon" href="../../assets/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+    <meta name="theme-color" content="#1a110b">
+    <script src="/assets/pwa.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col h-screen overflow-hidden">
+
+    <div id="toast" class="toast">Message</div>
+
+    <!-- Cinematic Unrolling Intro -->
+    <div id="intro-animation">
+        <div id="unrolling-map">
+            <div class="map-curl-left"></div>
+            
+            <div class="w-[800px] text-center shrink-0 px-8">
+                <i class="fa-solid fa-compass fa-spin-pulse text-6xl text-blood mb-6 opacity-90 drop-shadow-md"></i>
+                <h2 class="font-heading text-4xl font-black text-ink tracking-[0.3em] uppercase drop-shadow">The Map Room</h2>
+                <div class="h-px w-32 bg-ink mx-auto my-4 opacity-50"></div>
+                <p class="font-serif italic text-xl text-ink">Opening the campaign atlas...</p>
+            </div>
+            
+            <div class="map-curl-right"></div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="flex flex-col lg:flex-row justify-between items-center px-4 md:px-8 py-4 bg-black/60 border-b border-gray-800/50 shadow-md shrink-0 relative z-[60]">
+        <div class="text-center md:text-left flex items-center gap-4">
+            <h1 id="main-campaign-title" class="text-2xl md:text-3xl text-gold font-bold font-heading tracking-tight drop-shadow-md">Chronicles</h1>
+            <div class="h-6 w-px bg-gray-700 hidden md:block"></div>
+            <p class="text-gold text-sm uppercase tracking-[0.2em] font-bold font-heading hidden md:block">Campaign Map Room</p>
+        </div>
+
+        <nav id="main-nav" class="flex gap-4 md:gap-6 items-center overflow-x-auto scrollbar-hide pt-2 md:pt-0">
+    <div class="bg-black bg-opacity-60 border border-gray-700 px-3 py-1 rounded flex items-center gap-2 shadow-inner mr-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_5px_#22c55e]"></span>
+        <span id="user-display-name" class="text-[10px] font-black text-gray-400 uppercase tracking-widest font-heading">Traveler</span>
+    </div>
+    
+    <a href="#" onclick="window.routeTo('characters.html'); return false;" class="nav-link">Party</a>
+    <a href="#" onclick="window.routeTo('npcs.html'); return false;" class="nav-link">NPCs</a>
+    <a href="#" onclick="window.routeTo('beasts.html'); return false;" class="nav-link">Bestiary</a>
+    <a href="#" onclick="window.routeTo('backpack.html'); return false;" id="nav-maps" class="nav-link active">Backpack</a>
+    <a href="#" onclick="window.routeTo('handbook.html'); return false;" class="nav-link">Handbook</a>
+    <a href="#" onclick="window.routeTo('graveyard.html'); return false;" class="nav-link">Graveyard</a>
+</nav>
+    </header>
+
+    <!-- MAIN APP AREA -->
+    <main class="flex-grow flex flex-col md:flex-row relative overflow-hidden hidden" id="dashboard-screen">
+        
+        <!-- LEFT: Map Viewer -->
+        <section class="flex-grow relative map-viewport" id="map-viewport">
+            
+            <!-- Fire Burn Overlay -->
+            <div id="burn-overlay"></div>
+
+            <!-- DM BUILDER TOOLBAR -->
+            <div id="dm-builder-tools" class="dm-builder-toolbar hidden">
+                <div class="text-[8px] font-black uppercase text-gold font-heading text-center border-b border-gold/30 pb-1 mb-1 tracking-widest">Tools</div>
+                
+                <button class="dm-tool-btn active-tool group" id="tool-pan" onclick="window.setTool('pan')" title="Pan & Zoom">
+                    <i class="fa-solid fa-hand"></i>
+                    <span class="dm-tool-label">Pan</span>
+                </button>
+
+                <!-- NEW PING TOOL -->
+                <button class="dm-tool-btn group border-b border-gray-600/50 mb-1" id="tool-ping" onclick="window.setTool('ping')" title="Ping Location">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <span class="dm-tool-label">Ping</span>
+                </button>
+
+                <button class="dm-tool-btn border-b border-gray-600/50 mb-1 group" id="tool-undo" onclick="window.undoLastAction()" title="Undo Last Drawing/Stamp (Ctrl+Z)">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span class="dm-tool-label">Undo</span>
+                </button>
+                
+                <button class="dm-tool-btn group" id="tool-pin" onclick="window.setTool('pin')" title="Drop Lore Landmark">
+                    <i class="fa-solid fa-map-pin"></i>
+                    <span class="dm-tool-label">Pin</span>
+                </button>
+
+                <button class="dm-tool-btn group" id="tool-shroud" onclick="window.setTool('shroud')" title="Draw Fog of War">
+                    <i class="fa-solid fa-cloud"></i>
+                    <span class="dm-tool-label">Fog</span>
+                </button>
+
+                <div class="relative">
+                    <button class="dm-tool-btn group" id="tool-draw" onclick="window.toggleSubTools('draw-panel')" title="Draw Paths / Borders">
+                        <i class="fa-solid fa-pen-nib"></i>
+                        <span class="dm-tool-label">Draw</span>
+                    </button>
+                    <div id="draw-panel" class="sub-tools-panel hidden">
+                        <div class="text-[8px] font-black uppercase text-gold font-heading tracking-widest mb-1 border-b border-gold/30 pb-1">Drawing Style</div>
+                        <div class="flex gap-2 p-1">
+                            <button onclick="window.setDrawStyle('road')" class="flex-1 bg-black/50 hover:bg-[#3d2a1f] border border-gray-600 rounded p-1 text-[9px] text-gray-300 font-bold"><i class="fa-solid fa-road text-[#8b5a2b] mr-1"></i>Road</button>
+                            <button onclick="window.setDrawStyle('river')" class="flex-1 bg-black/50 hover:bg-[#1e3a8a] border border-gray-600 rounded p-1 text-[9px] text-gray-300 font-bold"><i class="fa-solid fa-water text-blue-400 mr-1"></i>River</button>
+                            <button onclick="window.setDrawStyle('border')" class="flex-1 bg-black/50 hover:bg-[#7a1b1b] border border-gray-600 rounded p-1 text-[9px] text-gray-300 font-bold"><i class="fa-solid fa-flag text-red-500 mr-1"></i>Border</button>
+                        </div>
+                        <p class="text-[8px] text-gray-500 italic mt-1 font-serif text-center">Click points to draw. Right-click to finish.</p>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <button class="dm-tool-btn group" id="tool-stamp" onclick="window.toggleSubTools('stamp-panel')" title="Place Decorative Stamps">
+                        <i class="fa-solid fa-stamp"></i>
+                        <span class="dm-tool-label">Stamp</span>
+                    </button>
+                    <div id="stamp-panel" class="sub-tools-panel hidden">
+                        <div class="text-[8px] font-black uppercase text-gold font-heading tracking-widest mb-1 border-b border-gold/30 pb-1">Stamp Settings</div>
+                        <div class="flex flex-col gap-2 p-1 w-48">
+                            <select id="panel-stamp-icon" class="w-full fantasy-input text-[10px] p-1.5 rounded font-bold" onchange="document.getElementById('panel-stamp-custom').classList.toggle('hidden', this.value !== 'text')">
+                                <option value="fa-solid fa-tree">Forest / Tree</option>
+                                <option value="fa-solid fa-mountain">Mountain / Hills</option>
+                                <option value="fa-solid fa-house">Village / House</option>
+                                <option value="fa-solid fa-city">City / Castle</option>
+                                <option value="fa-solid fa-dungeon">Ruins / Dungeon</option>
+                                <option value="fa-brands fa-fly">Floating Island / Tech</option>
+                                <option value="fa-solid fa-skull">Danger / Skull</option>
+                                <option value="fa-solid fa-circle-question">Unknown / Question Mark</option>
+                                <option value="text">Custom Text / Emoji</option>
+                            </select>
+                            <input type="text" id="panel-stamp-custom" class="w-full fantasy-input text-[10px] p-1.5 rounded font-bold hidden" placeholder="Type text or emoji...">
+                            
+                            <div class="flex items-center gap-2 mt-1">
+                                <input type="color" id="panel-stamp-color" value="#16a34a" class="w-8 h-6 cursor-pointer rounded border border-gray-500 p-0">
+                                <!-- BUG FIX: Removed cursor-pointer, added touch-auto, changed onchange to just oninput -->
+                                <input type="range" id="panel-stamp-size" min="10" max="100" value="24" class="flex-grow accent-blood touch-auto" oninput="document.getElementById('panel-stamp-size-val').innerText = this.value + 'px'">
+                                <span id="panel-stamp-size-val" class="text-[9px] font-bold text-gray-400 w-6 text-right">24px</span>
+                            </div>
+                        </div>
+                        <p class="text-[8px] text-gray-500 italic mt-1 font-serif text-center">Click repeatedly to place stamps.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canvas layers container (Transforms on pan/zoom) -->
+            <div id="map-canvas-container" class="absolute top-0 left-0 origin-top-left transition-transform duration-75 ease-out">
+                <!-- BUG FIX: Added draggable="false" and select-none to stop browser dragging the image -->
+                <img id="map-image-display" src="" draggable="false" class="block shadow-2xl max-w-none hidden pointer-events-auto select-none">
+                
+                <!-- Grid Layer -->
+                <div id="map-grid-layer" class="map-grid-layer grid-light grid-hidden"></div>
+                
+                <!-- Dynamic SVGs (Paths/Borders) -->
+                <svg id="map-svg-layer" class="map-svg-layer"></svg>
+                
+                <!-- Decorations Container -->
+                <div id="map-decor-container" class="absolute inset-0 pointer-events-none"></div>
+                
+                <!-- Fog of War Shrouds -->
+                <div id="map-shrouds-container" class="absolute inset-0 pointer-events-none"></div>
+                
+                <!-- Interactive Lore Pins -->
+                <div id="map-pins-container" class="absolute inset-0 pointer-events-none"></div>
+
+                <!-- Player Pings -->
+                <!-- Tokens (only when the DM turns them on) -->
+                <div id="map-tokens-container" class="absolute inset-0 pointer-events-none"></div>
+
+                <div id="map-pings-container" class="absolute inset-0 pointer-events-none z-[100]"></div>
+            </div>
+            
+            <!-- Empty State -->
+            <div id="map-empty-view" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-[40]">
+                <span class="text-5xl md:text-7xl mb-4 opacity-70 grayscale">🧭</span>
+                <p class="font-serif italic text-gray-700 text-sm">Your atlas is waiting to be filled.</p>
+                <p class="text-xs text-gray-500 mt-2 font-heading tracking-widest uppercase">Choose a map or ask your DM to add one.</p>
+            </div>
+
+            <!-- Map Transition Fade -->
+            <div id="map-transition-overlay"></div>
+
+            <!-- Tokens panel (DM only) -->
+            <div id="token-panel" class="map-controls token-panel hidden">
+                <label class="tp-row"><input type="checkbox" id="tp-on" onchange="window.setTokensEnabled(this.checked)"> <b>Use tokens</b></label>
+                <div id="tp-body" class="hidden">
+                    <div class="tp-row">
+                        <input id="tp-name" placeholder="Name" maxlength="24">
+                        <select id="tp-kind"><option value="NPC">NPC</option><option value="MONSTER">Foe</option><option value="OBJECT">Object</option></select>
+                        <input id="tp-color" type="color" value="#7a1b1b" aria-label="Colour">
+                        <select id="tp-size"><option value="1">Medium</option><option value="0.7">Small</option><option value="1.6">Large</option><option value="2.4">Huge</option></select>
+                    </div>
+                    <div class="tp-row"><input id="tp-img" placeholder="Picture web address (optional)"></div>
+                    <div class="tp-row"><button onclick="window.addTokenFromForm()">+ Add token</button><button onclick="window.addPartyTokens()">+ Add party</button></div>
+                    <ul id="tp-list"></ul>
+                </div>
+            </div>
+
+            <!-- On-map controls (View controls) -->
+            <div class="map-controls">
+                <button class="map-btn" onclick="window.zoomMap(1.2)"><i class="fa-solid fa-plus"></i></button>
+                <button class="map-btn" onclick="window.zoomMap(0.8)"><i class="fa-solid fa-minus"></i></button>
+                <button class="map-btn text-[8px] tracking-widest" onclick="window.resetMap()">RST</button>
+            </div>
+        </section>
+
+        <!-- RIGHT: Legend Sidebar -->
+        <aside class="w-full md:w-80 lg:w-96 legend-panel flex flex-col shrink-0 h-64 md:h-auto overflow-hidden relative z-[50]">
+            <!-- Map Selector -->
+            <div class="p-4 border-b border-gold/30 bg-black/40">
+                <label class="text-[9px] font-black uppercase tracking-widest text-gray-400 mb-1 block font-heading">Atlas Index · Current Map</label>
+                <select id="map-selector" onchange="window.selectMap(this.value)" class="w-full bg-ink border border-gold rounded p-2 text-sm text-parchment font-serif outline-none focus:border-blood shadow-inner">
+                    <option value="">-- No Maps Found --</option>
+                </select>
+            </div>
+
+            <!-- Legend Content -->
+            <div class="flex-grow overflow-y-auto p-4 scrollbar-hide flex flex-col gap-6">
+                
+                <!-- Layers Panel -->
+                <div id="map-layers-section" class="bg-[rgba(26,17,11,0.5)] border border-azgaar/30 rounded p-3">
+                    <h3 class="text-[10px] font-black uppercase text-azgaar mb-2 font-heading tracking-widest flex justify-between items-center">
+                        <span><i class="fa-solid fa-layer-group mr-2"></i>Atlas Overlays</span>
+                    </h3>
+                    <div class="flex flex-col gap-1">
+                        <div class="layer-toggle" onclick="window.toggleLayer('pins')" id="layer-tgl-pins">
+                            <span class="text-[10px] font-bold font-serif text-gray-300">Landmarks & Lore</span>
+                            <i class="fa-solid fa-eye text-gold text-xs layer-icon"></i>
+                        </div>
+                        <div class="layer-toggle" onclick="window.toggleLayer('decor')" id="layer-tgl-decor">
+                            <span class="text-[10px] font-bold font-serif text-gray-300">Decorations (Trees, Cities)</span>
+                            <i class="fa-solid fa-eye text-gold text-xs layer-icon"></i>
+                        </div>
+                        <div class="layer-toggle" onclick="window.toggleLayer('paths')" id="layer-tgl-paths">
+                            <span class="text-[10px] font-bold font-serif text-gray-300">Routes, Rivers & Borders</span>
+                            <i class="fa-solid fa-eye text-gold text-xs layer-icon"></i>
+                        </div>
+                        <div class="layer-toggle" onclick="window.toggleLayer('shrouds')" id="layer-tgl-shrouds">
+                            <span class="text-[10px] font-bold font-serif text-gray-300">Fog of War</span>
+                            <i class="fa-solid fa-eye text-gold text-xs layer-icon"></i>
+                        </div>
+                        <div class="layer-toggle layer-off" onclick="window.toggleLayer('grid')" id="layer-tgl-grid">
+                            <span class="text-[10px] font-bold font-serif text-gray-300">Tactical Grid Overlay</span>
+                            <i class="fa-solid fa-border-all text-gold text-xs layer-icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Info -->
+                <div id="active-map-info" class="hidden">
+                    <div class="flex items-center gap-2 mb-2 border-b border-gold/20 pb-2">
+                        <h2 id="legend-map-title" class="font-heading text-xl font-black text-gold uppercase tracking-widest drop-shadow">Map Name</h2>
+                        <span id="legend-map-type-badge" class="map-type-badge type-World hidden">World</span>
+                    </div>
+                    <p id="legend-map-desc" class="text-xs font-serif text-gray-300 italic leading-relaxed">Map description goes here...</p>
+                </div>
+
+                <!-- Map Key (Legend visually explaining symbols/colors) -->
+                <div id="map-key-section" class="hidden">
+                    <h3 class="text-[10px] font-black uppercase text-gold mb-3 font-heading tracking-widest flex items-center gap-2 border-b border-gold/30 pb-1">
+                        <i class="fa-solid fa-key text-gray-400"></i> Map Key & Legend
+                    </h3>
+                    <div id="map-scale-display" class="text-[10px] font-black font-heading text-gray-400 mb-3 hidden bg-black/30 p-2 rounded border border-gray-700"></div>
+                    <div id="map-key-list" class="flex flex-col gap-1.5 pl-1">
+                        <!-- Map Key Items injected here -->
+                    </div>
+                </div>
+
+                <!-- Landmarks List -->
+                <div id="landmarks-section" class="hidden">
+                    <h3 class="text-[10px] font-black uppercase text-blood mb-3 font-heading tracking-widest flex items-center gap-2 border-b border-blood/30 pb-1 mt-2">
+                        <i class="fa-solid fa-book-open"></i> Known Landmarks
+                    </h3>
+                    <div id="legend-pins-list" class="flex flex-col gap-2">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selected Pin Details (Sliding panel) -->
+            <div id="pin-details-panel" class="absolute bottom-0 left-0 right-0 bg-[#f1e5c5] text-[#2c1e16] p-5 border-t-4 border-blood transform translate-y-full transition-transform duration-300 shadow-[0_-10px_30px_rgba(0,0,0,0.8)] z-[60]">
+                <button onclick="window.closePinDetails()" class="absolute top-2 right-3 text-gray-500 hover:text-blood text-xl font-black">&times;</button>
+                <div class="flex items-center gap-3 mb-1 pr-6">
+                    <div id="detail-pin-icon-wrapper" class="w-8 h-8 rounded-full flex items-center justify-center text-white shadow-md flex-shrink-0" style="background-color: #dc2626;">
+                        <i id="detail-pin-icon" class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <h3 id="detail-pin-name" class="font-heading text-lg font-black uppercase text-blood tracking-widest leading-none">Landmark Name</h3>
+                </div>
+                <p id="detail-pin-author" class="text-[9px] font-bold text-gray-600 uppercase tracking-widest mb-3 font-heading ml-11">Discovered by: Player</p>
+                <div class="bg-[rgba(139,90,43,0.1)] border border-gold/40 p-3 rounded shadow-inner mb-4">
+                    <div id="detail-pin-desc" class="text-xs font-serif text-ink max-h-32 overflow-y-auto leading-relaxed whitespace-pre-wrap">
+                        Description...
+                    </div>
+                </div>
+
+                <!-- Linked Maps / Secret Toggles -->
+                <div id="linked-map-section" class="mb-4">
+                    <button id="btn-enter-location" class="hidden w-full fantasy-btn py-2 text-[10px] shadow-lg mb-2 flex items-center justify-center gap-2"><i class="fa-solid fa-map-location-dot"></i> Enter Location</button>
+                    
+                    <div id="dm-pin-controls" class="hidden flex flex-col gap-2 border-t border-blood/30 pt-3 mt-2">
+                        
+                        <div class="bg-white/40 p-2 rounded border border-blood/20 mb-1">
+                            <label class="text-[8px] font-black text-blood uppercase tracking-widest block mb-1">Visibility Access</label>
+                            <select id="pin-vis-select" onchange="window.updatePinAccessUI()" class="w-full fantasy-input p-1.5 text-[10px] rounded font-bold mb-1">
+                                <option value="public">Public (All Players)</option>
+                                <option value="restricted">Restricted / Secret</option>
+                            </select>
+                            <div id="pin-vis-players" class="hidden flex flex-wrap gap-1 mt-2 border-t border-gray-400/30 pt-2">
+                                <!-- Player checkboxes populated by JS -->
+                            </div>
+                            <button onclick="window.savePinVisibility()" class="w-full mt-2 bg-[#7a1b1b] text-white py-1 rounded text-[9px] font-bold font-heading uppercase tracking-widest">Update Visibility</button>
+                        </div>
+                        
+                        <div class="bg-white/40 p-2 rounded border border-blood/20">
+                            <label class="text-[8px] font-black text-blood uppercase tracking-widest block mb-1">Link to Sub-Map</label>
+                            <select id="pin-map-link-select" onchange="window.linkMapToPin(this.value)" class="w-full fantasy-input p-1.5 text-[10px] rounded font-bold"></select>
+                            <p class="text-[7px] text-gray-600 italic mt-1 leading-tight">Link this pin to another map to let players enter it.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="btn-delete-pin" onclick="window.deleteActivePin()" class="hidden w-full bg-transparent border-2 border-blood text-blood font-bold uppercase text-[9px] py-2 rounded hover:bg-red-50 transition-colors font-heading tracking-widest">Destroy Record</button>
+            </div>
+
+            <!-- DM Map Metadata Controls -->
+            <div id="dm-map-controls" class="p-4 border-t border-gold/30 bg-black/60 hidden shrink-0">
+                <div class="flex flex-col gap-2">
+                    <button onclick="window.openNewMapModal()" class="w-full fantasy-btn-alt py-1.5 rounded text-[10px] font-bold tracking-widest uppercase">Forge New Map</button>
+                    <a href="https://inkarnate.com" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-transparent border border-gold/60 text-gold hover:bg-gold hover:text-black py-1.5 rounded text-[10px] font-bold tracking-widest uppercase transition-colors"><i class="fa-solid fa-pen-ruler mr-1"></i>Draw a map on Inkarnate <i class="fa-solid fa-arrow-up-right-from-square text-[8px] ml-1"></i></a>
+                    <div class="flex gap-2">
+                        <button id="btn-edit-map-info" onclick="window.openEditMapModal()" class="flex-1 bg-transparent border border-gray-600 text-gray-400 py-1.5 rounded text-[9px] font-heading uppercase hover:text-white hover:border-white transition-colors">Edit Metadata</button>
+                        <button id="btn-manage-legend" onclick="window.openLegendManager()" class="flex-1 bg-transparent border border-gray-600 text-gray-400 py-1.5 rounded text-[9px] font-heading uppercase hover:text-gold hover:border-gold transition-colors">Map Key</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- MAP FORGE: Interactive world, town, village, city and ruin editor -->
+    <main id="map-forge-screen" class="map-forge-screen hidden" aria-label="Map Forge editor">
+      <div class="forge-topbar">
+        <div class="forge-brand"><span class="forge-brand-icon">✦</span><div><strong>MAP FORGE</strong><small>Campaign cartography workshop</small></div></div>
+        <div class="forge-project"><input id="forge-map-name" value="The Forgotten Reach" aria-label="Map name"><select id="forge-map-type" aria-label="Map type"><option value="world">World</option><option value="region">Region</option><option value="city">City</option><option value="town">Town</option><option value="village">Village</option><option value="ruin">Ruin / Dungeon</option><option value="battle">Battlemap</option></select></div>
+        <div class="forge-actions"><button id="forge-new" title="Create a new map">＋ New</button><button id="forge-save" title="Save this map in this browser">▣ Save</button><button id="forge-load" title="Load a saved map from this browser">↥ Load</button><button id="forge-export" class="forge-primary" title="Export map as a PNG image">↓ Export PNG</button><button id="forge-exit" title="Return to the Map Room">Return to Map Room ↗</button></div>
+      </div>
+      <div class="forge-workspace">
+        <aside class="forge-toolrail">
+          <div class="forge-section-label">TOOLS</div>
+          <button class="forge-tool active" data-tool="select"><span>↖</span>Select / Move</button>
+          <button class="forge-tool" data-tool="terrain"><span>◉</span>Terrain Brush</button>
+          <button class="forge-tool" data-tool="stamp"><span>♜</span>Place Assets</button>
+          <button class="forge-tool" data-tool="road"><span>⌁</span>Road / Path</button>
+          <button class="forge-tool" data-tool="river"><span>≈</span>River</button>
+          <button class="forge-tool" data-tool="erase"><span>⌫</span>Eraser</button>
+          <button class="forge-tool" data-tool="label"><span>T</span>Label</button>
+          <div class="forge-tool-divider"></div>
+          <button id="forge-undo" class="forge-tool"><span>↶</span>Undo</button>
+          <button id="forge-clear" class="forge-tool"><span>⌧</span>Clear map</button>
+          <div class="forge-hint">Tip: select an asset, then click the map to place it. Select / Move lets you reposition placed items.</div>
+        </aside>
+        <section class="forge-center">
+          <div class="forge-canvas-toolbar">
+            <div><span class="forge-live-dot"></span><span id="forge-status">Ready to cartograph</span></div>
+            <div class="forge-canvas-controls"><label for="forge-brush-size">Brush <b id="forge-brush-size-label">42</b></label><input id="forge-brush-size" type="range" min="8" max="120" value="42"><button id="forge-zoom-out">−</button><span id="forge-zoom-label">100%</span><button id="forge-zoom-in">＋</button><button id="forge-fit">Fit</button><button id="forge-relief-toggle" class="forge-relief-toggle active" aria-pressed="true" title="Toggle shaded 3D terrain relief">⛰ 3D Relief</button></div>
+          </div>
+          <div id="forge-canvas-wrap" class="forge-canvas-wrap">
+            <canvas id="forge-canvas" width="1400" height="900" aria-label="Map editing canvas"></canvas>
+           <div class="forge-canvas-empty" id="forge-canvas-empty">
+    <span>✧</span>
+    <strong>Your next great map begins here</strong>
+    <small>Choose a terrain brush or place your first asset.</small>
+    
+    <!-- Watabou Promotion Block -->
+    <div style="position: relative; margin-top: 24px; padding: 16px 16px 20px; border: 1px solid #d3b16c; background: #2a2b23; border-radius: 8px; text-align: center; max-width: 340px; pointer-events: auto;">
+        
+        <!-- Info / FAQ Icon -->
+        <a href="https://watabou.github.io/faq.html" target="_blank" title="Watabou FAQ" style="position: absolute; top: 8px; right: 10px; color: #a7a18f; font-size: 14px; transition: color 0.2s;" onmouseover="this.style.color='#f2dfad'" onmouseout="this.style.color='#a7a18f'" rel="noopener noreferrer">
+            <i class="fa-solid fa-circle-info"></i>
+        </a>
+        
+        <h4 style="color: #f2dfad; font-family: 'Cinzel', serif; font-weight: bold; font-size: 14px; margin: 0 0 6px 0;">Need a City or Dungeon?</h4>
+        <p style="color: #a7a18f; font-size: 11px; margin: 0 0 14px 0; line-height: 1.4;">Generate stunning maps via Oleg Dolya's toolset, export them as PNGs, and drag-and-drop them right here.</p>
+        
+        <!-- Action Buttons -->
+        <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+            <a href="https://watabou.github.io/" target="_blank" style="display: inline-block; background: #a77a35; color: #fff7df; padding: 6px 10px; border-radius: 4px; text-decoration: none; font-size: 10px; font-weight: bold; transition: background 0.2s;" onmouseover="this.style.background='#c59546'" onmouseout="this.style.background='#a77a35'" rel="noopener noreferrer">
+                Visit Procgen Arcana ↗
+            </a>
+            <a href="https://www.patreon.com/watawatabou/" target="_blank" style="display: inline-block; background: #f96854; color: #fff; padding: 6px 10px; border-radius: 4px; text-decoration: none; font-size: 10px; font-weight: bold; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'" rel="noopener noreferrer">
+                <i class="fa-brands fa-patreon"></i> Support on Patreon
+            </a>
+        </div>
+    </div>
+</div>
+          <div class="forge-statusbar"><span id="forge-coordinate">X: — · Y: —</span><span id="forge-size-readout">1400 × 900 canvas · Gridless · Shaded relief</span><span id="forge-object-count">0 objects</span></div>
+        </section>
+
+        <aside class="forge-inspector">
+          <section class="forge-panel"><div class="forge-panel-heading">WORLD STYLE <span>01</span></div>
+    
+            <div style="display:flex; gap:8px; margin-bottom:8px;">
+                <div style="flex:1;">
+                    <label class="forge-field-label" style="margin-top:0;" for="forge-width">Width</label>
+                    <input id="forge-width" type="number" value="1400" min="500" max="4000" style="width:100%; padding:6px; background:#24251f; border:1px solid #4d4a3b; color:#eee3c9; border-radius:4px; font-size:11px;">
+                </div>
+                <div style="flex:1;">
+                    <label class="forge-field-label" style="margin-top:0;" for="forge-height">Height</label>
+                    <input id="forge-height" type="number" value="900" min="500" max="4000" style="width:100%; padding:6px; background:#24251f; border:1px solid #4d4a3b; color:#eee3c9; border-radius:4px; font-size:11px;">
+                </div>
+            </div>
+            
+            <div style="display:flex; gap:8px; margin-bottom:8px;">
+                <button id="forge-apply-size" style="flex:2; padding:6px; background:#363326; border:1px solid #4d4a3b; color:#ddd2b7; border-radius:4px; font-size:10px; cursor:pointer; transition:0.2s;" onmouseover="this.style.borderColor='#d3b16c';this.style.color='#fff3d3'" onmouseout="this.style.borderColor='#4d4a3b';this.style.color='#ddd2b7'">Apply Size</button>
+                <button id="forge-save-size" style="flex:1; padding:6px; background:#24251f; border:1px solid #4d4a3b; color:#ddd2b7; border-radius:4px; font-size:10px; cursor:pointer; transition:0.2s;" onmouseover="this.style.borderColor='#d3b16c';this.style.color='#fff3d3'" onmouseout="this.style.borderColor='#4d4a3b';this.style.color='#ddd2b7'" title="Save this size">Save Preset</button>
+            </div>
+            
+            <select id="forge-size-presets" style="width:100%; padding:6px; background:#24251f; border:1px solid #4d4a3b; color:#eee3c9; border-radius:4px; font-size:11px; margin-bottom:12px;">
+                <option value="">-- Load a saved size --</option>
+            </select>
+
+            <label class="forge-field-label" for="forge-biome">Base terrain</label>
+            <select id="forge-biome"><option value="grass">Verdant grassland</option><option value="forest">Deep forest</option><option value="desert">Desert / badlands</option><option value="snow">Snowfields</option><option value="stone">Ancient stone</option><option value="water">Open water</option><option value="parchment">Antique parchment</option></select>
+            <label class="forge-field-label" for="forge-texture">Texture intensity</label><input id="forge-texture" type="range" min="0" max="100" value="55">
+            <div class="forge-swatches" id="forge-swatches"><button data-color="#66804b" style="--swatch:#66804b" title="Moss green"></button><button data-color="#b79a61" style="--swatch:#b79a61" title="Sand"></button><button data-color="#527b91" style="--swatch:#527b91" title="Water blue"></button><button data-color="#858477" style="--swatch:#858477" title="Stone"></button><button data-color="#f0e4c6" style="--swatch:#f0e4c6" title="Parchment"></button></div>
+          </section>
+          
+          <section class="forge-panel"><div class="forge-panel-heading">ASSET LIBRARY <span>02</span></div>
+            <div class="forge-asset-tabs"><button class="active" data-category="nature">Nature</button><button data-category="buildings">Buildings</button><button data-category="ruins">Ruins</button><button data-category="markers">Markers</button></div>
+            <div class="forge-asset-grid" id="forge-asset-grid"></div>
+            <div class="forge-selected-asset">Selected: <strong id="forge-selected-name">Oak tree</strong></div>
+          </section>
+          
+          <section class="forge-panel"><div class="forge-panel-heading">LAYERS & OBJECTS <span>03</span></div>
+            <div class="forge-layer-row"><span>◈ Terrain & paths</span><span class="forge-layer-visible">●</span></div>
+            <div class="forge-layer-row"><span>♜ Placed assets</span><span class="forge-layer-visible">●</span></div>
+            <div id="forge-object-list" class="forge-object-list"><p>No objects yet. Place an asset to get started.</p></div>
+            <button id="forge-delete-selected" class="forge-danger">Delete selected object</button>
+          </section>
+          <p class="forge-local-note">Local draft storage is enabled. Maps are saved in this browser; cloud campaign sync can be connected to your Firebase project as a next step.</p>
+        </aside>
+      </div>
+    </main>
+
+    <!-- NEW MAP MODAL -->
+    <div id="new-map-modal" class="modal-overlay hidden z-[9000]">
+        <div class="modal-container text-center !max-w-lg">
+            <h3 class="font-heading text-xl font-black text-blood uppercase tracking-widest mb-4 border-b border-gold pb-2">Add to the Atlas</h3>
+            <div class="space-y-4 text-left">
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-[10px] font-bold text-ink uppercase font-heading tracking-widest block mb-1">Map Name</label>
+                        <input type="text" id="new-map-name" class="w-full fantasy-input p-2.5 rounded font-bold font-heading text-sm" placeholder="E.g. Sword Coast">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-ink uppercase font-heading tracking-widest block mb-1">Map Classification</label>
+                        <select id="new-map-type" class="w-full fantasy-input p-2.5 rounded text-sm font-bold">
+                            <option value="World">World Map</option>
+                            <option value="Continent">Continent</option>
+                            <option value="Region">Region / Territory</option>
+                            <option value="City">City</option>
+                            <option value="Town">Town</option>
+                            <option value="Village">Village</option>
+                            <option value="Settlement">Settlement</option>
+                            <option value="Dungeon">Dungeon / Interior</option>
+                            <option value="Battlemap">Battlemap</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-[10px] font-bold text-ink uppercase font-heading tracking-widest block mb-1">General Description</label>
+                    <textarea id="new-map-desc" class="w-full fantasy-input p-3 rounded h-20 resize-none text-sm" placeholder="A brief description of this territory..."></textarea>
+                </div>
+
+                <div class="bg-[rgba(139,90,43,0.1)] p-3 border border-gold/50 rounded border-dashed">
+                    <label class="text-[10px] font-black text-blood uppercase font-heading tracking-widest block mb-2 border-b border-gold/30 pb-1">Image Source</label>
+                    
+                    <div class="mt-2 mb-3">
+                        <label class="text-[9px] font-bold text-gray-700 uppercase tracking-widest block mb-1">Paste Web Image Link</label>
+                        <input type="text" id="new-map-url" class="w-full fantasy-input p-2 rounded text-sm" placeholder="https://example.com/map.jpg">
+                    </div>
+                    
+                    <div class="mt-2">
+                        <label class="text-[9px] font-bold text-gray-700 uppercase tracking-widest block mb-1">Upload Local File</label>
+                        <p class="text-[10px] italic font-serif text-ink/70 mb-1">Made a map on <a href="https://inkarnate.com" target="_blank" rel="noopener noreferrer" class="underline text-blood font-bold">Inkarnate</a>? Export it as an image, then upload it here.</p>
+                        <input type="file" id="new-map-file" accept="image/*" class="w-full text-xs text-ink file:mr-4 file:py-1 file:px-3 file:rounded file:border-0 file:text-xs file:font-bold file:bg-blood file:text-white hover:file:bg-red-700 cursor-pointer">
+                    </div>
+                </div>
+
+            </div>
+            <div class="flex gap-3 font-heading mt-6">
+                <button onclick="document.getElementById('new-map-modal').classList.add('hidden')" class="flex-1 text-gray-600 font-bold uppercase text-[10px] border border-gray-400 rounded py-3 hover:bg-gray-200 transition-colors">Cancel</button>
+                <button onclick="window.saveNewMap()" class="flex-1 fantasy-btn text-white font-bold uppercase text-[10px] rounded py-3 shadow-md transition-colors" id="btn-save-new-map">Create Map</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DM: MANAGE FOG / SHROUD MODAL -->
+    <div id="shroud-manager-modal" class="modal-overlay hidden z-[9000]">
+        <div class="modal-container text-left">
+            <h3 class="font-heading text-xl font-black text-blood uppercase tracking-widest mb-4 border-b border-gold pb-2 text-center">Manage Fog of War</h3>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="text-[10px] font-bold text-ink uppercase font-heading tracking-widest block mb-1">Shroud Radius (Coverage)</label>
+                    <input type="range" id="shroud-radius-slider" min="5" max="100" value="15" class="w-full accent-blood touch-auto" oninput="window.previewShroudRadius()">
+                    <div class="text-center text-xs font-bold text-gray-600 mt-1" id="shroud-radius-val">15% Scale</div>
+                </div>
+
+                <div class="bg-[rgba(139,90,43,0.1)] border border-gold/40 p-3 rounded">
+                    <label class="text-[10px] font-black text-blood uppercase tracking-widest block mb-2 border-b border-gold/30 pb-1">Granted Permissions</label>
+                    <p class="text-[9px] text-gray-600 font-serif italic mb-2 leading-tight">Select the players allowed to see through this fog.</p>
+                    <div id="shroud-vis-players" class="flex flex-wrap gap-1">
+                        <!-- Player checkboxes populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-3 font-heading mt-6 flex-col sm:flex-row">
+                <button onclick="window.deleteActiveShroud()" class="w-full sm:w-auto bg-transparent border-2 border-blood text-blood font-bold uppercase text-[10px] py-3 px-4 rounded hover:bg-red-50 transition-colors mb-2 sm:mb-0">Clear Fog</button>
+                <div class="flex flex-1 gap-2">
+                    <button onclick="window.closeShroudModal()" class="flex-1 text-gray-600 font-bold uppercase text-[10px] border border-gray-400 rounded py-3 hover:bg-gray-200 transition-colors">Cancel</button>
+                    <button onclick="window.saveActiveShroud()" class="flex-1 fantasy-btn text-white font-bold uppercase text-[10px] rounded py-3 shadow-md transition-colors">Save Shroud</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW PIN MODAL -->
+    <div id="new-pin-modal" class="modal-overlay hidden z-[9000]">
+        <div class="modal-container text-center">
+            <h3 class="font-heading text-xl font-black text-blood uppercase tracking-widest mb-4 border-b border-gold pb-2">Mark Landmark</h3>
+            <div class="space-y-4 text-left">
+                <div>
+                    <label class="text-[10px] font-bold text-ink uppercase font-heading tracking-widest block mb-1">Landmark Name</label>
+                    <input type="text" id="new-pin-name" class="w-full fantasy-input p-3 rounded font-bold uppercase tracking-widest mb-2 font-heading" placeholder="E.g., Ruined Tower">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-[10px] font-bold text-ink uppercase font-heading tracking-widest block mb-1">Symbol / Icon</label>
+                        <select id="new-pin-icon" class="w-full fantasy-input p-2.5 rounded text-sm">
+                            <option value="fa-solid fa-location-dot">Default Pin</option>
+                            <option value="fa-solid fa-city">City / Capital</option>
+                            <option value="fa-solid fa-house-chimney">Town / Village</option>
+                            <option value="fa-brands fa-fort-awesome">Castle / Fortress</option>
+                            <option value="fa-solid fa-dungeon">Dungeon / Ruin</option>
+                            <option value="fa-solid fa-mountain">Mountain / Peak</option>
+                            <option value="fa-solid fa-tree">Forest / Camp</option>
+                            <option value="fa-solid fa-water">Water / Lake</option>
+                            <option value="fa-solid fa-skull">Danger / Monster</option>
+                            <option value="fa-solid fa-gem">Magic / Treasure</option>
+                            <option value="fa-solid fa-anchor">Port / Harbor</option>
+                            <option value="fa-solid fa-archway">Portal / Gate</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-ink uppercase font-heading tracking-widest block mb-1">Marker Color</label>
+                        <select id="new-pin-color" class="w-full fantasy-input p-2.5 rounded text-sm font-bold" style="color: #dc2626;">
+                            <option value="#dc2626" style="color:#dc2626;">Blood Red</option>
+                            <option value="#2563eb" style="color:#2563eb;">Ocean Blue</option>
+                            <option value="#16a34a" style="color:#16a34a;">Forest Green</option>
+                            <option value="#ca8a04" style="color:#ca8a04;">Gold</option>
+                            <option value="#9333ea" style="color:#9333ea;">Royal Purple</option>
+                            <option value="#1f2937" style="color:#1f2937;">Ink Black</option>
+                            <option value="#f8fafc" style="color:#94a3b8; background:#1e293b;">White (for dark maps)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-[10px] font-bold text-ink uppercase font-heading tracking-widest block mb-1 mt-2">Discovery Notes & Lore</label>
+                    <textarea id="new-pin-desc" class="w-full fantasy-input p-3 rounded h-24 resize-none" placeholder="Record the history, dangers, or secrets found here..."></textarea>
+                </div>
+            </div>
+            <div class="flex gap-3 font-heading mt-6">
+                <button onclick="window.cancelPin()" class="flex-1 text-gray-600 font-bold uppercase text-[10px] border border-gray-400 rounded py-3 hover:bg-gray-200 transition-colors">Cancel</button>
+                <button onclick="window.savePin()" class="flex-1 fantasy-btn text-white font-bold uppercase text-[10px] rounded py-3 shadow-md transition-colors">Plant Pin</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DM: MANAGE LEGEND / KEY MODAL -->
+    <div id="legend-manager-modal" class="modal-overlay hidden z-[9000]">
+        <div class="modal-container text-left !max-w-2xl">
+            <h3 class="font-heading text-xl font-black text-blood uppercase tracking-widest mb-4 border-b border-gold pb-2 text-center">Manage Map Key</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Left: Existing Legend & Scale -->
+                <div class="flex flex-col h-[400px]">
+                    <div class="mb-4">
+                        <label class="text-[10px] font-bold text-ink uppercase font-heading tracking-widest block mb-1">Map Scale (Distance)</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="dm-map-scale" class="flex-1 fantasy-input p-2 rounded text-sm font-serif italic" placeholder="E.g., 1 inch = 100 miles">
+                            <button onclick="window.saveMapScale()" class="fantasy-btn-alt px-3 py-2 rounded text-[10px]">Save</button>
+                        </div>
+                    </div>
+                    
+                    <label class="text-[10px] font-bold text-ink uppercase font-heading tracking-widest block mb-1 border-b border-gray-300 pb-1">Current Legend Items</label>
+                    <div id="dm-legend-list" class="flex-grow overflow-y-auto pr-2 space-y-2 bg-[rgba(255,255,255,0.4)] p-2 rounded border border-gold/30">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Right: Add New Legend Item -->
+                <div class="bg-[rgba(139,90,43,0.1)] p-4 rounded border border-gold border-dashed h-[400px] flex flex-col">
+                    <h4 class="text-[11px] font-black text-ink uppercase font-heading tracking-widest border-b border-gold/40 pb-1 mb-4">Add Legend Entry</h4>
+                    
+                    <div class="space-y-4 flex-grow">
+                        <div>
+                            <label class="text-[9px] font-bold text-gray-600 uppercase font-heading tracking-widest block mb-1">Entry Type</label>
+                            <select id="legend-add-type" onchange="window.toggleLegendInputs()" class="w-full fantasy-input p-2 rounded text-sm">
+                                <option value="icon">Symbol / Icon</option>
+                                <option value="color">Region Color</option>
+                                <option value="line">Path / Border Line</option>
+                            </select>
+                        </div>
+
+                        <!-- Dynamic Inputs based on Type -->
+                        <div id="legend-input-icon" class="block">
+                            <label class="text-[9px] font-bold text-gray-600 uppercase font-heading tracking-widest block mb-1">Select Icon</label>
+                            <select id="legend-add-icon-val" class="w-full fantasy-input p-2 rounded text-sm font-bold">
+                                <option value="fa-solid fa-city">&#xf0f7; City / Settlement</option>
+                                <option value="fa-brands fa-fort-awesome">&#xf286; Castle / Fort</option>
+                                <option value="fa-solid fa-dungeon">&#xf6d9; Ruin / Dungeon</option>
+                                <option value="fa-solid fa-mountain">&#xf6fc; Mountain</option>
+                                <option value="fa-solid fa-tree">&#xf1bb; Forest</option>
+                                <option value="fa-solid fa-skull">&#xf54c; Danger Zone</option>
+                                <option value="fa-solid fa-gem">&#xf3a5; Point of Interest</option>
+                                <option value="fa-solid fa-star">&#xf005; Capital</option>
+                            </select>
+                        </div>
+
+                        <div id="legend-input-color" class="hidden">
+                            <label class="text-[9px] font-bold text-gray-600 uppercase font-heading tracking-widest block mb-1">Color Picker</label>
+                            <div class="flex items-center gap-3">
+                                <input type="color" id="legend-add-color-val" class="w-12 h-10 cursor-pointer rounded border border-gray-400" value="#16a34a">
+                                <span class="text-xs font-serif italic text-gray-600">Choose terrain color</span>
+                            </div>
+                        </div>
+
+                        <div id="legend-input-line" class="hidden">
+                            <label class="text-[9px] font-bold text-gray-600 uppercase font-heading tracking-widest block mb-1">Line Style</label>
+                            <div class="flex items-center gap-3 mb-2">
+                                <input type="color" id="legend-add-line-color" class="w-12 h-10 cursor-pointer rounded border border-gray-400" value="#475569">
+                                <label class="flex items-center gap-2 text-xs font-bold text-ink cursor-pointer">
+                                    <input type="checkbox" id="legend-add-line-dashed" class="w-4 h-4 accent-blood">
+                                    Dashed Line?
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-[9px] font-bold text-gray-600 uppercase font-heading tracking-widest block mb-1 mt-2">Definition / Label</label>
+                            <input type="text" id="legend-add-label" class="w-full fantasy-input p-2 rounded text-sm font-bold" placeholder="E.g., Elven Territory, Main Road">
+                        </div>
+                    </div>
+
+                    <button onclick="window.addLegendItem()" class="fantasy-btn w-full py-2.5 rounded text-[10px] uppercase font-bold tracking-widest mt-4">Add to Map Key</button>
+                </div>
+            </div>
+
+            <div class="flex justify-center mt-6 pt-4 border-t border-gray-300">
+                <button onclick="document.getElementById('legend-manager-modal').classList.add('hidden')" class="text-xs font-bold text-gray-600 uppercase tracking-widest hover:text-ink font-heading px-8 py-2 bg-gray-200 rounded">Close Manager</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT MAP METADATA MODAL -->
+    <div id="edit-map-modal" class="modal-overlay hidden z-[9000]">
+        <div class="modal-container text-center">
+            <h3 class="font-heading text-xl font-black text-blood uppercase tracking-widest mb-4 border-b border-gold pb-2">Edit Map Metadata</h3>
+            <div class="space-y-4 text-left">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-[10px] font-bold text-ink uppercase font-heading tracking-widest block mb-1">Region / Name</label>
+                        <input type="text" id="edit-map-name" class="w-full fantasy-input p-2.5 rounded font-bold font-heading mb-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-ink uppercase font-heading tracking-widest block mb-1">Map Classification</label>
+                        <select id="edit-map-type" class="w-full fantasy-input p-2.5 rounded text-sm font-bold">
+                            <option value="World">World Map</option>
+                            <option value="Continent">Continent</option>
+                            <option value="Region">Region / Territory</option>
+                            <option value="City">City</option>
+                            <option value="Town">Town</option>
+                            <option value="Village">Village</option>
+                            <option value="Settlement">Settlement</option>
+                            <option value="Dungeon">Dungeon / Interior</option>
+                            <option value="Battlemap">Battlemap</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold text-ink uppercase font-heading tracking-widest block mb-1">General Description</label>
+                    <textarea id="edit-map-desc" class="w-full fantasy-input p-3 rounded h-24 resize-none text-sm" placeholder="General description of the region..."></textarea>
+                </div>
+                <!-- IMAGE UPLOAD FIELDS FOR AUTO-GENERATED MAPS -->
+                <div class="bg-[rgba(139,90,43,0.1)] p-3 border border-gold/50 rounded border-dashed mt-4">
+                    <label class="text-[10px] font-black text-blood uppercase font-heading tracking-widest block mb-2 border-b border-gold/30 pb-1">Update Image Source (Optional)</label>
+                    <div class="mt-2 mb-3">
+                        <label class="text-[9px] font-bold text-gray-700 uppercase tracking-widest block mb-1">Paste Web Image Link</label>
+                        <input type="text" id="edit-map-url" class="w-full fantasy-input p-2 rounded text-sm" placeholder="Leave blank to keep current image...">
+                    </div>
+                    <div class="mt-2">
+                        <label class="text-[9px] font-bold text-gray-700 uppercase tracking-widest block mb-1">Upload Local File</label>
+                        <input type="file" id="edit-map-file" accept="image/*" class="w-full text-xs text-ink file:mr-4 file:py-1 file:px-3 file:rounded file:border-0 file:text-xs file:font-bold file:bg-blood file:text-white hover:file:bg-red-700 cursor-pointer">
+                    </div>
+                </div>
+            </div>
+            <div class="flex gap-3 font-heading mt-6 flex-col sm:flex-row">
+                <button onclick="window.deleteCurrentMap()" class="w-full sm:w-auto bg-transparent border-2 border-blood text-blood font-bold uppercase text-[10px] py-3 px-4 rounded hover:bg-red-50 transition-colors mb-2 sm:mb-0">Burn Map</button>
+                <div class="flex flex-1 gap-2">
+                    <button onclick="document.getElementById('edit-map-modal').classList.add('hidden')" class="flex-1 text-gray-600 font-bold uppercase text-[10px] border border-gray-400 rounded py-3 hover:bg-gray-200 transition-colors">Cancel</button>
+                    <button onclick="window.saveMapDetails()" class="flex-1 fantasy-btn text-white font-bold uppercase text-[10px] rounded py-3 shadow-md transition-colors">Save Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT PIN MODAL -->
+    <div id="edit-pin-modal" class="modal-overlay hidden z-[9000]">
+        <div class="modal-container text-center">
+            <h3 class="font-heading text-xl font-black text-blood uppercase tracking-widest mb-4 border-b border-gold pb-2">Edit Landmark</h3>
+            <div class="space-y-4 text-left">
+                <div>
+                    <label class="text-[10px] font-bold text-ink uppercase font-heading tracking-widest block mb-1">Landmark Name</label>
+                    <input type="text" id="edit-pin-name" class="w-full fantasy-input p-3 rounded font-bold uppercase tracking-widest mb-2 font-heading">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-[10px] font-bold text-ink uppercase font-heading tracking-widest block mb-1">Symbol / Icon</label>
+                        <select id="edit-pin-icon" class="w-full fantasy-input p-2.5 rounded text-sm">
+                            <option value="fa-solid fa-location-dot">Default Pin</option>
+                            <option value="fa-solid fa-city">City / Capital</option>
+                            <option value="fa-solid fa-house-chimney">Town / Village</option>
+                            <option value="fa-brands fa-fort-awesome">Castle / Fortress</option>
+                            <option value="fa-solid fa-dungeon">Dungeon / Ruin</option>
+                            <option value="fa-solid fa-mountain">Mountain / Peak</option>
+                            <option value="fa-solid fa-tree">Forest / Camp</option>
+                            <option value="fa-solid fa-water">Water / Lake</option>
+                            <option value="fa-solid fa-skull">Danger / Monster</option>
+                            <option value="fa-solid fa-gem">Magic / Treasure</option>
+                            <option value="fa-solid fa-anchor">Port / Harbor</option>
+                            <option value="fa-solid fa-archway">Portal / Gate</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-ink uppercase font-heading tracking-widest block mb-1">Marker Color</label>
+                        <select id="edit-pin-color" class="w-full fantasy-input p-2.5 rounded text-sm font-bold">
+                            <option value="#dc2626" style="color:#dc2626;">Blood Red</option>
+                            <option value="#2563eb" style="color:#2563eb;">Ocean Blue</option>
+                            <option value="#16a34a" style="color:#16a34a;">Forest Green</option>
+                            <option value="#ca8a04" style="color:#ca8a04;">Gold</option>
+                            <option value="#9333ea" style="color:#9333ea;">Royal Purple</option>
+                            <option value="#1f2937" style="color:#1f2937;">Ink Black</option>
+                            <option value="#f8fafc" style="color:#94a3b8; background:#1e293b;">White (for dark maps)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-[10px] font-bold text-ink uppercase font-heading tracking-widest block mb-1 mt-2">Discovery Notes & Lore</label>
+                    <textarea id="edit-pin-desc" class="w-full fantasy-input p-3 rounded h-24 resize-none"></textarea>
+                </div>
+            </div>
+            <div class="flex gap-3 font-heading mt-6">
+                <button onclick="document.getElementById('edit-pin-modal').classList.add('hidden')" class="flex-1 text-gray-600 font-bold uppercase text-[10px] border border-gray-400 rounded py-3 hover:bg-gray-200 transition-colors">Cancel</button>
+                <button onclick="window.savePinEdit()" class="flex-1 fantasy-btn text-white font-bold uppercase text-[10px] rounded py-3 shadow-md transition-colors">Save Details</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drag and Drop Upload Overlay -->
+    <div id="drag-drop-overlay">
+        <i class="fa-solid fa-map text-7xl text-gold mb-4 animate-bounce"></i>
+        <h2 class="font-heading text-3xl font-black text-white uppercase tracking-widest drop-shadow-lg">Drop Image to Forge Map</h2>
+    </div>
+
+    <script type="module" src="js/maps.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="../../assets/handbook-nav.js"></script>
+    <script src="../../assets/nav-groups.js"></script>
+    <script type="module" src="../../assets/terminology.js"></script>
+    <script type="module" src="../../assets/system-ui.js"></script>
+</body>
+</html>

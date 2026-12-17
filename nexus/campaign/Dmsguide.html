@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data: blob:; media-src * data: blob:; connect-src 'self' https://*.googleapis.com https://*.google.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://*.firebasestorage.app https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script src="../../assets/security.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dungeon Master's Guide</title>
+    
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script src="../../assets/tailwind-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link rel="stylesheet" href="../../assets/theme.css">
+    <link rel="stylesheet" href="css/howtoplay.css">
+    <link rel="stylesheet" href="css/books.css">
+    <link rel="stylesheet" href="css/empty-book.css">
+    <link rel="stylesheet" href="css/print.css">
+    <script src="js/print-book.js" defer></script>
+    <link rel="stylesheet" href="css/tome.css">
+    <link rel="icon" type="image/x-icon" href="../../assets/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+    <meta name="theme-color" content="#1a110b">
+    <script src="/assets/pwa.js" defer></script>
+    <link rel="stylesheet" href="../../assets/hovercards.css">
+</head>
+<body data-book="dmguide" class="dm-mode-active">
+
+    <div id="toast" class="phb-toast">Saved</div>
+
+    <!-- FLOATING TEXT FORMATTING TOOLBAR -->
+    <div id="floating-formatting-bar" class="floating-formatting-bar">
+        <span class="fmt-label"><i class="fa-solid fa-pen-nib mr-1"></i> Format Text</span>
+        <div class="fmt-btn-group">
+            <button type="button" onclick="window.applyTextFormat('bold')" title="Bold (Ctrl+B)"><i class="fa-solid fa-bold"></i></button>
+            <button type="button" onclick="window.applyTextFormat('italic')" title="Italic (Ctrl+I)"><i class="fa-solid fa-italic"></i></button>
+            <button type="button" onclick="window.applyTextFormat('underline')" title="Underline (Ctrl+U)"><i class="fa-solid fa-underline"></i></button>
+        </div>
+    </div>
+
+    <!-- INITIAL LOADER -->
+    <div id="initial-loading" class="fixed inset-0 bg-[#0d0906] flex flex-col items-center justify-center z-[200000] transition-opacity duration-300">
+        <i class="fa-solid fa-book-open fa-bounce text-5xl text-amber-500 mb-4"></i>
+        <h2 class="font-heading text-xl text-amber-100 tracking-widest uppercase">Opening DM's Guide...</h2>
+    </div>
+
+    <!-- MAIN APP LAYOUT -->
+    <div class="tome-layout">
+        
+        <!-- LEFT SIDE TABLE OF CONTENTS -->
+        <aside class="toc-sidebar">
+            <div class="toc-header">
+                <h2>DM'S GUIDE CONTENTS</h2>
+                <p class="toc-subtitle">Drag or use arrows to reorder</p>
+                <div class="phb-header-divider"></div>
+            </div>
+
+            <!-- DYNAMIC CONTENTS LIST -->
+            <nav id="toc-list" class="toc-list-wrapper"></nav>
+
+            <!-- DM ADD PAGE BUTTONS & RETURN BUTTON -->
+            <div class="p-4 border-t border-amber-900/60 space-y-2 bg-[#120b07]">
+                <button type="button" onclick="window.addNewPage('2-column')" class="toc-add-btn">+ Standard Page</button>
+                <button type="button" onclick="window.addNewPage('full-image')" class="toc-add-btn">+ Full Art Page</button>
+                <button type="button" onclick="window.addNewPage('cover')" class="toc-add-btn">+ Hardcover Front</button>
+                <button type="button" onclick="window.importPdf()" class="toc-add-btn"><i class="fa-solid fa-file-pdf"></i> Import PDF</button>
+                <button type="button" onclick="window.printBook()" class="toc-add-btn"><i class="fa-solid fa-print"></i> Print / PDF</button>
+                
+                <button type="button" 
+                        onclick="const params = new URLSearchParams(window.location.search); const id = params.get('id') || params.get('campaignId') || 'demo_campaign'; window.location.href = 'archive.html?id=' + encodeURIComponent(id);" 
+                        class="toc-return-btn">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Return to Archives
+                </button>
+            </div>  
+        </aside>
+
+        <!-- BOOK PAGE DISPLAY CANVAS -->
+        <main id="book-canvas" class="book-canvas"></main>
+    </div>
+
+    <script type="module" src="js/guide.js"></script>
+    <script type="module" src="js/navigation.js"></script>
+    <script type="module" src="../../assets/terminology.js"></script>
+    <script type="module" src="../../assets/system-ui.js"></script>
+    <script type="module" src="../../assets/hovercards.js"></script>
+</body>
+</html>

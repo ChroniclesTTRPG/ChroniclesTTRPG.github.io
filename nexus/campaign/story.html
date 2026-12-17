@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data: blob:; media-src * data: blob:; connect-src 'self' https://*.googleapis.com https://*.google.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://*.firebasestorage.app https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script src="../../assets/security.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronicles - The Book</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link rel="stylesheet" href="../../assets/theme.css">
+    <link rel="stylesheet" href="css/story.css">
+    <link rel="icon" type="image/x-icon" href="../../assets/favicon/favicon.ico">
+    <meta name="theme-color" content="#1a110b">
+    <script src="/assets/pwa.js" defer></script>
+</head>
+<body class="story-body">
+    <div id="toast" class="toast">Message</div>
+
+    <p id="story-loading" class="story-loading"><i class="fa-solid fa-book-open fa-beat"></i> Finding your book on the shelf&hellip;</p>
+
+    <!-- HOMEBREW SETUP: a blank campaign asks its storyteller a few questions first -->
+    <main id="setup-stage" class="stage" hidden>
+        <form id="setup-form" class="setup" autocomplete="off">
+            <p class="eyebrow">Before the first page</p>
+            <h2 class="pg-title">Tell the book about your world</h2>
+            <p class="hint">Your game system starts blank. Answer what you like; every answer can be changed later.</p>
+            <label>What is the campaign called?<input id="su-name" maxlength="80" required></label>
+            <label>What do you call the peoples heroes come from? <small>One of them, e.g. Race, Clan, Bloodline</small><input id="su-peoples" maxlength="30" placeholder="Lineage"></label>
+            <label>What do you call a hero's calling? <small>One of them, e.g. Class, Path, Trade</small><input id="su-calling" maxlength="30" placeholder="Vocation"></label>
+            <fieldset><legend>Who can heroes be? <small>Optional. One per line, parts separated by |. You can add more later in the Workshop.</small></legend>
+                <label>Peoples <small>Name | short description | ability bonus, e.g. STR +1, CON +1</small><textarea id="su-pl" rows="3" placeholder="Stoneborn | Hardy folk of the deep mountains | CON +2&#10;Reedwalker | Quiet river wanderers | DEX +1, WIS +1"></textarea></label>
+                <label>Callings <small>Name | short description | hit die | saving throws</small><textarea id="su-cl" rows="3" placeholder="Wayfinder | Guides who read the land | d8 | DEX, WIS&#10;Ironhand | Front-line defenders | d10 | STR, CON"></textarea></label>
+                <label>Backgrounds <small>Name | short description | skills</small><textarea id="su-bl" rows="3" placeholder="Ferryman | You carried travelers across the river | Survival, Persuasion"></textarea></label>
+            </fieldset>
+            <label>How common is magic?
+                <select id="su-magic"><option value="common">Common: spellcasters are everywhere</option><option value="rare">Rare: few can wield it</option><option value="none">None: a world without magic</option></select></label>
+            <fieldset><legend>What are the coins called? <small>Each is worth 10 of the next</small></legend>
+                <div class="coins"><input id="su-c1" maxlength="20" placeholder="Platinum"><input id="su-c2" maxlength="20" placeholder="Gold"><input id="su-c3" maxlength="20" placeholder="Silver"><input id="su-c4" maxlength="20" placeholder="Copper"></div>
+                <p class="hint">Richest first. Leave blank to keep the standard names.</p></fieldset>
+            <button class="story-btn story-btn-lg" type="submit"><i class="fa-solid fa-feather-pointed"></i> Begin writing</button>
+        </form>
+    </main>
+
+    <!-- THE CLOSED BOOK -->
+    <main id="cover-stage" class="stage" hidden>
+        <article id="cover" class="cover" aria-label="Book cover">
+            <div class="cover-frame">
+                <p class="cover-kicker" id="cover-kicker">A Chronicle of the Realm</p>
+                <h1 id="cover-title" class="cover-title">&nbsp;</h1>
+                <div class="cover-orn" aria-hidden="true">&#10086;</div>
+                <p id="cover-by" class="cover-by"></p>
+                <p id="cover-epigraph" class="cover-epigraph"></p>
+                <button id="open-book" class="story-btn story-btn-lg" type="button"><i class="fa-solid fa-book-open"></i> <span id="open-label">Open the Book</span></button>
+            </div>
+        </article>
+    </main>
+
+    <!-- THE OPEN BOOK -->
+    <main id="spread-stage" class="stage" hidden>
+        <div class="spread">
+            <section class="pg pg-left">
+                <p class="eyebrow">Prologue</p>
+                <h2 id="pro-title" class="pg-title"></h2>
+                <p id="pro-welcome" class="welcome"></p>
+                <div id="pro-desc" class="dropcap"></div>
+                <dl id="pro-facts" class="facts"></dl>
+                <div id="pro-share" class="share" hidden>
+                    <p class="eyebrow">Pass this book to your party</p>
+                    <div class="share-row"><code id="share-code"></code><button id="copy-code" class="story-btn" type="button"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                    <p class="hint">Friends enter this code on the Realms page to join.</p>
+                </div>
+                <div id="pro-steps" class="steps" hidden>
+                    <p class="eyebrow">Your first steps</p>
+                    <ol id="steps-list"></ol>
+                </div>
+                <div class="pg-foot">
+                    <a id="back-realms" class="story-link" href="../nexus.html"><i class="fa-solid fa-arrow-left"></i> All realms</a>
+                    <button id="close-book" class="story-link" type="button"><i class="fa-solid fa-book"></i> Close the book</button>
+                </div>
+            </section>
+            <section class="pg pg-right">
+                <p class="eyebrow">Table of Contents</p>
+                <div id="contents"></div>
+                <p id="colophon" class="colophon" hidden>This work includes material from the System Reference Document 5.1 by Wizards of the Coast LLC, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
+            </section>
+        </div>
+    </main>
+
+    <script type="module" src="js/story.js"></script>
+    <script src="js/navigation.js"></script>
+    <script type="module" src="../../assets/terminology.js"></script>
+    <script type="module" src="../../assets/system-ui.js"></script>
+    <script type="module" src="../../assets/reminders.js"></script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data: blob:; media-src * data: blob:; connect-src 'self' https://*.googleapis.com https://*.google.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://*.firebasestorage.app https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script src="../../assets/security.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronicles - Landmarks</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script src="../../assets/tailwind-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link rel="stylesheet" href="../../assets/theme.css">
+    <link rel="stylesheet" href="css/landmarks.css">
+    <link rel="icon" type="image/x-icon" href="../../assets/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+    <meta name="theme-color" content="#1a110b">
+    <script src="/assets/pwa.js" defer></script>
+    <script src="../../assets/deeplink.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col items-center">
+
+    <div id="toast" class="toast">Message</div>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightbox-modal" class="fixed inset-0 bg-black/95 z-[9000] hidden flex flex-col items-center justify-center p-4 transition-all duration-300">
+        <button onclick="window.closeLightbox()" class="absolute top-4 right-4 text-parchment text-3xl font-bold hover:text-gold z-[9100] drop-shadow-md">✕</button>
+        <div id="lightbox-content" class="w-full h-full flex items-center justify-center"></div>
+    </div>
+
+    <!-- Initial Loading State -->
+    <div id="initial-loading" class="flex flex-col items-center justify-center h-screen fade-in w-full text-center">
+        <i class="fa-solid fa-compass fa-spin text-6xl text-gold mb-6"></i>
+        <h2 class="font-heading text-2xl text-parchment animate-pulse">Charting the Map...</h2>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div id="dashboard-screen" class="min-h-screen p-4 md:p-8 hidden w-full">
+        <div class="max-w-7xl mx-auto">
+            <!-- HEADER & NAVIGATION -->
+            <header class="flex flex-col items-center md:items-start md:flex-row justify-between mb-8 border-b border-gray-700 pb-6 gap-6 relative">
+                <div class="absolute -bottom-1.5 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-gray-700 to-transparent opacity-50"></div>
+                
+                <div class="text-center md:text-left w-full md:w-auto">
+                    <h1 id="main-campaign-title" class="text-4xl md:text-5xl text-gold font-bold mb-1 font-heading tracking-tight leading-none drop-shadow-md">Chronicles</h1>
+                    <div class="flex flex-col md:flex-row items-center gap-3 mt-2">
+                        <p class="text-gray-500 text-xs uppercase tracking-[0.2em] font-bold font-heading">Cartography & Landmarks</p>
+                        <div class="bg-black bg-opacity-60 border border-gray-700 px-3 py-1 rounded flex items-center gap-2 shadow-inner">
+                            <span class="w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_5px_#22c55e]"></span>
+                            <span id="user-display-name" class="text-[10px] font-black text-gray-400 uppercase tracking-widest font-heading">Guest</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center md:items-end gap-4 w-full md:w-auto mt-4 md:mt-0">
+                    <div class="flex items-center gap-4">
+                        <button onclick="try { window.location.href='../nexus.html' } catch(e) { window.showToast('Redirects disabled in preview.') }" class="fantasy-btn-alt px-4 py-1.5 text-xs rounded !border-gray-600 !text-gray-400 hover:!text-white"><i class="fa-solid fa-arrow-left mr-2"></i>Nexus</button>
+                    </div>
+
+                    <nav id="main-nav" class="flex gap-4 md:gap-6 items-center w-full overflow-x-auto scrollbar-hide pb-2 px-2 md:px-0 md:pb-0 justify-start md:justify-end mt-2">
+                        <a href="#" onclick="window.routeTo('characters.html'); return false;" class="nav-link">Party</a>
+                        <a href="#" onclick="window.routeTo('npcs.html'); return false;" class="nav-link">NPCs</a>
+                        <a href="#" onclick="window.routeTo('beasts.html'); return false;" class="nav-link">Bestiary</a>
+                        <a href="#" onclick="window.routeTo('backpack.html'); return false;" class="nav-link">Backpack</a>
+                        <a href="#" onclick="window.routeTo('handbook.html'); return false;" class="nav-link">Handbook</a>
+                        <a href="#" onclick="window.routeTo('landmarks.html'); return false;" class="nav-link active">Landmarks</a>
+                        <a href="#" onclick="window.routeTo('graveyard.html'); return false;" class="nav-link">Graveyard</a>
+                    </nav>
+                </div>
+            </header>
+
+            <!-- TABS & ACTIONS ROW -->
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-10 gap-6">
+                <!-- Dynamic Region Tabs -->
+                <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto" id="region-tabs-container">
+                    <button onclick="window.setRegionFilter('all')" class="region-tab active" id="tab-all">All</button>
+                    <!-- Generated Tabs Go Here -->
+                </div>
+
+                <!-- Titles & Add Button -->
+                <div class="flex flex-col items-start lg:items-end w-full lg:w-auto">
+                    <div class="flex items-center justify-between w-full lg:w-auto gap-6 mb-2">
+                        <h2 class="font-heading text-3xl font-black text-gold uppercase tracking-widest drop-shadow">Landmarks</h2>
+                        <button id="add-landmark-btn" onclick="window.addLandmark()" class="hidden fantasy-btn px-5 py-2.5 rounded text-[10px]">+ New Landmark</button>
+                    </div>
+                    <p class="font-heading text-[10px] text-gray-500 font-bold uppercase tracking-[0.2em] border-b border-gray-800 pb-1 w-full lg:w-auto text-left lg:text-right">Known Discoveries</p>
+                </div>
+            </div>
+
+            <!-- MASONRY GRID -->
+            <div id="landmarks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 items-start">
+                <!-- Cards populate here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- PERSONAL LORE MODAL (PC / CHARACTER BOUND) -->
+    <div id="personal-lore-modal" class="modal-overlay hidden">
+        <div class="parchment-card p-6 w-full max-w-md shadow-2xl flex flex-col gap-4">
+            <h3 class="font-heading text-xl font-bold text-purple-900 uppercase border-b border-purple-800/40 pb-2"><i class="fa-solid fa-scroll mr-2"></i> Personal Lore & Connection</h3>
+            <p class="text-xs text-ink font-serif italic mb-1">Write your character's personal memories, backstory, or deep understanding of this area. Only you and the DM will see this entry.</p>
+            <form onsubmit="window.savePersonalLore(event)" class="flex flex-col gap-3 font-serif text-sm">
+                <input type="hidden" id="lore-landmark-id">
+                
+                <div>
+                    <label class="block font-heading text-xs font-bold uppercase text-purple-900 mb-1">Character Lore Notes</label>
+                    <textarea id="lore-text" rows="5" class="w-full bg-white/70 border border-purple-800/40 rounded p-2 text-ink focus:outline-none focus:border-purple-800" placeholder="What does your character know, remember, or feel about this landmark?" required></textarea>
+                </div>
+
+                <div class="flex gap-3 mt-2 font-heading">
+                    <button type="button" onclick="document.getElementById('personal-lore-modal').classList.add('hidden')" class="flex-1 bg-transparent text-ink border border-ink py-2.5 rounded font-bold uppercase text-xs hover:bg-ink hover:text-parchment transition-colors">Cancel</button>
+                    <button type="submit" class="flex-1 bg-purple-800 text-parchment py-2.5 rounded text-xs font-bold uppercase hover:bg-purple-900 shadow">Save Lore</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- SUBMIT DISCOVERY NOTE MODAL (PLAYERS & DMS) -->
+    <div id="add-note-modal" class="modal-overlay hidden">
+        <div class="parchment-card p-6 w-full max-w-md shadow-2xl flex flex-col gap-4">
+            <h3 class="font-heading text-xl font-bold text-blood uppercase border-b border-gold pb-2">Propose Area Discovery Note</h3>
+            <p class="text-xs text-ink font-serif italic mb-1">Submit notes about cities, towns, villages, ruins, or planes discovered here. Notes will be reviewed by the DM before becoming official Known Discoveries.</p>
+            <form onsubmit="window.saveDiscoveryNote(event)" class="flex flex-col gap-3 font-serif text-sm">
+                <input type="hidden" id="note-landmark-id">
+                
+                <div>
+                    <label class="block font-heading text-xs font-bold uppercase text-ink mb-1">Discovery / Note Details</label>
+                    <textarea id="note-text" rows="4" class="w-full bg-white/70 border border-gold rounded p-2 text-ink focus:outline-none focus:border-blood" placeholder="Describe the city, town, village, ruin, plane, or secret found in this area..." required></textarea>
+                </div>
+
+                <div class="flex gap-3 mt-2 font-heading">
+                    <button type="button" onclick="document.getElementById('add-note-modal').classList.add('hidden')" class="flex-1 bg-transparent text-ink border border-ink py-2.5 rounded font-bold uppercase text-xs hover:bg-ink hover:text-parchment transition-colors">Cancel</button>
+                    <button type="submit" class="flex-1 fantasy-btn py-2.5 rounded text-xs uppercase">Submit Note</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADD REGION MODAL WITH PUBLIC/PRIVATE TOGGLE (DM / ADMIN ONLY) -->
+    <div id="add-region-modal" class="modal-overlay hidden">
+        <div class="parchment-card p-6 w-full max-w-sm text-center">
+            <h3 class="font-heading text-xl font-bold text-blood uppercase mb-2 border-b border-gold pb-2">Add New Region</h3>
+            <p class="text-xs text-ink font-serif mb-4 italic">Set a region name and choose whether it starts as Public or Private (Secret until discovered).</p>
+            
+            <div class="text-left flex flex-col gap-3 font-serif text-sm mb-4">
+                <div>
+                    <label class="block font-heading text-xs font-bold uppercase text-ink mb-1">Region Name</label>
+                    <input type="text" id="new-region-name" class="w-full bg-white/70 border border-gold rounded p-2.5 uppercase text-sm font-bold text-ink focus:outline-none focus:border-blood" placeholder="e.g. Havendor, Shadow Plane">
+                </div>
+
+                <div>
+                    <label class="block font-heading text-xs font-bold uppercase text-ink mb-1">Region Visibility</label>
+                    <select id="new-region-visibility" class="w-full bg-white/70 border border-gold rounded p-2 text-ink font-heading text-xs uppercase focus:outline-none focus:border-blood">
+                        <option value="public">Public (Visible to All)</option>
+                        <option value="private">Private (Secret / Hidden until Discovered)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex gap-3 font-heading">
+                <button onclick="document.getElementById('add-region-modal').classList.add('hidden')" class="flex-1 text-gray-600 font-bold uppercase text-[10px] border border-gray-400 rounded py-2.5 hover:bg-gray-200 transition-colors">Cancel</button>
+                <button onclick="window.confirmAddRegion()" class="flex-1 fantasy-btn text-[10px] rounded py-2.5 uppercase">Create Region</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT LANDMARK MODAL (DM / ADMIN ONLY) -->
+    <div id="edit-landmark-modal" class="modal-overlay hidden">
+        <div class="parchment-card p-6 w-full max-w-lg shadow-2xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+            <h3 class="font-heading text-2xl font-black text-blood uppercase border-b border-gold pb-2">Edit Landmark</h3>
+            <form id="edit-landmark-form" onsubmit="window.saveLandmarkEdit(event)" class="flex flex-col gap-3 font-serif text-sm">
+                <input type="hidden" id="edit-id">
+                
+                <div>
+                    <label class="block font-heading text-xs font-bold uppercase text-ink mb-1">Landmark Name</label>
+                    <input type="text" id="edit-name" class="w-full bg-white/70 border border-gold rounded p-2 text-ink focus:outline-none focus:border-blood" required>
+                </div>
+
+                <div>
+                    <label class="block font-heading text-xs font-bold uppercase text-ink mb-1">Region</label>
+                    <input type="text" id="edit-region" class="w-full bg-white/70 border border-gold rounded p-2 text-ink focus:outline-none focus:border-blood">
+                </div>
+
+                <div>
+                    <label class="block font-heading text-xs font-bold uppercase text-ink mb-1">Asset URL (Image/Video)</label>
+                    <input type="text" id="edit-artUrl" class="w-full bg-white/70 border border-gold rounded p-2 text-ink focus:outline-none focus:border-blood" placeholder="https://...">
+                </div>
+
+                <div>
+                    <label class="block font-heading text-xs font-bold uppercase text-ink mb-1">Quote</label>
+                    <textarea id="edit-quote" rows="2" class="w-full bg-white/70 border border-gold rounded p-2 text-ink focus:outline-none focus:border-blood" placeholder="A thematic quote..."></textarea>
+                </div>
+
+                <div>
+                    <label class="block font-heading text-xs font-bold uppercase text-ink mb-1">Regional Description</label>
+                    <textarea id="edit-desc" rows="4" class="w-full bg-white/70 border border-gold rounded p-2 text-ink focus:outline-none focus:border-blood" placeholder="Detailed region info..."></textarea>
+                </div>
+
+                <div>
+                    <label class="block font-heading text-xs font-bold uppercase text-ink mb-1">Tags (Comma Separated)</label>
+                    <input type="text" id="edit-tags" class="w-full bg-white/70 border border-gold rounded p-2 text-ink focus:outline-none focus:border-blood" placeholder="Forest, Danger, Ruins">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-heading text-xs font-bold uppercase text-ink mb-1">Visibility</label>
+                        <select id="edit-visibility" class="w-full bg-white/70 border border-gold rounded p-2 text-ink focus:outline-none focus:border-blood font-heading text-xs uppercase">
+                            <option value="public">Public</option>
+                            <option value="unpublished">Draft</option>
+                            <option value="private">Private</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-heading text-xs font-bold uppercase text-ink mb-1">Bound Character (PC)</label>
+                        <select id="edit-linkedUsername" class="w-full bg-white/70 border border-gold rounded p-2 text-ink font-heading text-xs uppercase focus:outline-none focus:border-blood">
+                            <option value="">-- None (Unbound) --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex gap-3 mt-4 font-heading">
+                    <button type="button" onclick="document.getElementById('edit-landmark-modal').classList.add('hidden')" class="flex-1 bg-transparent text-ink border border-ink py-2.5 rounded font-bold uppercase text-xs hover:bg-ink hover:text-parchment transition-colors">Cancel</button>
+                    <button type="submit" class="flex-1 fantasy-btn py-2.5 rounded text-xs uppercase">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- PRIVATE LINK MODAL -->
+    <div id="private-link-modal" class="modal-overlay hidden">
+        <div class="parchment-card p-8 w-full max-w-sm text-center">
+            <h3 class="font-heading text-xl font-bold text-purple-800 uppercase mb-2 border-b border-purple-800/30 pb-2">Bind Character Identity</h3>
+            <p class="text-xs text-ink font-serif mb-4 italic">Select the PC whose origins or personal ties are connected to this landmark.</p>
+            
+            <select id="private-target-user-select" class="w-full bg-white/70 border border-purple-800/50 rounded p-3 mb-6 text-center text-sm font-bold text-ink focus:outline-none focus:border-purple-800 font-heading uppercase">
+                <option value="">-- Select Character --</option>
+            </select>
+
+            <div class="flex gap-3 font-heading">
+                <button onclick="document.getElementById('private-link-modal').classList.add('hidden')" class="flex-1 text-gray-600 font-bold uppercase text-[10px] border border-gray-400 rounded py-2.5 hover:bg-gray-200 transition-colors">Cancel</button>
+                <button onclick="window.confirmPrivateBind()" class="flex-1 bg-purple-800 text-parchment font-bold uppercase text-[10px] rounded py-2.5 hover:bg-purple-900 shadow-md transition-colors">Confirm Bind</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PURGE MODAL -->
+    <div id="del-modal" class="modal-overlay hidden">
+        <div class="parchment-card p-8 max-w-sm w-full text-center border-2 !border-blood shadow-2xl">
+            <h3 class="font-heading font-black text-2xl text-blood uppercase tracking-widest mb-2">Obliterate Map Marker</h3>
+            <p class="font-serif italic text-ink mb-6 text-sm">This geographical data will be permanently erased from the archives.</p>
+            <div class="flex flex-col gap-3 font-heading">
+                <button id="confirm-del-btn" onclick="window.executeDelete()" class="w-full bg-blood text-parchment py-3 rounded border border-gold font-bold uppercase text-xs shadow transition-colors hover:bg-red-800">Confirm Erasure</button>
+                <button onclick="document.getElementById('del-modal').classList.add('hidden')" class="w-full bg-transparent text-ink border border-ink py-3 rounded font-bold uppercase text-xs transition-colors hover:bg-ink hover:text-parchment">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/landmarks.js"></script>
+    <script type="module" src="js/navigation.js"></script>
+        <script src="../../assets/handbook-nav.js"></script>
+    <script src="../../assets/nav-groups.js"></script>
+    <script type="module" src="../../assets/terminology.js"></script>
+    <script type="module" src="../../assets/system-ui.js"></script>
+</body>
+</html>

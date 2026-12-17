@@ -1,0 +1,30 @@
+/* Legal & utility pages — theme.css supplies palette, fonts, buttons, parchment. */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+.site-header {
+    border-bottom: 1px solid var(--c-gold-dark);
+    background: rgba(0,0,0,.45);
+    backdrop-filter: blur(4px);
+}
+.site-header .inner { max-width: 56rem; margin: 0 auto; padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { font-family: var(--font-heading); font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--c-gold); text-decoration: none; font-size: 1.05rem; }
+.brand i { margin-right: .5rem; }
+.site-header nav a { font-family: var(--font-heading); font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--c-parchment); opacity: .75; text-decoration: none; margin-left: 1.25rem; }
+.site-header nav a:hover, .site-header nav a[aria-current] { opacity: 1; color: var(--c-gold); }
+
+main.legal { flex: 1; width: 100%; max-width: 56rem; margin: 2rem auto 3rem; padding: 0 1.25rem; }
+.legal-card { padding: 2.5rem; line-height: 1.7; }
+.legal-card h1 { font-family: var(--font-heading); font-size: 2.25rem; font-weight: 900; color: var(--c-ink); margin: 0 0 .25rem; }
+.legal-card .updated { font-style: italic; opacity: .7; font-size: .9rem; margin-bottom: 1rem; }
+.legal-card h2 { font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: var(--c-blood); margin: 1.75rem 0 .4rem; }
+.legal-card ul { padding-left: 1.25rem; list-style: disc; margin: .5rem 0; }
+.legal-card a { color: var(--c-blood); text-decoration: underline; font-weight: 600; }
+.legal-card .note { background: rgba(122,27,27,.08); border-left: 4px solid var(--c-blood); padding: .75rem 1rem; margin: 1rem 0; font-size: .9rem; }
+
+.site-footer { text-align: center; padding: 1.5rem; font-size: .85rem; color: var(--c-parchment); opacity: .7; border-top: 1px solid var(--c-gold-dark); }
+.site-footer a { color: var(--c-gold); }
+
+.center-page { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3rem 1.25rem; }
+.center-page h1 { font-family: var(--font-heading); font-weight: 900; font-size: clamp(3rem, 12vw, 6rem); color: var(--c-gold); text-shadow: 0 0 25px rgba(122,27,27,.7); margin: 0; }
+.center-page h2 { font-family: var(--font-heading); font-size: 1.5rem; color: var(--c-parchment); margin: .5rem 0 1rem; }
+.center-page p { max-width: 32rem; opacity: .85; margin-bottom: 2rem; }
+.center-page .fantasy-btn { display: inline-block; padding: .75rem 2rem; text-decoration: none; }

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src * data: blob:; media-src * data: blob:; connect-src 'self' https://*.googleapis.com https://*.google.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://*.firebasestorage.app https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script src="../assets/security.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronicles of the Realm — Build &amp; Share Your D&amp;D Campaigns</title>
+    <meta name="description" content="A free home for your Dungeons &amp; Dragons campaigns. Create your own or homebrew worlds, run sessions, and join a community of players and Dungeon Masters.">
+    <meta property="og:title" content="Chronicles of the Realm">
+    <meta property="og:description" content="Create, run and share D&amp;D campaigns — free, with a community of adventurers.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script src="../assets/tailwind-config.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+    <link rel="stylesheet" href="../assets/theme.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/x-icon" href="../assets/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../assets/favicon/site.webmanifest">
+    <meta name="theme-color" content="#1a110b">
+    <script src="/assets/pwa.js" defer></script>
+</head>
+<body class="font-serif antialiased w-screen h-screen">
+
+    <!-- ===== Cinematic background (persistent) ===== -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+            <!-- Sky Gradient -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#140a08] via-[#1f120e] to-[#0a0604]"></div>
+        
+            <!-- Glowing Amber Moon -->
+            <div class="absolute top-[15%] right-[25%] md:right-[35%] w-48 h-48 md:w-72 md:h-72 rounded-full filter blur-[10px] mix-blend-screen opacity-60" style="background: radial-gradient(circle, #c5a059 0%, rgba(197,160,89,0.3) 55%, transparent 72%)"></div>
+            <div class="absolute top-[18%] right-[27%] md:right-[37%] w-36 h-36 md:w-56 md:h-56 bg-[#f1e5c5] rounded-full opacity-80 shadow-[0_0_100px_rgba(197,160,89,0.5)]"></div>
+
+            <!-- Overlays -->
+            <div class="pattern-overlay"></div>
+            <div class="ambient-fog"></div>
+            <div class="scanlines"></div>
+            <div class="vignette"></div>
+
+            <!-- Procedural Ruins SVG -->
+            <svg class="absolute bottom-0 right-0 w-[110%] md:w-[85%] h-[85%] md:h-[95%] text-[#0a0604] fill-current opacity-90" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMax slice">
+                <!-- Distant Mountains/Hills -->
+                <path d="M0 720 Q 350 640, 700 700 T 1200 680 L 1200 900 L 0 900 Z" fill="#0f0806" />
+                <path d="M0 760 Q 250 710, 500 750 T 1200 730 L 1200 900 L 0 900 Z" fill="#140a08" />
+
+                <!-- Gnarled Dead Tree (Left) -->
+                <path d="M-50 800 Q 20 650, 40 500 T 100 200 Q 110 180, 95 160 T 70 210 Q 90 280, 50 450 T -50 800" fill="#0a0504" />
+            
+                <!-- Right Tree & Crows -->
+                <path d="M1200 600 Q 1050 450, 1020 300 T 950 150 Q 940 100, 910 80 T 890 120 Q 920 180, 960 300 Q 940 280, 910 250 T 830 220 Q 860 260, 930 330 T 1200 600" fill="#080403" />
+                <path d="M913 243 Q 910 235, 915 233 Q 923 234, 920 243 Z" fill="#000" />
+                <path d="M915 240 L 925 242 L 918 245 Z" fill="#000" />
+                <path d="M843 218 Q 840 210, 845 208 Q 853 209, 850 218 Z" fill="#000" />
+
+                <!-- Left Cathedral Gothic Wall -->
+                <path d="M200 850 L 200 400 Q 200 300, 280 250 L 400 250 Q 480 300, 480 400 L 480 850 Z" fill="#0d0705"/>
+                <!-- Inner Arch details -->
+                <path d="M230 850 L 230 420 Q 230 350, 280 310 L 400 310 Q 450 350, 450 420 L 450 850 Z" fill="#080403" />
+            
+                <!-- Stained glass rosette window -->
+                <circle cx="340" cy="450" r="75" fill="#140a08" stroke="#0a0504" stroke-width="8" />
+                <path d="M340 375 L 340 525 M 265 450 L 415 450 M 287 397 L 393 503 M 287 503 L 393 397" stroke="#080403" stroke-width="4" />
+                <circle cx="340" cy="450" r="35" fill="none" stroke="#0a0504" stroke-width="6" />
+            
+                <!-- Battlements & Pillars -->
+                <path d="M480 700 L 520 620 L 560 620 L 560 850 Z" fill="#0d0705" />
+            
+                <!-- Triple Gothic Arches -->
+                <path d="M560 850 L 560 520 Q 560 440, 610 400 Q 660 440, 660 520 L 660 850 Z" fill="#0d0705" />
+                <path d="M660 850 L 660 480 Q 660 400, 710 360 Q 760 400, 760 480 L 760 850 Z" fill="#0d0705" />
+                <path d="M760 850 L 760 520 Q 760 440, 810 400 Q 860 440, 860 520 L 860 850 Z" fill="#0d0705" />
+
+                <!-- Inner hollows for depth -->
+                <path d="M575 850 L 575 530 Q 575 470, 610 430 Q 645 470, 645 530 L 645 850 Z" fill="#080403" />
+                <path d="M675 850 L 675 490 Q 675 430, 710 390 Q 745 430, 745 490 L 745 850 Z" fill="#050201" />
+                <path d="M775 850 L 775 530 Q 775 470, 810 430 Q 845 470, 845 530 L 845 850 Z" fill="#080403" />
+
+                <!-- Right crumbling walls -->
+                <path d="M860 850 L 860 560 Q 860 480, 920 450 L 1000 450 L 1000 850 Z" fill="#0d0705" />
+                <path d="M885 850 L 885 590 L 975 590 L 975 850 Z" fill="#080403" />
+
+                <!-- Campfire base stones -->
+                <circle cx="710" cy="815" r="22" fill="#050201" />
+            </svg>
+
+            <!-- Dynamic Campfire -->
+            <div class="campfire-core absolute bottom-[8%] right-[38%] md:right-[40.2%] w-16 h-16 bg-gradient-to-t from-red-600 via-amber-600 to-yellow-500 rounded-full filter blur-xl opacity-80 z-10"></div>
+        
+            <!-- Floating Embers -->
+            <div class="ember"></div>
+            <div class="ember"></div>
+            <div class="ember"></div>
+            <div class="ember"></div>
+            <div class="ember"></div>
+        </div>
+
+    <!-- ===== Global modal ===== -->
+    <div id="modal-container" class="fixed inset-0 bg-black/80 z-[100] flex items-center justify-center hidden backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="parchment-bg p-8 max-w-sm w-full mx-4 text-center">
+            <h3 id="modal-title" class="font-heading text-2xl font-bold text-blood mb-4">Notice</h3>
+            <p id="modal-message" class="text-ink mb-6" aria-live="assertive"></p>
+            <button id="modal-close" class="fantasy-btn px-6 py-2">Understood</button>
+        </div>
+    </div>
+
+    <!-- ===== Loading ===== -->
+    <div id="initial-loading" class="fixed inset-0 z-50 flex flex-col items-center justify-center fade-in backdrop-blur-sm bg-wood/80">
+        <i class="fa-solid fa-circle-notch fa-spin text-6xl text-gold mb-6 drop-shadow-[0_0_10px_rgba(197,160,89,0.8)]"></i>
+        <h2 class="font-heading text-2xl text-parchment animate-pulse tracking-widest">Reading the Runes...</h2>
+    </div>
+
+    <!-- ===== SCREEN 1: Hero ===== -->
+    <main id="intro-view" class="absolute inset-0 z-40 hidden overflow-y-auto">
+        <div class="min-h-full flex flex-col items-center justify-center text-center px-4 py-16">
+            <p class="font-heading text-gold/80 text-xs md:text-sm tracking-[0.4em] uppercase mb-4">Free forever · Made by players, for players</p>
+            <h1 class="font-heading text-5xl sm:text-7xl md:text-8xl font-black text-parchment intro-title-glow mb-3 drop-shadow-2xl">
+                Chronicles of the Realm
+            </h1>
+            <p class="text-gold text-lg md:text-2xl italic mb-10 opacity-90 tracking-wide max-w-2xl">
+                Forge your own campaign, bring your homebrew to life, and gather a party that never has to leave the tavern.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 mb-14">
+                <button id="btn-enter" class="fantasy-btn-intro px-10 py-4 text-xl rounded-sm">Enter The Realm</button>
+                <button id="btn-hero-guest" class="px-10 py-4 text-sm font-heading uppercase tracking-widest text-parchment/70 hover:text-gold transition border border-transparent hover:border-gold/40 rounded-sm">
+                    <i class="fa-solid fa-eye mr-2"></i>Browse as guest
+                </button>
+            </div>
+
+            <ul class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl w-full text-left">
+                <li class="card p-5 cursor-default">
+                    <i class="fa-solid fa-hammer text-gold text-2xl mb-3"></i>
+                    <h2 class="font-heading text-parchment font-bold mb-1">Build Any World</h2>
+                    <p class="text-sm text-gray-300">Start blank or from a Shared World. Official rules, homebrew, or a mix — your table, your laws.</p>
+                </li>
+                <li class="card p-5 cursor-default">
+                    <i class="fa-solid fa-users text-gold text-2xl mb-3"></i>
+                    <h2 class="font-heading text-parchment font-bold mb-1">Find Your Party</h2>
+                    <p class="text-sm text-gray-300">Browse public realms, join with an invite code, and trade packs, ideas and stories in the tavern chat.</p>
+                </li>
+                <li class="card p-5 cursor-default">
+                    <i class="fa-solid fa-dice-d20 text-gold text-2xl mb-3"></i>
+                    <h2 class="font-heading text-parchment font-bold mb-1">Everything In One Place</h2>
+                    <p class="text-sm text-gray-300">Characters, bestiary, maps, calendar, session logs and a DM screen — free for every adventurer.</p>
+                </li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- ===== SCREEN 2: Authentication ===== -->
+    <section id="auth-view" class="absolute inset-0 z-30 hidden overflow-y-auto" aria-labelledby="auth-heading">
+        <div class="min-h-full flex items-center justify-center p-4 py-10">
+            <div class="parchment-bg p-8 sm:p-10 relative overflow-hidden w-full max-w-lg">
+                <div class="absolute top-2 left-2 text-gold text-2xl opacity-70" aria-hidden="true"><i class="fa-solid fa-dragon"></i></div>
+                <div class="absolute top-2 right-2 text-gold text-2xl opacity-70" aria-hidden="true"><i class="fa-solid fa-khanda"></i></div>
+                <div class="absolute bottom-2 left-2 text-gold text-2xl opacity-70" aria-hidden="true"><i class="fa-solid fa-dungeon"></i></div>
+                <div class="absolute bottom-2 right-2 text-gold text-2xl opacity-70" aria-hidden="true"><i class="fa-solid fa-dice-d20"></i></div>
+
+                <div class="text-center mb-4">
+                    <h2 id="auth-heading" class="font-heading text-3xl font-bold text-ink mb-2">Identify Thyself</h2>
+                    <p id="auth-sub" class="text-sm italic text-ink/70">Welcome back, traveler. Your party awaits.</p>
+                    <hr class="ornamental-hr">
+                </div>
+
+                <div class="flex border-b border-gold mb-6" role="tablist">
+                    <button id="tab-login" role="tab" aria-selected="true" class="flex-1 py-2 font-heading font-bold text-blood border-b-4 border-blood">Login</button>
+                    <button id="tab-register" role="tab" aria-selected="false" class="flex-1 py-2 font-heading font-bold text-ink hover:text-blood transition border-b-4 border-transparent">Join Free</button>
+                </div>
+
+                <form id="auth-form" class="space-y-4" novalidate>
+                    <div id="register-fields" class="hidden">
+                        <label for="auth-username" class="block font-heading font-bold text-ink mb-1 text-sm">Adventurer Name</label>
+                        <input type="text" id="auth-username" maxlength="24" autocomplete="nickname" class="fantasy-input w-full p-3" placeholder="How the tavern will know you">
+                    </div>
+                    <div>
+                        <label for="auth-email" class="block font-heading font-bold text-ink mb-1 text-sm">Email</label>
+                        <input type="email" id="auth-email" required autocomplete="email" class="fantasy-input w-full p-3" placeholder="traveler@realm.com">
+                    </div>
+                    <div>
+                        <label for="auth-password" class="block font-heading font-bold text-ink mb-1 text-sm">Password</label>
+                        <input type="password" id="auth-password" required minlength="8" autocomplete="current-password" class="fantasy-input w-full p-3" placeholder="At least 8 characters">
+                        <button type="button" id="btn-forgot" class="text-xs text-blood hover:underline mt-1 font-heading">Forgot your passphrase?</button>
+                    </div>
+
+                    <label id="terms-row" class="hidden flex items-start gap-3 text-xs text-ink/80 cursor-pointer">
+                        <input type="checkbox" id="auth-terms" class="mt-0.5 accent-[#7a1b1b]">
+                        <span>I'm at least 13 and agree to the <a href="TOOLKIT/terms.html" class="underline text-blood font-bold" target="_blank" rel="noopener">Terms</a> and <a href="TOOLKIT/privacy.html" class="underline text-blood font-bold" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+                    </label>
+
+                    <button type="submit" id="auth-submit-btn" class="fantasy-btn w-full py-3 text-lg mt-2">Enter the Realm</button>
+
+                    <div class="relative flex py-1 items-center" aria-hidden="true">
+                        <div class="flex-grow border-t border-gold/60"></div>
+                        <span class="mx-4 text-ink font-heading font-bold text-xs">OR</span>
+                        <div class="flex-grow border-t border-gold/60"></div>
+                    </div>
+
+                    <button type="button" id="btn-google" class="fantasy-btn-alt w-full py-3 text-sm flex items-center justify-center gap-3">
+                        <i class="fa-brands fa-google"></i> Continue with Google
+                    </button>
+                    <button type="button" id="btn-guest-signin" class="w-full py-2 text-xs font-heading uppercase tracking-widest text-ink/70 hover:text-blood transition">
+                        <i class="fa-solid fa-eye mr-1"></i> Just looking? Enter as guest
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <nav class="fixed bottom-4 left-0 right-0 z-[60] flex justify-center gap-8 opacity-40 hover:opacity-100 focus-within:opacity-100 transition-opacity duration-500" aria-label="Legal">
+        <a href="TOOLKIT/privacy.html" title="Privacy Policy" aria-label="Privacy Policy" class="text-parchment hover:text-gold transition hover:scale-110"><i class="fa-solid fa-user-shield text-2xl"></i></a>
+        <a href="TOOLKIT/terms.html" title="Terms of Service" aria-label="Terms of Service" class="text-parchment hover:text-gold transition hover:scale-110"><i class="fa-solid fa-scroll text-2xl"></i></a>
+    </nav>
+
+    <script src="js/ui.js"></script>
+    <script type="module" src="js/auth.js"></script>
+</body>
+</html>

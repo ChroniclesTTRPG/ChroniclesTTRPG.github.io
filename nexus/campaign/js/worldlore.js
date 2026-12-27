@@ -306,7 +306,7 @@ window.promptEditCaption = async (pageId, blockId) => {
     window.showToast("Caption updated");
 };
 
-window.addNewPage = async (layoutType = "2-column") => {
+window.addNewPage = async (layoutType = "1-column") => {
     window.readLiveDOMIntoState();
     const pages = [...window.aeonState.pages];
     const newOrder = pages.length ? Math.max(...pages.map(p => p.order || 0)) + 1 : 0;
@@ -605,14 +605,14 @@ window.renderBook = () => {
     const isDM = activeRole === "dm";
     document.body.classList.toggle("is-dm", isDM);
     if (window.aeonState.pages.length === 0) {
-        container.innerHTML = emptyBookHTML("Your World Lore is Empty", activeRole === "dm", `<button onclick="window.addNewPage('cover')">a cover</button><button onclick="window.addNewPage('2-column')">a chapter page</button>`);
+        container.innerHTML = emptyBookHTML("Your World Lore is Empty", activeRole === "dm", `<button onclick="window.addNewPage('cover')">a cover</button><button onclick="window.addNewPage('1-column')">a chapter page</button>`);
         return;
     }
 
     const page = window.aeonState.pages[window.aeonState.activePageIndex];
     if (!page) return;
 
-    const layout = page.layout || "2-column";
+    const layout = page.layout || "1-column";
 
     let pageContentHTML = "";
 
@@ -876,8 +876,8 @@ window.renderBook = () => {
                 <select onchange="window.changePageLayout('${page.id}', this.value)" class="phb-select">
                     <option value="cover" ${layout === 'cover' ? 'selected' : ''}>Hardcover Front</option>
                     <option value="inner-title" ${layout === 'inner-title' ? 'selected' : ''}>Inner Title Page</option>
-                    <option value="2-column" ${layout === '2-column' ? 'selected' : ''}>2 Columns (Standard)</option>
-                    <option value="1-column" ${layout === '1-column' ? 'selected' : ''}>1 Column</option>
+                    <option value="2-column" ${layout === '2-column' ? 'selected' : ''}>2 Columns</option>
+                    <option value="1-column" ${layout === '1-column' ? 'selected' : ''}>1 Column (Standard)</option>
                     <option value="full-image" ${layout === 'full-image' ? 'selected' : ''}>Full Art Page</option>
                 </select>
             </div>

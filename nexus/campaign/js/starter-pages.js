@@ -72,7 +72,7 @@ export async function importPdfPages({ file, db, appId, collName, fs, startOrder
         if (!blocks.length) continue; // scanned or picture-only page
         const title = blocks.find(b => b.type === 'heading' || b.type === 'subheading')?.content.replace(/&amp;/g, '&') || `Page ${p}`;
         batch.set(fs.doc(fs.collection(db, 'artifacts', appId, 'public', 'data', collName)),
-            { order: startOrder + made++, layout: '2-column', pageTitle: title.slice(0, 60), blocks });
+            { order: startOrder + made++, layout: '1-column', pageTitle: title.slice(0, 60), blocks });
         if (++n === 400) { await batch.commit(); batch = fs.writeBatch(db); n = 0; }
     }
     if (n) await batch.commit();

@@ -37,7 +37,7 @@ body[data-book] .phb-h2::after{content:"";position:absolute;left:0;right:0;botto
 body[data-book] .phb-h3{color:var(--ink)!important;border-bottom:1px solid var(--gold);font-variant:small-caps;letter-spacing:.06em}
 body[data-book] .phb-text-block{font-family:'Lora',Georgia,serif;hyphens:auto}
 /* drop cap on the first paragraph of a page */
-body[data-book] .phb-page .phb-block-wrapper:has(.phb-h2) + .phb-block-wrapper .phb-text-block::first-letter{
+body[data-book] .phb-page .phb-block-wrapper:has(.phb-h2) + .phb-block-wrapper .phb-text-block:not(:empty)::first-letter{
   float:left;font:900 3.6rem/.85 'Cinzel',serif;color:var(--accent);padding:6px 10px 0 0}
 /* sidebars and stat blocks like the printed book */
 body[data-book] .phb-sidebar-box{background:linear-gradient(180deg,#f0e0b2,#e8d49a);border:1px solid var(--gold);border-left:7px solid var(--accent);
@@ -73,7 +73,7 @@ body[data-book="lore"] .phb-h2::before{content:"\2766";display:block;font-size:1
 body[data-book="lore"] .phb-h3{text-align:center;border-bottom:0;font-style:italic}
 body[data-book="lore"] .phb-h3::after{content:"\2726  \2726  \2726";display:block;font-size:.55rem;color:var(--gold);letter-spacing:.5em;margin-top:2px}
 body[data-book="lore"] .phb-text-block{font-style:italic;font-size:1.1rem;line-height:1.75}
-body[data-book="lore"] .phb-page .phb-block-wrapper:has(.phb-h2) + .phb-block-wrapper .phb-text-block::first-letter{font:900 4.4rem/.8 'Cinzel',serif;font-style:normal;color:#7b4a1e;text-shadow:2px 2px 0 rgba(197,160,89,.5);padding:8px 12px 0 0}
+body[data-book="lore"] .phb-page .phb-block-wrapper:has(.phb-h2) + .phb-block-wrapper .phb-text-block:not(:empty)::first-letter{font:900 4.4rem/.8 'Cinzel',serif;font-style:normal;color:#7b4a1e;text-shadow:2px 2px 0 rgba(197,160,89,.5);padding:8px 12px 0 0}
 body[data-book="lore"] .phb-sidebar-box{border-radius:14px;border:2px dashed var(--rule);border-left:2px dashed var(--rule);background:#f0dca6;font-style:italic}
 body[data-book="lore"] .phb-sidebar-box::before{display:none}
 body[data-book="lore"] .phb-page::before{text-align:center;border-bottom:0;font-style:normal}

@@ -76,3 +76,12 @@ body[data-book] .page-number-display{font:italic .95rem Lora,serif;color:#a8905a
 /* columns: keep each block whole and a heading with the block after it, so drop caps never split */
 .phb-double-col .phb-block-wrapper{break-inside:avoid}
 .phb-double-col .phb-block-wrapper:has(.phb-h1,.phb-h2){break-after:avoid}
+
+/* two columns: headings run across the page, long text flows from one column to the next */
+.phb-double-col .phb-block-wrapper:has(.phb-h1,.phb-h2){column-span:all}
+.phb-double-col .phb-block-wrapper:has(.phb-text-block){break-inside:auto}
+/* DM controls sit inside their block, so a column edge can't cut them off */
+body.is-dm[data-book] .phb-page .phb-block-wrapper{padding-top:30px}
+body.is-dm[data-book] .phb-page .block-omni-controls{top:0;right:32px}
+body.is-dm[data-book] .phb-page .block-del-btn{top:0;right:0}
+body.is-dm[data-book] .phb-page .block-drag-grip{top:34px}

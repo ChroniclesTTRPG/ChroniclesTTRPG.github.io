@@ -12,7 +12,7 @@ import {
     deleteDoc, 
     writeBatch
 } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
-import { emptyBookHTML, clearBook, importFile } from "./starter-pages.js";
+import { emptyBookHTML, clearBook, importFile } from "./starter-pages.js?v=8";
 
 const firebaseConfig = {
     apiKey: "AIzaSyCKRN5dfi4og69_D8ZAvV1BQfwCK_f2uis",

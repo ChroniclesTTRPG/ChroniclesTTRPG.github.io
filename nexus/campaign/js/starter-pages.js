@@ -181,3 +181,6 @@ export function importFile({ pages, db, appId, collName, fs, toast }) {
     };
     inp.click();
 }
+
+// Older cached book scripts import this name.
+export const importBookFile = importFile;

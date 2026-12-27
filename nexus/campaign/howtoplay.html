@@ -13,12 +13,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
     <link rel="stylesheet" href="../../assets/theme.css">
-    <link rel="stylesheet" href="css/howtoplay.css?v=6">
-    <link rel="stylesheet" href="css/books.css?v=6">
-    <link rel="stylesheet" href="css/empty-book.css?v=6">
-    <link rel="stylesheet" href="css/print.css?v=6">
+    <link rel="stylesheet" href="css/howtoplay.css?v=7">
+    <link rel="stylesheet" href="css/books.css?v=7">
+    <link rel="stylesheet" href="css/empty-book.css?v=7">
+    <link rel="stylesheet" href="css/print.css?v=7">
     <script src="js/print-book.js" defer></script>
-    <link rel="stylesheet" href="css/tome.css?v=6">
+    <link rel="stylesheet" href="css/tome.css?v=7">
     <link rel="icon" type="image/x-icon" href="../../assets/favicon/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/favicon-16x16.png">
@@ -67,10 +67,9 @@
                 <button type="button" onclick="window.addNewPage('1-column')" class="toc-add-btn">+ Standard Page</button>
                 <button type="button" onclick="window.addNewPage('full-image')" class="toc-add-btn">+ Full Art Page</button>
                 <button type="button" onclick="window.addNewPage('cover')" class="toc-add-btn">+ Hardcover Front</button>
-                <button type="button" onclick="window.importPdf()" class="toc-add-btn"><i class="fa-solid fa-file-pdf"></i> Import PDF</button>
+                <button type="button" onclick="window.importFile()" class="toc-add-btn"><i class="fa-solid fa-file-import"></i> Import File</button>
                 <button type="button" onclick="window.printBook()" class="toc-add-btn"><i class="fa-solid fa-print"></i> Print / PDF</button>
                 <button type="button" onclick="window.syncCurrentPage()" class="toc-add-btn"><i class="fa-solid fa-floppy-disk"></i> Save</button>
-                <button type="button" onclick="window.importBook()" class="toc-add-btn"><i class="fa-solid fa-file-import"></i> Import Book</button>
                 <button type="button" onclick="window.clearBook()" class="toc-add-btn"><i class="fa-solid fa-eraser"></i> Clear Book</button>
                 
                 <!-- RETURN TO HANDBOOK BUTTON -->
@@ -86,7 +85,7 @@
         <main id="book-canvas" class="book-canvas"></main>
     </div>
 
-    <script type="module" src="js/howtoplay.js?v=6"></script>
+    <script type="module" src="js/howtoplay.js?v=7"></script>
     <script type="module" src="js/storybook-intro.js"></script>
     <script type="module" src="./js/navigation.js"></script>
     <script type="module" src="../../assets/terminology.js"></script>

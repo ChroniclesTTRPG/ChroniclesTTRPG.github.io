@@ -12,7 +12,7 @@ import {
     deleteDoc, 
     writeBatch
 } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
-import { emptyBookHTML, importPdfPages, clearBook, importBookFile } from "./starter-pages.js";
+import { emptyBookHTML, clearBook, importFile } from "./starter-pages.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyCKRN5dfi4og69_D8ZAvV1BQfwCK_f2uis",
@@ -990,18 +990,5 @@ window.updateImageWidth = async (pageId, blockId, newWidth) => {
 };
 window.clearBook = () => clearBook({ pages: window.aeonState.pages, db, appId, collName: DB_COLLECTION, fs: { doc, writeBatch }, toast: window.showToast });
 
-window.importPdf = () => {
-    const inp = Object.assign(document.createElement('input'), { type: 'file', accept: 'application/pdf' });
-    inp.onchange = async () => {
-        const file = inp.files[0]; if (!file) return;
-        const start = Math.max(-1, ...window.aeonState.pages.map(p => p.order || 0)) + 1;
-        try {
-            const n = await importPdfPages({ file, db, appId, collName: DB_COLLECTION, fs: { doc, collection, writeBatch }, startOrder: start,
-                onProgress: (p, t) => window.showToast?.(`Reading PDF page ${p} of ${t}...`) });
-            window.showToast?.(n ? `Imported ${n} pages.` : 'No readable text found. Scanned PDFs are not supported.');
-        } catch (e) { console.error(e); window.showToast?.(e.message || 'Could not import that PDF.'); }
-    };
-    inp.click();
-};
 
-window.importBook = () => importBookFile({ pages: window.aeonState.pages, db, appId, collName: DB_COLLECTION, fs: { doc, collection, writeBatch }, toast: window.showToast });
+window.importFile = () => importFile({ pages: window.aeonState.pages, db, appId, collName: DB_COLLECTION, fs: { doc, collection, writeBatch }, toast: window.showToast });

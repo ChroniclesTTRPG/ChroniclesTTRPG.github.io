@@ -8,3 +8,8 @@ body .empty-book-state .phb-btn-primary:hover{background:#d2b98f}
 body .empty-book-alt{margin-top:1.25rem;font-size:.8rem;opacity:.85}
 body .empty-book-alt button{background:none;border:0;border-bottom:1px dotted #bda27e;color:#e8d9b8;margin:0 .35rem;padding:0}
 body .empty-book-alt button:hover{color:#fff}
+
+/* Blank fields stay visible and clickable for the DM; never saved or printed. */
+body.is-dm[data-book] .dm-editable:empty::before{content:"Write here";opacity:.4}
+body.is-dm[data-book] .dm-editable:empty{display:block;min-width:6ch}
+@media print{body.is-dm[data-book] .dm-editable:empty::before{content:none}}

@@ -12,7 +12,7 @@ import {
     deleteDoc, 
     writeBatch
 } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
-import { loadStarterPages, emptyBookHTML, importPdfPages } from "./starter-pages.js";
+import { emptyBookHTML, importPdfPages, clearBook } from "./starter-pages.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyCKRN5dfi4og69_D8ZAvV1BQfwCK_f2uis",
@@ -69,8 +69,12 @@ window.readLiveDOMIntoState = () => {
             }
         }
 
+        if (existingBlock.type === "icon") return existingBlock; // FontAwesome swaps <i> for <svg>
+        const caption = el.closest(".phb-art-frame")?.querySelector(".phb-img-caption");
+
         return {
             ...existingBlock,
+            ...(caption && { caption: caption.innerHTML }),
             id: blockId,
             type: el.getAttribute("data-block-type") || existingBlock.type,
             content: el.tagName === "IMG" ? el.src : el.innerHTML
@@ -104,6 +108,8 @@ window.syncCurrentPage = async () => {
     }
 };
 
+window.addEventListener("beforeunload", (e) => { if (window.aeonState.isDirty) e.preventDefault(); });
+
 window.showToast = (msg) => {
     const t = document.getElementById("toast");
     if (t) {
@@ -134,6 +140,7 @@ window.handleCleanPaste = (e) => {
 
 window.goToPage = (index) => {
     if (index >= 0 && index < window.aeonState.pages.length) {
+        if (window.aeonState.isDirty) { clearTimeout(window.aeonState.saveTimer); window.syncCurrentPage(); }
         window.readLiveDOMIntoState();
         window.aeonState.activePageIndex = index;
         window.renderBook();
@@ -149,7 +156,7 @@ window.addTableRow = async (pageId, blockId) => {
     const updatedBlocks = page.blocks.map(b => {
         if (b.id === blockId && b.tableData) {
             const colCount = b.tableData.headers.length;
-            const newRow = Array(colCount).fill("New Cell");
+            const newRow = Array(colCount).fill("");
             return {
                 ...b,
                 tableData: {
@@ -196,8 +203,8 @@ window.addTableColumn = async (pageId, blockId) => {
 
     const updatedBlocks = page.blocks.map(b => {
         if (b.id === blockId && b.tableData) {
-            const headers = [...b.tableData.headers, `Header ${b.tableData.headers.length + 1}`];
-            const rows = b.tableData.rows.map(r => [...r, "Data"]);
+            const headers = [...b.tableData.headers, ""];
+            const rows = b.tableData.rows.map(r => [...r, ""]);
             return { ...b, tableData: { headers, rows } };
         }
         return b;
@@ -312,14 +319,14 @@ window.addNewPage = async (layoutType = "2-column") => {
     let defaultBlocks = [];
     if (layoutType === "cover") {
         defaultBlocks = [
-            { id: "b_title", type: "cover-title", content: "CAMPAIGN RULEBOOK" },
-            { id: "b_subtitle", type: "cover-subtitle", content: "EVERYTHING NEEDED TO CREATE HEROIC CHARACTERS AND ADVENTURES" },
-            { id: "b_banner", type: "cover-banner", content: "HEROIC TALES" },
+            { id: "b_title", type: "cover-title", content: "" },
+            { id: "b_subtitle", type: "cover-subtitle", content: "" },
+            { id: "b_banner", type: "cover-banner", content: "" },
             { id: "b_art", type: "cover-image", content: "https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=1200" }
         ];
     } else if (layoutType === "inner-title") {
         defaultBlocks = [
-            { id: "b_ititle", type: "cover-title", content: "CAMPAIGN RULEBOOK" },
+            { id: "b_ititle", type: "cover-title", content: "" },
             { id: "b_iart", type: "image", content: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=800", layout: "center" }
         ];
     } else if (layoutType === "full-image") {
@@ -328,8 +335,8 @@ window.addNewPage = async (layoutType = "2-column") => {
         ];
     } else {
         defaultBlocks = [
-            { id: "b_" + Date.now(), type: "heading", content: "Chapter 1: Heroic Beginnings" },
-            { id: "b_" + (Date.now() + 1), type: "text", content: "Your first step in playing an adventurer is to imagine and create a character of your own." }
+            { id: "b_" + Date.now(), type: "heading", content: "" },
+            { id: "b_" + (Date.now() + 1), type: "text", content: "" }
         ];
     }
 
@@ -370,13 +377,13 @@ window.addBlockToPage = async (pageId, blockType) => {
     if (!page) return;
 
     const newBlocks = [...(page.blocks || [])];
-    let newContent = "<p>New text section...</p>";
+    let newContent = "";
     let extraData = {};
 
-    if (blockType === "heading") newContent = "NEW HEADING";
-    if (blockType === "subheading") newContent = "New Subheading";
+    if (blockType === "heading") newContent = "";
+    if (blockType === "subheading") newContent = "";
     if (blockType === "custom-heading") {
-        newContent = "CUSTOM SECTION TITLE";
+        newContent = "";
         extraData.iconClass = "fa-solid fa-dragon";
     }
     if (blockType === "icon") {
@@ -386,21 +393,14 @@ window.addBlockToPage = async (pageId, blockType) => {
     }
     if (blockType === "table") {
         newContent = "";
-        extraData.tableData = {
-            headers: ["Class", "Hit Die", "Primary Ability"],
-            rows: [
-                ["Fighter", "d10", "Strength or Dexterity"],
-                ["Wizard", "d6", "Intelligence"],
-                ["Rogue", "d8", "Dexterity"]
-            ]
-        };
+        extraData.tableData = { headers: ["", ""], rows: [["", ""]] };
     }
-    if (blockType === "info") newContent = "<h3>ABILITY SCORES</h3><p>Modifiers & rolls for stats...</p>";
-    if (blockType === "note") newContent = "<p><em>Note: Special DM rule block.</em></p>";
+    if (blockType === "info") newContent = "";
+    if (blockType === "note") newContent = "";
     if (blockType === "image") {
         newContent = "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=800";
         extraData.layout = "center"; 
-        extraData.caption = "Optional art caption here...";
+        extraData.caption = "";
     }
 
     newBlocks.push({ id: "b_" + Date.now(), type: blockType, content: newContent, ...extraData });
@@ -584,7 +584,7 @@ window.renderSidebarTOC = () => {
 
     nav.innerHTML = window.aeonState.pages.map((p, idx) => {
         const titleBlock = p.blocks?.find(b => b.type === "heading" || b.type === "cover-title" || b.type === "custom-heading");
-        const title = titleBlock ? titleBlock.content.replace(/<[^>]*>?/gm, "") : p.pageTitle || `Page ${idx + 1}`;
+        const title = titleBlock?.content.replace(/<[^>]*>?/gm, "").trim() || p.pageTitle || `Page ${idx + 1}`;
         const isActive = idx === window.aeonState.activePageIndex;
 
         return `
@@ -611,6 +611,8 @@ window.renderBook = () => {
     const container = document.getElementById("book-canvas");
     if (!container) return;
 
+    const isDM = activeRole === "dm";
+    document.body.classList.toggle("is-dm", isDM);
     if (window.aeonState.pages.length === 0) {
         container.innerHTML = emptyBookHTML("Your Player's Handbook is Empty", activeRole === "dm", `<button onclick="window.addNewPage('cover')">a cover</button><button onclick="window.addNewPage('inner-title')">a title page</button><button onclick="window.addNewPage('2-column')">a chapter page</button>`);
         return;
@@ -619,16 +621,14 @@ window.renderBook = () => {
     const page = window.aeonState.pages[window.aeonState.activePageIndex];
     if (!page) return;
 
-    const isDM = activeRole === "dm";
-    document.body.classList.toggle("is-dm", isDM);
     const layout = page.layout || "2-column";
 
     let pageContentHTML = "";
 
     if (layout === "cover") {
-        const titleBlock = page.blocks.find(b => b.type === "cover-title") || { id: "ct", content: "CAMPAIGN RULEBOOK" };
-        const bannerBlock = page.blocks.find(b => b.type === "cover-banner") || { id: "cb", content: "HEROIC TALES" };
-        const subtitleBlock = page.blocks.find(b => b.type === "cover-subtitle") || { id: "cs", content: "EVERYTHING NEEDED TO CREATE HEROIC CHARACTERS AND ADVENTURES" };
+        const titleBlock = page.blocks.find(b => b.type === "cover-title") || { id: "ct", content: "" };
+        const bannerBlock = page.blocks.find(b => b.type === "cover-banner") || { id: "cb", content: "" };
+        const subtitleBlock = page.blocks.find(b => b.type === "cover-subtitle") || { id: "cs", content: "" };
         const artBlock = page.blocks.find(b => b.type === "cover-image") || { id: "ci", content: "https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=1200" };
 
         const dmUploadControls = isDM ? `
@@ -696,7 +696,7 @@ window.renderBook = () => {
         `;
     }
     else if (layout === "inner-title") {
-        const titleBlock = page.blocks.find(b => b.type === "cover-title") || { id: "it", content: "CAMPAIGN RULEBOOK" };
+        const titleBlock = page.blocks.find(b => b.type === "cover-title") || { id: "it", content: "" };
         const artBlock = page.blocks.find(b => b.type === "image") || { id: "ia", content: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=800" };
 
         const artBtn = isDM ? `<button class="img-change-btn" onclick="const url=prompt('Enter Art URL:', '${artBlock.content}'); if(url){ this.previousElementSibling.src=url; window.scheduleAutoSave();}">Change Art</button>` : '';
@@ -804,7 +804,7 @@ window.renderBook = () => {
                 blockHTML = `<div class="phb-sidebar-box dm-editable" data-block-id="${b.id}" data-block-type="note" contenteditable="${isDM}" onpaste="window.handleCleanPaste(event)" oninput="window.scheduleAutoSave()">${safeContent}</div>`;
             } else if (b.type === "image") {
                 const imgLayout = b.layout || "center"; 
-                const captionText = b.caption !== undefined ? b.caption : "Optional art caption here...";
+                const captionText = b.caption !== undefined ? b.caption : "";
                 
                 const controlsHTML = isDM ? `
                     <div class="img-control-bar">
@@ -972,11 +972,7 @@ window.returnToHandbook = () => {
 };
 
 document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", initApp) : initApp();
-window.loadStarter = async (btn) => {
-    btn.disabled = true; btn.textContent = "Opening the book...";
-    try { await loadStarterPages({ db, appId, collName: DB_COLLECTION, packKey: "howtoplayPages", fs: { doc, collection, getDoc, writeBatch } }); }
-    catch (e) { console.error(e); btn.disabled = false; btn.textContent = "Could not load. Try again"; }
-};
+window.clearBook = () => clearBook({ pages: window.aeonState.pages, db, appId, collName: DB_COLLECTION, fs: { doc, writeBatch }, toast: window.showToast });
 
 window.importPdf = () => {
     const inp = Object.assign(document.createElement('input'), { type: 'file', accept: 'application/pdf' });

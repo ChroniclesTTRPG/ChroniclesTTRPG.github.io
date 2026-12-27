@@ -69,6 +69,8 @@
                 <button type="button" onclick="window.addNewPage('cover')" class="toc-add-btn">+ Hardcover Front</button>
                 <button type="button" onclick="window.importPdf()" class="toc-add-btn"><i class="fa-solid fa-file-pdf"></i> Import PDF</button>
                 <button type="button" onclick="window.printBook()" class="toc-add-btn"><i class="fa-solid fa-print"></i> Print / PDF</button>
+                <button type="button" onclick="window.syncCurrentPage()" class="toc-add-btn"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+                <button type="button" onclick="window.clearBook()" class="toc-add-btn"><i class="fa-solid fa-eraser"></i> Clear Book</button>
                 
                 <button type="button" 
                         onclick="const params = new URLSearchParams(window.location.search); const id = params.get('id') || params.get('campaignId') || 'demo_campaign'; window.location.href = 'archive.html?id=' + encodeURIComponent(id);" 

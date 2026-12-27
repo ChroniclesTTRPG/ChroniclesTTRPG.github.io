@@ -1,26 +1,28 @@
-// Fills an empty book (Player's Handbook, DM's Guide, World Lore) with the campaign system's pages, or the blank starter pages.
-const PACK = '../../assets/packs/';
-const get = async (n) => { try { const r = await fetch(PACK + n + '.json'); return r.ok ? r.json() : {}; } catch (e) { return {}; } };
+// Shared helpers for the Player's Handbook, DM's Guide and World Lore: empty state, clear book, PDF import.
 
-export async function loadStarterPages({ db, appId, collName, packKey, fs }) {
-    const camp = await fs.getDoc(fs.doc(db, 'campaigns', appId));
-    const own = await get(camp.exists() ? camp.data().system || 'other' : 'other');
-    const pages = own[packKey] || (await get('_starter'))[packKey] || [];
-    for (let i = 0; i < pages.length; i += 400) {
-        const batch = fs.writeBatch(db);
-        pages.slice(i, i + 400).forEach(({ _originalId, ...pg }) =>
-            batch.set(fs.doc(fs.collection(db, 'artifacts', appId, 'public', 'data', collName)), pg));
-        await batch.commit();
-    }
-    return pages.length;
+// Deletes every page in this campaign's book, after downloading a backup copy.
+export async function clearBook({ pages, db, appId, collName, fs, toast }) {
+    if (!pages.length || !confirm(`Erase all ${pages.length} pages of this book? A backup file downloads first.`)) return;
+    const link = Object.assign(document.createElement('a'), {
+        href: URL.createObjectURL(new Blob([JSON.stringify(pages, null, 2)], { type: 'application/json' })),
+        download: `${collName}-backup.json`
+    });
+    link.click();
+    try {
+        for (let i = 0; i < pages.length; i += 400) {
+            const batch = fs.writeBatch(db);
+            pages.slice(i, i + 400).forEach(pg => batch.delete(fs.doc(db, 'artifacts', appId, 'public', 'data', collName, pg.id)));
+            await batch.commit();
+        }
+        toast('Book cleared');
+    } catch (e) { console.error(e); toast('Could not clear the book'); }
 }
 
 export const emptyBookHTML = (title, isDM, addButtons) => `
     <div class="empty-book-state">
         <i class="fa-solid fa-book-open"></i>
         <h2>${title}</h2>
-        ${isDM ? `<p>This book is waiting for its first page. Start with ready-made pages, or write your own from scratch.</p>
-            <button onclick="window.loadStarter(this)" class="phb-btn-primary"><i class="fa-solid fa-wand-magic-sparkles"></i> Fill with starter pages</button>
+        ${isDM ? `<p>This book is blank.</p>
             <div class="empty-book-alt"><button onclick="window.importPdf()">import a PDF</button> or add ${addButtons}</div>`
         : `<p>The Dungeon Master hasn't written this book yet. Check back soon.</p>`}
     </div>`;

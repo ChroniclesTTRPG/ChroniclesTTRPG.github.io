@@ -15,7 +15,7 @@ import {
     arrayUnion 
 } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
 
-import { esc, md, cardHTML, recordHTML } from "../../../assets/codex-card.js";
+import { esc, md, cardHTML, recordHTML } from "../../../assets/codex-card.js?v=2";
 import { readScripts } from "./script-upload.js?v=3";
 
 // --- CORE UI FUNCTIONS ---
@@ -614,14 +614,8 @@ const matNames = () => materialComponents.map((m) => m.name);
 window.parseAeonfallContent = md;
 
 window.checkAndRouteMaterial = (itemName) => {
-    const cleanName = itemName.trim().toLowerCase();
-    const exists = materialComponents.some(m => (m.name || '').toLowerCase() === cleanName);
-    if (exists) {
-        const cid = new URLSearchParams(window.location.search).get('id');
-        window.location.href = `gear_artifacts.html?targetItem=${encodeURIComponent(itemName.trim())}` + (cid ? `&id=${cid}` : '');
-    } else {
-        window.showToast(`This Material (${itemName.trim()}) is not found in the Public Index, please let your DM know.`);
-    }
+    const cid = new URLSearchParams(window.location.search).get('id');
+    window.location.href = `gear_artifacts.html?targetItem=${encodeURIComponent(itemName.trim())}` + (cid ? `&id=${cid}` : '');
 };
 
 window.viewScript = (id) => {
@@ -633,7 +627,8 @@ window.viewScript = (id) => {
     document.getElementById('view-modal-transfer-btn').onclick = () => { window.closeViewModal(); window.openTransferModal(id); };
 };
 
-document.getElementById('script-view-modal')?.addEventListener('click', (e) => { const m = e.target.closest('[data-mat]'); if (m) { e.preventDefault(); window.checkAndRouteMaterial(m.dataset.mat); } });
+// Capture phase: a component link on a card opens the artifact instead of opening the card.
+document.addEventListener('click', (e) => { const m = e.target.closest('[data-mat]'); if (m) { e.preventDefault(); e.stopPropagation(); window.checkAndRouteMaterial(m.dataset.mat); } }, true);
 
 window.closeViewModal = () => {
     const modal = document.getElementById('script-view-modal');
@@ -2363,7 +2358,7 @@ const initApp = () => {
             const trackCol = (key, path) => {
                 onSnapshot(collection(db, ...path), snap => {
                     packData[key] = snap.docs.map(d => ({id: d.id, ...d.data()}));
-                    if (key === 'gearArtifacts') materialComponents = packData.gearArtifacts.filter(i => i.visibility === 'public' && i.type === 'Material Component'); window.renderScripts?.();
+                    if (key === 'gearArtifacts') materialComponents = packData.gearArtifacts.filter(i => i.visibility === 'public'); window.renderScripts?.();
                     if (key === 'vocations') vocationsData = packData.vocations;
                 });
             };

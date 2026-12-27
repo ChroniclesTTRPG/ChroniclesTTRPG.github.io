@@ -22,11 +22,12 @@ export const kindText = (e) => {
 export function compParts(text, names = []) {
     const mats = names.map((n) => String(n || '').trim()).filter(Boolean).sort((a, b) => b.length - a.length);
     const find = (t) => mats.find((n) => new RegExp(`(^|[^\\w])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\w])`, 'i').test(t));
-    const plain = (piece) => {
-        const t = piece.trim(), n = t && find(t), i = piece.indexOf(t);
+    // A name written in (brackets) is always a link; elsewhere only names found in Gear & Artifacts are.
+    const plain = (piece, always = false) => {
+        const t = piece.trim(), n = t && (find(t) || (always && t)), i = piece.indexOf(t);
         return n ? `${esc(piece.slice(0, i))}<a href="#" class="sc-mat" data-mat="${esc(n)}" title="Open in Gear & Artifacts">${esc(t)}</a>${esc(piece.slice(i + t.length))}` : esc(piece);
     };
-    return String(text || '--').split(/(\([^)]*\))/).map((seg) => (/^\(.*\)$/.test(seg) ? `(${plain(seg.slice(1, -1))})` : seg.split(/([,;])/).map(plain).join(''))).join('');
+    return String(text || '--').split(/(\([^)]*\))/).map((seg) => (/^\(.*\)$/.test(seg) ? `(${plain(seg.slice(1, -1), true)})` : seg.split(/([,;])/).map((p) => plain(p)).join(''))).join('');
 }
 
 // actions: raw HTML for small buttons in the card corner (the caller builds them; keep them to numeric/escaped ids).

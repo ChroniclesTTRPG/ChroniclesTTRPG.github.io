@@ -123,6 +123,7 @@
                                     <button id="btn-create-script" onclick="window.openScriptModal(null)" class="w-full text-left px-4 py-3 text-xs font-bold text-parchment hover:bg-blood hover:text-white transition-colors border-b border-gray-700"><i class="fa-solid fa-plus mr-2 w-4 text-center"></i> Inscribe Entry</button>
                                     <button id="btn-codex-settings" onclick="window.openCampaignSettings()" class="w-full text-left px-4 py-3 text-xs font-bold text-parchment hover:bg-blood hover:text-white transition-colors border-b border-gray-700"><i class="fa-solid fa-sliders mr-2 w-4 text-center"></i> Codex Settings</button>
                                     <button id="btn-import" onclick="window.openImportModal()" class="w-full text-left px-4 py-3 text-xs font-bold text-parchment hover:bg-blood hover:text-white transition-colors border-b border-gray-700"><i class="fa-solid fa-download mr-2 w-4 text-center"></i> Shared Worlds</button>
+                                    <button id="btn-upload-file" onclick="window.uploadScripts()" class="w-full text-left px-4 py-3 text-xs font-bold text-parchment hover:bg-blood hover:text-white"><i class="fa-solid fa-file-arrow-up mr-2"></i> Upload CSV / JSON</button>
                                     <button id="btn-publish-pack" onclick="window.openCodexPack(['scripts'])" class="w-full text-left px-4 py-3 text-xs font-bold text-indigo-400 hover:bg-indigo-900 hover:text-white transition-colors border-b border-gray-700"><i class="fa-solid fa-upload mr-2 w-4 text-center"></i> Publish Pack</button>
                                     <button id="btn-export-pdf" onclick="window.exportToPDF()" class="w-full text-left px-4 py-3 text-xs font-bold text-green-400 hover:bg-green-900 hover:text-white transition-colors border-b border-gray-700"><i class="fa-solid fa-file-pdf mr-2 w-4 text-center"></i> Export PDF</button>
                                     <button id="btn-wipe-codex" onclick="window.confirmWipeCodex()" class="w-full text-left px-4 py-3 text-xs font-bold text-red-500 hover:bg-red-900 hover:text-white transition-colors"><i class="fa-solid fa-skull mr-2 w-4 text-center"></i> Wipe Codex</button>
@@ -438,7 +439,7 @@
     </div>
 
     <!-- Script declaration -->
-    <script type="module" src="js/script_codex.js"></script>
+    <script type="module" src="js/script_codex.js?v=2"></script>
     <script src="js/navigation.js"></script>
     <script src="../../assets/handbook-nav.js"></script>
     <script src="../../assets/nav-groups.js"></script>

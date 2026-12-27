@@ -16,6 +16,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
 
 import { esc, md, cardHTML, recordHTML } from "../../../assets/codex-card.js";
+import { readScripts } from "./script-upload.js";
 
 // --- CORE UI FUNCTIONS ---
 window.showToast = (m) => { 
@@ -2468,3 +2469,30 @@ if (document.readyState === 'loading') {
 } else {
     initApp();
 }
+// Upload a .csv or .json file of scripts. A record with the same name and kind is updated, not duplicated.
+window.uploadScripts = () => {
+    if (activeRole !== 'dm' && !adminModeActive) return;
+    const inp = Object.assign(document.createElement('input'), { type: 'file', accept: '.csv,.json,text/csv,application/json' });
+    inp.onchange = async () => {
+        const file = inp.files[0];
+        if (!file) return;
+        try {
+            const add = readScripts(await file.text(), file.name, document.getElementById('script-type')?.options[0]?.value || '');
+            if (!add.length) throw new Error('No scripts with a name were found.');
+            const key = (s) => `${s.entryType || 'scriptcasting'}|${String(s.name).toLowerCase()}`;
+            const existing = new Map(scripts.map(s => [key(s), s.id]));
+            const byKey = [...new Map(add.map(s => [key(s), s])).values()];
+            const coll = collection(db, 'artifacts', appId, 'public', 'data', DB_COLLECTION);
+            for (let i = 0; i < byKey.length; i += 400) {
+                const batch = writeBatch(db);
+                byKey.slice(i, i + 400).forEach(s => {
+                    const id = existing.get(key(s));
+                    batch.set(id ? doc(coll, id) : doc(coll), { ...s, updatedAt: Date.now(), ...(!id && { createdAt: Date.now() }) }, { merge: true });
+                });
+                await batch.commit();
+            }
+            window.showToast(`Uploaded ${byKey.length} records.`);
+        } catch (e) { console.error(e); window.showToast(e.message || 'Could not read that file.'); }
+    };
+    inp.click();
+};

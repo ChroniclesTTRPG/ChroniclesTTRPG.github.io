@@ -12,7 +12,7 @@ import {
     deleteDoc, 
     writeBatch
 } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
-import { emptyBookHTML, importPdfPages, clearBook } from "./starter-pages.js";
+import { emptyBookHTML, importPdfPages, clearBook, importBookFile } from "./starter-pages.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyCKRN5dfi4og69_D8ZAvV1BQfwCK_f2uis",
@@ -615,7 +615,7 @@ window.renderBook = () => {
     const page = window.aeonState.pages[window.aeonState.activePageIndex];
     if (!page) return;
 
-    const layout = page.layout || "1-column";
+    const layout = !page.layout || page.layout === "2-column" ? "1-column" : page.layout;
     let pageContentHTML = "";
 
     if (layout === "cover") {
@@ -833,13 +833,13 @@ window.renderBook = () => {
                 <select onchange="window.changePageLayout('${page.id}', this.value)" class="phb-select">
                     <option value="cover" ${layout === 'cover' ? 'selected' : ''}>Hardcover Front</option>
                     <option value="inner-title" ${layout === 'inner-title' ? 'selected' : ''}>Inner Title Page</option>
-                    <option value="2-column" ${layout === '2-column' ? 'selected' : ''}>2 Columns</option>
+                    <option value="two-column" ${layout === 'two-column' ? 'selected' : ''}>2 Columns</option>
                     <option value="1-column" ${layout === '1-column' ? 'selected' : ''}>1 Column (Standard)</option>
                     <option value="full-image" ${layout === 'full-image' ? 'selected' : ''}>Full Art Page</option>
                 </select>
             </div>
 
-            ${(layout === '1-column' || layout === '2-column') ? `
+            ${(layout === '1-column' || layout === 'two-column') ? `
                 <div class="toolbar-group">
                     <span class="toolbar-group-title"><i class="fa-solid fa-heading"></i> Headings</span>
                     <div class="toolbar-subgroup">
@@ -939,3 +939,5 @@ window.importPdf = () => {
     };
     inp.click();
 };
+
+window.importBook = () => importBookFile({ pages: window.aeonState.pages, db, appId, collName: DB_COLLECTION, fs: { doc, collection, writeBatch }, toast: window.showToast });

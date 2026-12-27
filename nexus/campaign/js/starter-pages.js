@@ -81,3 +81,25 @@ export async function importPdfPages({ file, db, appId, collName, fs, startOrder
 
 // Stops an older cached copy of a book script from crashing on its import of this.
 export async function loadStarterPages() { return 0; }
+
+// Adds the pages from a book file (.json) after the current ones. Also restores a Clear Book backup.
+export function importBookFile({ pages, db, appId, collName, fs, toast }) {
+    const inp = Object.assign(document.createElement('input'), { type: 'file', accept: '.json,application/json' });
+    inp.onchange = async () => {
+        if (!inp.files[0]) return;
+        try {
+            const add = JSON.parse(await inp.files[0].text());
+            if (!Array.isArray(add) || !add.every(p => p && Array.isArray(p.blocks))) throw new Error('Not a book file.');
+            const start = Math.max(-1, ...pages.map(p => p.order || 0)) + 1;
+            // Small batches: handbook pages with pictures can exceed Firestore's request size limit.
+            for (let i = 0; i < add.length; i += 40) {
+                const batch = fs.writeBatch(db);
+                add.slice(i, i + 40).forEach(({ id, ...pg }, n) =>
+                    batch.set(fs.doc(fs.collection(db, 'artifacts', appId, 'public', 'data', collName)), { ...pg, order: start + i + n }));
+                await batch.commit();
+                toast(`Imported ${Math.min(i + 40, add.length)} of ${add.length} pages`);
+            }
+        } catch (e) { console.error(e); toast(e.message || 'Could not import that file.'); }
+    };
+    inp.click();
+}

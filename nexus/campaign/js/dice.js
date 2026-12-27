@@ -77,7 +77,7 @@
 	};
 	window.celebrateRoll = (kind) => {
 		window.clearRollFx();
-		if (kind !== 'fumble') return; // Natural 20 animation turned off
+		if (kind !== 'crit' && kind !== 'fumble') return;
 		const overlay = document.getElementById('dice-result-overlay');
 		if (!overlay) return;
 		const fx = document.createElement('div');

@@ -5,14 +5,14 @@ import {
     initializeFirestore, 
     collection, 
     doc, 
-    updateDoc,
+    updateDoc as rawUpdateDoc,
     getDoc, 
-    setDoc, 
+    setDoc as rawSetDoc, 
     onSnapshot, 
     deleteDoc, 
     writeBatch
 } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
-import { emptyBookHTML, clearBook, importFile } from "./starter-pages.js?v=8";
+import { emptyBookHTML, clearBook, importFile, packTables, unpackTables } from "./starter-pages.js?v=9";
 
 const firebaseConfig = {
     apiKey: "AIzaSyCKRN5dfi4og69_D8ZAvV1BQfwCK_f2uis",
@@ -31,6 +31,8 @@ const urlParams = new URLSearchParams(window.location.search);
 let appId = urlParams.get("id") || urlParams.get("campaignId") || "demo_campaign";
 let pageId = "worldlore"; 
 const DB_COLLECTION = `lorePages_${pageId}`;
+const updateDoc = (ref, data) => rawUpdateDoc(ref, packTables(data));
+const setDoc = (ref, data, ...opts) => rawSetDoc(ref, packTables(data), ...opts);
 
 let activeRole = "player"; // upgraded to "dm" once we confirm the user runs this campaign
 let draggedPageIndex = null;
@@ -947,7 +949,7 @@ const initApp = () => {
         } catch (e) { activeRole = "player"; }
         onSnapshot(collection(db, "artifacts", appId, "public", "data", DB_COLLECTION), snap => {
             clearTimeout(loaderSafetyTimer);
-            window.aeonState.pages = snap.docs.map(d => ({id: d.id, ...d.data()})).sort((a,b) => (a.order||0) - (b.order||0));
+            window.aeonState.pages = snap.docs.map(d => ({id: d.id, ...unpackTables(d.data())})).sort((a,b) => (a.order||0) - (b.order||0));
             
             if (isFirstLoad) {
                 window.renderBook();

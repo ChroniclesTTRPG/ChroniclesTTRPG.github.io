@@ -97,6 +97,8 @@ export function cleanMarkup(value) {
 }
 const safeImage = (u) => /^(https?:\/\/|data:image\/(png|jpe?g|gif|webp);base64,|\.\.\/)[^"'<>\\\s]*$/i.test(u || '') ? u : '';
 const IMAGE_TYPES = ['image', 'cover-image', 'full-art'];
+const ART = 'https://images.unsplash.com/photo-';
+const DEFAULT_ART = { image: ART + '1518709268805-4e9042af9f23?q=80&w=800', 'cover-image': ART + '1578632767115-351597cf2477?q=80&w=1200', 'full-art': ART + '1578632767115-351597cf2477?q=80&w=1200' };
 const TYPES = [...IMAGE_TYPES, 'cover-title', 'cover-subtitle', 'cover-banner', 'heading', 'subheading', 'custom-heading', 'icon', 'table', 'info', 'note', 'text'];
 const pick = (v, list, other) => list.includes(v) ? v : other;
 
@@ -110,7 +112,7 @@ export function jsonPages(text) {
         blocks: p.blocks.map((b, i) => {
             const type = pick(b.type, TYPES, 'text');
             const block = { id: `j${n}_${i}`, type,
-                content: IMAGE_TYPES.includes(type) ? safeImage(b.content) : type === 'icon' ? String(b.content || '').replace(/[^\w -]/g, '') : cleanMarkup(b.content) };
+                content: IMAGE_TYPES.includes(type) ? DEFAULT_ART[type] : type === 'icon' ? String(b.content || '').replace(/[^\w -]/g, '') : cleanMarkup(b.content) };
             if (b.caption !== undefined) block.caption = cleanMarkup(b.caption);
             if (b.iconClass) block.iconClass = String(b.iconClass).replace(/[^\w -]/g, '');
             if (b.layout) block.layout = pick(b.layout, ['center', 'float-left', 'float-right', 'full-width'], 'center');
@@ -173,7 +175,7 @@ export function importFile({ pages, db, appId, collName, fs, toast }) {
             // Small batches: pages with pictures can exceed Firestore's request size limit.
             for (let i = 0; i < add.length; i += 40) {
                 const batch = fs.writeBatch(db);
-                add.slice(i, i + 40).forEach((pg, n) => batch.set(fs.doc(fs.collection(db, 'artifacts', appId, 'public', 'data', collName)), { ...pg, order: start + i + n }));
+                add.slice(i, i + 40).forEach((pg, n) => batch.set(fs.doc(fs.collection(db, 'artifacts', appId, 'public', 'data', collName)), packTables({ ...pg, order: start + i + n })));
                 await batch.commit();
                 toast(`Imported ${Math.min(i + 40, add.length)} of ${add.length} pages`);
             }
@@ -184,3 +186,8 @@ export function importFile({ pages, db, appId, collName, fs, toast }) {
 
 // Older cached book scripts import this name.
 export const importBookFile = importFile;
+
+// Firestore rejects an array inside an array, so each table row is stored as { cells: [...] }.
+const mapRows = (data, fn) => data.blocks ? { ...data, blocks: data.blocks.map(b => b.tableData ? { ...b, tableData: { ...b.tableData, rows: (b.tableData.rows || []).map(fn) } } : b) } : data;
+export const packTables = (data) => mapRows(data, r => Array.isArray(r) ? { cells: r } : r);
+export const unpackTables = (data) => mapRows(data, r => Array.isArray(r) ? r : r.cells || []);

@@ -78,3 +78,6 @@ export async function importPdfPages({ file, db, appId, collName, fs, startOrder
     if (n) await batch.commit();
     return made;
 }
+
+// Stops an older cached copy of a book script from crashing on its import of this.
+export async function loadStarterPages() { return 0; }

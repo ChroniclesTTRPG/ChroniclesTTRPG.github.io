@@ -1,7 +1,7 @@
 // Reads a CSV or JSON list of scripts/spells into Script Codex records.
 const FIELDS = ['name', 'level', 'school', 'type', 'activation', 'range', 'duration', 'components', 'description', 'scaling', 'lists', 'kind'];
 
-function parseCSV(text) {
+export function parseCSV(text) {
     const rows = [[]];
     let cell = '', quoted = false;
     for (let i = 0; i < text.length; i++) {
@@ -29,9 +29,9 @@ export function readScripts(text, fileName, defaultType = '') {
     return list.filter(r => r && String(r.name || '').trim()).map(r => {
         const get = (k) => String(r[k] ?? '').replace(/<\/?[a-z!][^>]*>/gi, '').trim();
         const [name, level, school, type, activation, range, duration, components, description, scaling, lists, kind] = FIELDS.map(get);
-        const entry = { entryType: /^feature/i.test(kind || get('entrytype')) ? 'features' : 'scriptcasting',
+        const entry = { entryType: /^feature/i.test(kind || get('entrytype') || get('entryType')) ? 'features' : 'scriptcasting',
             name, level: String(parseInt(level, 10) || 0), activation, range, duration, desc: description || get('desc'), lists };
-        if (entry.entryType === 'scriptcasting') Object.assign(entry, { school, sType: type || get('stype') || defaultType, comp: components || get('comp'), scaling });
+        if (entry.entryType === 'scriptcasting') Object.assign(entry, { school, sType: type || get('stype') || get('sType') || defaultType, comp: components || get('comp'), scaling });
         return entry;
     });
 }

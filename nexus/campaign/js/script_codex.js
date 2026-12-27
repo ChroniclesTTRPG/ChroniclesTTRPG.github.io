@@ -16,7 +16,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
 
 import { esc, md, cardHTML, recordHTML } from "../../../assets/codex-card.js";
-import { readScripts } from "./script-upload.js";
+import { readScripts } from "./script-upload.js?v=3";
 
 // --- CORE UI FUNCTIONS ---
 window.showToast = (m) => { 
@@ -2495,4 +2495,29 @@ window.uploadScripts = () => {
         } catch (e) { console.error(e); window.showToast(e.message || 'Could not read that file.'); }
     };
     inp.click();
+};
+
+// Delete every script or feature of one level, after downloading a backup that Upload CSV / JSON can read.
+window.wipeLevel = async () => {
+    if (activeRole !== 'dm' && !adminModeActive) return;
+    const kind = prompt('Wipe which kind? Type "script" (spells) or "feature".', 'script')?.trim().toLowerCase();
+    if (!kind) return;
+    if (kind !== 'script' && kind !== 'feature') return window.showToast('Type "script" or "feature".');
+    const level = prompt('Wipe which level? (0 = Tricks)')?.trim();
+    if (!level || !/^\d+$/.test(level)) return;
+    const hits = scripts.filter(s => (s.entryType === 'features') === (kind === 'feature') && Number(s.level || 0) === Number(level));
+    if (!hits.length) return window.showToast(`No level ${level} ${kind}s found.`);
+    if (!confirm(`Permanently delete ${hits.length} level ${level} ${kind}(s)? A backup downloads first.`)) return;
+    Object.assign(document.createElement('a'), {
+        href: URL.createObjectURL(new Blob([JSON.stringify(hits, null, 2)], { type: 'application/json' })),
+        download: `${kind}-level-${level}-backup.json`
+    }).click();
+    try {
+        for (let i = 0; i < hits.length; i += 400) {
+            const batch = writeBatch(db);
+            hits.slice(i, i + 400).forEach(s => batch.delete(doc(db, 'artifacts', appId, 'public', 'data', DB_COLLECTION, s.id)));
+            await batch.commit();
+        }
+        window.showToast(`Deleted ${hits.length} records.`);
+    } catch (e) { console.error(e); window.showToast('Could not delete those records.'); }
 };

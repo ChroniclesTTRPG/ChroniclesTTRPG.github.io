@@ -16,7 +16,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
 
 import { esc, md, cardHTML, recordHTML } from "../../../assets/codex-card.js?v=2";
-import { readScripts } from "./script-upload.js?v=3";
+import { readScripts } from "./script-upload.js?v=5";
 
 // --- CORE UI FUNCTIONS ---
 window.showToast = (m) => { 

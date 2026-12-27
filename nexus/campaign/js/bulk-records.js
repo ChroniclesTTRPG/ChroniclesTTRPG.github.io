@@ -1,5 +1,5 @@
 // What each page stores, and how CSV/JSON columns map onto it.
-import { parseCSV } from "./script-upload.js";
+import { parseCSV } from "./script-upload.js?v=5";
 
 // columns: column name -> stored field. Extra JSON fields named like a stored field are accepted too.
 export const KINDS = {
@@ -52,6 +52,8 @@ export function readRecords(page, text, fileName) {
             else if (Array.isArray(kind.defaults[field])) { if (!Array.isArray(v)) continue; }
             else if (typeof v === 'object') v = JSON.stringify(v); // tables, subclasses and the like are stored as text
             else v = String(v);
+            if (field === 'visibility') v = /^priv/i.test(v) ? 'private' : /^pub/i.test(v) ? 'public' : 'unpublished';
+            if (field === 'rarity') v = v.charAt(0).toUpperCase() + v.slice(1).toLowerCase();
             out[field] = v;
         }
         return { data: out, defaults: kind.defaults };

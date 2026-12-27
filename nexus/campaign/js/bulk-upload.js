@@ -2,7 +2,7 @@
 import { getApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
-import { KINDS, readRecords, templateCSV } from "./bulk-records.js";
+import { KINDS, readRecords, templateCSV } from "./bulk-records.js?v=3";
 
 const params = new URLSearchParams(location.search);
 const appId = params.get('id') || params.get('campaignId');

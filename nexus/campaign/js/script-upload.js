@@ -2,6 +2,12 @@
 const FIELDS = ['name', 'level', 'school', 'type', 'activation', 'range', 'duration', 'components', 'description', 'scaling', 'lists', 'kind'];
 
 export function parseCSV(text) {
+    // Spreadsheets save "CSV" with commas, semicolons or tabs depending on region, and may add a title line on top.
+    text = text.replace(/\uFEFF/g, '');
+    const start = text.search(/^.*(^|[,;\t])"?name"?([,;\t]|\r?$)/im);
+    if (start > 0) text = text.slice(start);
+    const first = text.split('\n')[0];
+    const sep = [';', '\t', ','].sort((a, b) => first.split(b).length - first.split(a).length)[0];
     const rows = [[]];
     let cell = '', quoted = false;
     for (let i = 0; i < text.length; i++) {
@@ -11,7 +17,7 @@ export function parseCSV(text) {
             else if (text[i + 1] === '"') { cell += '"'; i++; }
             else quoted = false;
         } else if (c === '"' && !cell) quoted = true;
-        else if (c === ',') { rows.at(-1).push(cell); cell = ''; }
+        else if (c === sep) { rows.at(-1).push(cell); cell = ''; }
         else if (c === '\n') { rows.at(-1).push(cell); cell = ''; rows.push([]); }
         else if (c !== '\r') cell += c;
     }

@@ -1,4 +1,4 @@
-// "Upload CSV / JSON" button for Backgrounds, Classes, Races, Landmarks and Artifacts.
+// "DM Tools" upload menu for Backgrounds, Classes, Races, Landmarks and Artifacts.
 import { getApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
@@ -40,21 +40,35 @@ if (kind && appId) {
     onAuthStateChanged(getAuth(app), async (user) => {
         if (!user || shown) return;
         const c = await getDoc(doc(db, 'campaigns', appId)).catch(() => null);
-        if (!c?.exists() || !(c.data().dmId === user.uid || (c.data().coDmIds || []).includes(user.uid))) return;
+        if (!user.__admin && (!c?.exists() || !(c.data().dmId === user.uid || (c.data().coDmIds || []).includes(user.uid)))) return;
         shown = true;
-        const bar = document.createElement('div');
-        bar.style.cssText = 'position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:800;display:flex;gap:6px';
-        const button = (text, onClick) => {
-            const b = Object.assign(document.createElement('button'), { type: 'button', textContent: text, onclick: onClick });
-            b.style.cssText = 'background:#1a110b;color:#f4ecd8;border:1px solid #c5a059;border-radius:6px;padding:8px 12px;font:700 12px Georgia,serif;cursor:pointer';
-            bar.append(b);
+        // A "DM Tools" menu beside the page's own "New" button; click to open, so it works on touch screens too.
+        const box = document.createElement('div'), menu = document.createElement('div');
+        const style = 'background:#1a110b;color:#f4ecd8;border:1px solid #c5a059;font:700 12px Georgia,serif;cursor:pointer;';
+        const toggle = Object.assign(document.createElement('button'), { type: 'button', textContent: '♛ DM Tools ▾', onclick: () => { menu.hidden = !menu.hidden; } });
+        toggle.style.cssText = style + 'border-radius:6px;padding:8px 14px';
+        menu.hidden = true;
+        menu.style.cssText = 'position:absolute;top:100%;margin-top:4px;min-width:190px;z-index:800';
+        const item = (text, onClick) => {
+            const b = Object.assign(document.createElement('button'), { type: 'button', textContent: text, onclick: () => { menu.hidden = true; onClick(); } });
+            b.style.cssText = style + 'display:block;width:100%;text-align:left;padding:10px 14px';
+            menu.append(b);
         };
-        button('Upload CSV / JSON', () => {
+        item('Upload CSV / JSON', () => {
             const inp = Object.assign(document.createElement('input'), { type: 'file', accept: '.csv,.json,text/csv,application/json' });
             inp.onchange = () => inp.files[0] && upload(db, inp.files[0]).catch(e => { console.error(e); toast(e.message || 'Upload failed.'); });
             inp.click();
         });
-        button('Template', () => download(`${page}-template.csv`, templateCSV(page)));
-        document.body.append(bar);
+        item('Download Template', () => download(`${page}-template.csv`, templateCSV(page)));
+        box.append(toggle, menu);
+        const addButton = document.querySelector('#add-record-btn, #add-landmark-btn, #add-item-btn');
+        if (addButton) {
+            box.style.cssText = 'position:relative;display:inline-block';
+            addButton.after(box);
+        } else {
+            box.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:800';
+            menu.style.top = 'auto'; menu.style.bottom = '100%';
+            document.body.append(box);
+        }
     });
 }
